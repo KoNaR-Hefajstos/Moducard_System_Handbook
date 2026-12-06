@@ -1,0 +1,937 @@
+\documentclass[10pt]{beamer}
+\usepackage{polski}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{carlito}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+% Wszystkie zdjęcia (także tła szablonu NewPwr) znajdują się w katalogu photos/
+\graphicspath{{photos/}}
+
+%=============== Ustawienia szablonu ===============
+\usetheme[horizontal=true, hr=false]{NewPwr}
+% Numer slajdu wyśrodkowany w czerwonym kwadracie (25pt x 25pt w lewym dolnym rogu tła)
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox to 25pt{\hss%
+    \vbox to 25pt{\vss%
+      \hbox{\usebeamerfont{page number in head/foot}\usebeamercolor[fg]{page number in head/foot}%
+        \raisebox{0pt}[\fontcharht\font`0][0pt]{\insertframenumber}}%
+    \vss}%
+  \hss}%
+}
+\setbeamercolor{page number in head/foot}{fg=white}
+\setbeamerfont{page number in head/foot}{size=\Large}
+\setbeamertemplate{navigation symbols}{}
+
+% Powiększone czcionki na slajdzie tytułowym
+\setbeamerfont{title}{size=\fontsize{24}{30}\selectfont,series=\bfseries}
+\setbeamerfont{subtitle}{size=\LARGE}
+\setbeamerfont{author}{size=\Large}
+\setbeamerfont{institute}{size=\large}
+\setbeamerfont{date}{size=\large}
+
+%=============== Typy slajdów ===============
+% Blok z czerwonym nagłówkiem albo same punkty, gdy nagłówek jest pusty
+% \punktyblok{nagłówek}{\item ... \item ...}
+\newcommand{\punktyblok}[2]{%
+  \if\relax\detokenize{#1}\relax
+    \begin{itemize}#2\end{itemize}%
+  \else
+    \begin{block}{#1}\begin{itemize}#2\end{itemize}\end{block}%
+  \fi
+}
+
+% Slajd sekcji -- tytuł części na środku
+% \sekcja{nazwa}{podtytuł}
+\newcommand{\sekcja}[2]{%
+  \section{#2}
+  \begin{frame}
+    \vfill
+    \begin{center}
+      {\fontsize{32}{38}\selectfont\color{PWRred}\textbf{#1}}\\[1em]
+      {\Large #2}
+    \end{center}
+    \vfill
+  \end{frame}
+}
+
+% Zdjęcie -- duże zdjęcie z (opcjonalnym) podpisem
+% \zdjecie[opcje includegraphics]{tytuł}{plik}{podpis}
+\newcommand{\zdjecie}[4][]{%
+  \begin{frame}{#2}
+    \begin{figure}
+      \centering
+      \includegraphics[#1,width=\linewidth,height=0.72\textheight,keepaspectratio]{#3}
+      \if\relax\detokenize{#4}\relax\else\caption{#4}\fi
+    \end{figure}
+  \end{frame}
+}
+
+% Tekst/zdjęcie LP -- po lewej tekst, po prawej zdjęcie
+% \tekstLP[opcje includegraphics]{tytuł}{nagłówek}{\item ...}{plik}
+\newcommand{\tekstLP}[5][]{%
+  \begin{frame}{#2}
+    \begin{columns}[c]
+      \begin{column}{0.52\textwidth}
+        \punktyblok{#3}{#4}
+      \end{column}
+      \begin{column}{0.44\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.7\textheight,keepaspectratio,#1]{#5}
+      \end{column}
+    \end{columns}
+  \end{frame}
+}
+
+% Tekst/zdjęcie GD -- na górze tekst, na dole zdjęcie
+% \tekstGD{tytuł}{nagłówek}{\item ...}{plik}
+\newcommand{\tekstGD}[4]{%
+  \begin{frame}{#1}
+    \punktyblok{#2}{#3}
+    \vfill
+    \begin{center}
+      \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{#4}
+    \end{center}
+    \vfill
+  \end{frame}
+}
+
+% Dwa zdjęcia obok siebie z opisami
+% \dwazdjecia{tytuł}{nagłówek1}{\item ...}{plik1}{nagłówek2}{\item ...}{plik2}
+\newcommand{\dwazdjecia}[7]{%
+  \begin{frame}{#1}
+    \begin{columns}[t]
+      \begin{column}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{#4}
+        \punktyblok{#2}{#3}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{#7}
+        \punktyblok{#5}{#6}
+      \end{column}
+    \end{columns}
+  \end{frame}
+}
+
+%=============== Dane tytułowe ===============
+\title[]{Wprowadzenie do systemów ModuCard i MiniModuCard}
+\subtitle{Prezentacja techniczna}
+\author[KoNaR]{Artem Horiunov \and Wojciech Szafrański}
+\date{\today}
+
+\begin{document}
+
+% --- Strona tytułowa ---
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% --- Plan prezentacji ---
+\begin{frame}{Plan prezentacji}
+  \begin{enumerate}
+    \item Motywacja
+    \item Struktura systemu -- definicje systemów ModuCard i MiniModuCard oraz ich wzajemne powiązania
+    \item Warstwa fizyczna -- przegląd płytek: backplane, karty, kontroler MMS3, haty
+    \item Interfejsy -- magistrale i protokoły komunikacyjne
+    \item Zastosowania -- zrealizowane i planowane projekty
+    \item Otwartość i dokumentacja -- licencja open source, szablony, Handbook
+  \end{enumerate}
+\end{frame}
+
+%=============== Motywacja ===============
+\section{Motywacja}
+
+\begin{frame}{Motywacja}
+  \begin{block}{Problem}
+    Dotychczas elektronikę każdego nowego robota projektowano od podstaw. Te same funkcje
+    (obsługa przycisków, czujników, sterowników silników) były wielokrotnie realizowane
+    na odrębnych, niewymiennych płytkach.
+  \end{block}
+  \vfill
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.85\linewidth,height=0.45\textheight,keepaspectratio]{concept_typical_architecture.png}
+    \caption{Typowa architektura elektroniki robota}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Motywacja}
+  \begin{block}{Założenie}
+    Każda funkcja jest realizowana przez osobny moduł o ustandaryzowanych wymiarach,
+    złączach i interfejsach. System stanowi wspólną infrastrukturę, do której
+    użytkownik dołącza moduły realizujące jego projekt.
+  \end{block}
+  \vfill
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth,height=0.45\textheight,keepaspectratio]{concept_backplane_modules.png}
+    \caption{System modułowy typu backplane}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Rozwiązanie: dwa komplementarne standardy}
+  \begin{itemize}
+    \item \textbf{ModuCard} -- karty wpinane do backplane'u. Przeznaczone dla komputerów
+          pokładowych, kamer, urządzeń USB, interfejsów Ethernet i zasilaczy.
+          Pełnią funkcję jednostki centralnej robota.
+    \item \textbf{MiniModuCard (MMS)} -- kontroler MMS3 z mikrokontrolerem oraz
+          połączone z nim w stos płytki wykonawcze (haty). Przeznaczone dla przycisków,
+          wyświetlaczy, czujników, silników i termopar. Pełnią funkcję układu
+          wykonawczego i pomiarowego robota.
+  \end{itemize}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.27\textheight,keepaspectratio]{moducard_backplane.jpg}\\
+      \small ModuCard -- backplane
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.27\textheight,keepaspectratio]{mms2_render.jpg}\\
+      \small MiniModuCard -- kontroler
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\zdjecie{ModuCard}{moducard_photo.jpg}{Karty ModuCard wpięte do backplane'u}
+\zdjecie{MiniModuCard}{mms2_photo.jpg}{Kontroler MiniModuCard poprzedniej generacji (MMS2)}
+
+%=============== Część 1 ===============
+\sekcja{Część 1}{Ogólna struktura systemu}
+
+\begin{frame}{Architektura ogólna -- ModuCard}
+  \begin{block}{ModuCard -- backplane i karty}
+    \begin{itemize}
+      \item Backplane rozprowadza zasilanie, magistrale CAN, USB oraz linie GPIO.
+      \item Karty są wpinane prostopadle do backplane'u za pomocą złączy DIN41612.
+    \end{itemize}
+  \end{block}
+  \vfill
+  \begin{figure}
+    \centering
+    \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{moducard_nomad.jpg}
+    \caption{ModuCard w robocie Nomad}
+  \end{figure}
+\end{frame}
+
+\zdjecie{ModuCard -- architektura}{backplane_architecture.png}{Architektura połączeń elektrycznych systemu ModuCard}
+
+\tekstLP{Architektura ogólna -- MiniModuCard}{MiniModuCard -- stos hatów}{
+  \item Każdy moduł MiniModuCard ma jeden główny mikrokontroler, umieszczony na kontrolerze MMS3.
+  \item Haty są wpinane do kontrolera MMS3 (lub do poprzedniego hata) i realizują konkretne funkcje peryferyjne.
+  \item Kontroler MMS3 łączy się z systemem ModuCard przez ChainLink.
+}{mms_architecture_1.png}
+
+\zdjecie{Architektura ogólna -- MiniModuCard}{mms_architecture_2.png}{Architektura ogólna systemu MiniModuCard}
+\zdjecie{Architektura ogólna -- hat}{hat_architecture.png}{Sposób dołączania hatów do kontrolera MMS3}
+
+\tekstLP{Architektura ogólna -- karta adaptera}{Karta adaptera -- połączenie systemów}{
+  \item Przejście ze złącza DIN41612 na złącze RJ45.
+  \item Nie przetwarza protokołów -- transmisja jest przezroczysta.
+  \item Wyprowadza ChainLink (2$\times$ CAN, USB, +12\,V stby) z backplane'u na złącza RJ45, do których dołącza się kontrolery MMS3.
+}{adapter_card.jpg}
+
+\zdjecie{Minimalny kompletny system}{minimal_system.jpg}{Backplane z kartami połączony z kontrolerem MMS3}
+\zdjecie{Schemat blokowy}{block_diagram.png}{Schemat blokowy systemów ModuCard i MiniModuCard}
+
+%=============== Część 2 ===============
+\sekcja{Część 2}{Warstwa fizyczna -- typy modułów}
+
+\begin{frame}{ModuCard -- kategorie kart}
+  \small
+  \begin{enumerate}
+    \item \textbf{Karta komputera pokładowego (Gateway)} -- steruje całym systemem;
+          realizuje wizję komputerową, ROS2, uczenie maszynowe oraz translację CAN $\leftrightarrow$ Ethernet
+          (Raspberry Pi CM5, NVIDIA Jetson).
+    \item \textbf{Karta zasilacza (PSU)} -- przetwornice DC/DC, zabezpieczenia
+          przeciwzwarciowe, dystrybucja napięć, pomiar prądu i napięcia.
+    \item \textbf{Karta użytkowa} -- sterowanie, akwizycja danych i funkcje specjalizowane;
+          wszystko, co można zrealizować na mikrokontrolerze (karta prototypowa, karta nawigacyjna, karta adaptera, karty dedykowane).
+  \end{enumerate}
+  \vspace{0.5em}
+  \textbf{Backplane} -- płytka, do której wpina się wszystkie karty. Łączy je magistralami
+  komunikacyjnymi (CAN, USB, GPIO) i rozprowadza zasilanie.
+\end{frame}
+
+\tekstLP{Backplane -- funkcje}{}{
+  \item Złącza DIN41612 do wpinania kart.
+  \item Dystrybucja zasilania Vbat (do 48\,V).
+  \item 2$\times$ CAN wspólne dla wszystkich kart.
+  \item Zintegrowany koncentrator USB -- osobny port dla każdej karty.
+  \item 2$\times$ Index -- automatyczna konfiguracja kart i sekwencjonowanie zasilania.
+  \item 2$\times$ Strobe -- synchronizacja czasowa.
+  \item 16$\times$ GPIO -- linie L/R do kart sąsiednich.
+}{backplane_render.jpg}
+
+\dwazdjecia{Przykładowe karty użytkowe}
+  {Karta prototypowa}{
+    \item Złącze shieldów Arduino.
+    \item Dostęp do magistral CAN i linii GPIO.
+    \item Pole lutownicze na własne układy.
+  }{prototype_board.jpg}
+  {Karta nawigacyjna}{
+    \item Dedykowana karta nawigacyjna.
+    \item Zintegrowany czujnik IMU i czujniki orientacji.
+    \item Wstępne przetwarzanie danych.
+  }{nav_card.jpg}
+
+\begin{frame}{Karta komputera pokładowego (Gateway)}
+  \begin{block}{Dwie role}
+    \begin{itemize}
+      \item Komputer pokładowy -- obliczenia lokalne (ROS2, wizja komputerowa, sieci neuronowe).
+      \item Gateway -- translacja między magistralą CAN (backplane) a siecią Ethernet.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Dostępne warianty}
+    \begin{itemize}
+      \item Raspberry Pi CM5 -- wariant domyślny, niskokosztowy.
+      \item NVIDIA Jetson -- akceleracja GPU (CUDA, uczenie głębokie).
+      \item Raspberry Pi 5.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Komunikacja}
+    \begin{itemize}
+      \item Bezpośrednie połączenie z backplane'em (CAN, USB).
+      \item Ethernet na zewnątrz robota.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\zdjecie{Karta komputera pokładowego -- Raspberry Pi 5}{rpi5_card.jpg}{Karta z Raspberry Pi 5}
+\zdjecie{Karta komputera pokładowego -- Raspberry Pi CM5}{cm5_card.jpg}{Karta z modułem Raspberry Pi CM5 (projekt: github.com/Dominik-Workshop)}
+
+\begin{frame}{Gateway jako pomost między systemami}
+  \small
+  \begin{block}{Zasada działania}
+    \begin{itemize}
+      \item Karta komputera pokładowego wysyła polecenia magistralą CAN do kart ModuCard i kontrolerów MMS3.
+      \item Odbiera dane ze wszystkich modułów (pomiary czujników, stan silników, status).
+      \item Publikuje te dane jako tematy ROS w sieci Ethernet.
+      \item Zewnętrzny komputer z ROS wysyła polecenia przez sieć Wi-Fi lub Ethernet.
+      \item Karta komputera pokładowego tłumaczy tematy ROS z powrotem na ramki CAN.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Rezultat}
+    \begin{itemize}
+      \item Pełna przejrzystość systemu -- wszystkie moduły są widoczne w ROS z poziomu komputera zewnętrznego.
+      \item Możliwość zdalnego sterowania robotem przez sieć.
+      \item Ułatwione uruchamianie i prototypowanie.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\tekstLP{Karta zasilacza (PSU)}{Funkcje}{
+  \item Wejście XT60 (akumulator LiPo).
+  \item Wytwarzanie napięcia zasilającego Vbat (12--48\,V).
+  \item Zabezpieczenia przeciwzwarciowe i nadprądowe.
+  \item Pomiar prądu i napięcia, raportowanie przez magistralę CAN.
+}{psu_card.jpg}
+
+\tekstLP{Karta zasilacza (PSU)}{Sekwencja zasilania}{
+  \item Karty i podsystemy są załączane kolejno, zgodnie z sekwencją zasilania.
+  \item Stan szyn zasilających jest raportowany do komputera pokładowego.
+  \item Sekwencyjne załączanie ułatwia lokalizację usterek, np. zwarć.
+}{psu_card_backplane.jpg}
+
+\zdjecie{Kompletny ModuCard}{moducard_complete.jpg}{Backplane, karta zasilacza, komputer pokładowy, karty użytkowe i karta adaptera tworzą kompletną jednostkę centralną}
+
+\begin{frame}{MiniModuCard (MMS) -- architektura}
+  \begin{itemize}
+    \item Jeden mikrokontroler na kontrolerze MMS3 zarządza kilkoma hatami połączonymi w stos.
+    \item Komunikacja z hatami odbywa się przez ChainBus (UART, I2C, SPI oraz zasilanie).
+    \item Na hatach montuje się układy scalone lub koprocesory: ekspandery GPIO,
+          sterowniki silników, mikrokontrolery z regulatorem PID, czujniki, przekaźniki itp.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Kontroler MMS3}
+  \begin{block}{Specyfikacja techniczna}
+    \begin{itemize}
+      \item Mikrokontroler: STM32F405 (168\,MHz).
+      \item Zasilanie: zintegrowana przetwornica BRD\_VIN (12--48\,V) $\rightarrow$ 5\,V, min. 1\,A.
+      \item Programowanie: wbudowany programator Black Magic Probe i koncentrator USB; dostęp przez złącze USB-C lub przez ChainLink.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Rola w systemie}
+    Odbiera polecenia przez magistralę CAN, steruje elementami wykonawczymi (silniki, serwomechanizmy),
+    wykonuje i interpretuje pomiary oraz raportuje stan do komputera pokładowego.
+  \end{block}
+\end{frame}
+
+\zdjecie{Kontroler MMS3}{mms3.jpg}{Kontroler MMS3 z mikrokontrolerem STM32F405}
+
+\begin{frame}{Haty}
+  \small
+  \begin{block}{Definicja}
+    Niewielkie płytki wpinane do kontrolera MMS3 lub do poprzedniego hata. Zawierają właściwą
+    elektronikę peryferyjną: sterowniki, czujniki, wyświetlacze, przyciski.
+  \end{block}
+  \begin{block}{Adresowanie}
+    Kontroler MMS3 wybiera, który hat jest dołączony do magistral (multipleksowanie).
+    Dzięki temu te same linie UART, SPI i I2C służą do komunikacji z wieloma hatami bez
+    konfliktów adresów. Do jednego kontrolera MMS3 można dołączyć do 8 hatów.
+  \end{block}
+  \begin{block}{Identyfikacja}
+    Każdy hat ma pamięć EEPROM z identyfikatorem typu (np. „sterownik silnika”) oraz unikalnym
+    numerem UUID, co umożliwia automatyczne rozpoznanie, który hat jest wpięty na danej pozycji.
+  \end{block}
+\end{frame}
+
+\dwazdjecia{Przykładowe haty}
+  {Hat thermocouple}{
+    \item 8 kanałów termopar.
+    \item Komunikacja przez I2C i SPI.
+  }{hat_thermocouple.jpg}
+  {Hat protocol}{
+    \item Wyprowadzenia I2C, SPI i UART.
+    \item Konwertery poziomów napięć.
+    \item Konwerter UART $\rightarrow$ RS-485.
+  }{hat_protocol.jpg}
+
+\dwazdjecia{Przykładowe haty}
+  {Hat relay}{
+    \item 5 kanałów przekaźnikowych.
+    \item Odstępy izolacyjne (clearance i creepage) dla 230\,V AC.
+    \item Wysokość zgodna ze standardem ChainBus.
+  }{hat_relay.jpg}
+  {Hat stepper}{
+    \item Sterownik silnika krokowego sterowany przez SPI.
+    \item Zintegrowana przetwornica obniżająca napięcie BRD\_VIN.
+    \item Zasilanie silników od 5\,V do 48\,V, prąd do 3\,A.
+  }{hat_stepper.jpg}
+
+\begin{frame}{MiniModuCard -- stopnie integracji}
+  \begin{block}{Stopień 1: kontroler MMS3 z kilkoma hatami}
+    Stopień domyślny. Jeden kontroler MMS3 steruje kilkoma dołączonymi do niego hatami.
+    Umożliwia łatwe dodawanie i usuwanie hatów oraz rozszerzanie funkcjonalności.
+  \end{block}
+  \begin{block}{Stopień 2: kontroler MMS3 z hatem AltMode}
+    Układy z kilku hatów zostają połączone w jeden hat AltMode. System jest mniejszy,
+    lecz traci modułowość. Kontroler MMS3 jest kompatybilny z Betaflight i VESC.
+  \end{block}
+  \begin{block}{Stopień 3: pojedyncza płytka}
+    Mikrokontroler i układy hata AltMode zostają umieszczone na jednej płytce PCB.
+  \end{block}
+\end{frame}
+
+\zdjecie{Hat AltMode}{hat_altmode_diagram.png}{Porównanie hata ChainBus (do 8 na kontroler) i hata AltMode (1 na kontroler)}
+
+\begin{frame}{Haty -- budowa mechaniczna}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{hat_tower_1.jpg}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{hat_tower_2.jpg}
+    \end{column}
+  \end{columns}
+  \vspace{0.5em}
+  \centering
+  \small Haty łączone w stos za pomocą złączy ChainBus
+\end{frame}
+
+%=============== Część 3 ===============
+\sekcja{Część 3}{Interfejsy i protokoły komunikacyjne}
+
+\begin{frame}{ChainLink -- połączenie systemów}
+  \small
+  \begin{block}{Zakres}
+    Wspólne magistrale łączą równorzędnie:
+    \begin{itemize}
+      \item wszystkie karty ModuCard (komputer pokładowy, zasilacz, karty użytkowe),
+      \item wszystkie kontrolery MMS3 (przez kartę adaptera i ChainLink).
+    \end{itemize}
+  \end{block}
+  \begin{block}{Sygnały ChainLink}
+    \begin{itemize}
+      \item 2$\times$ CAN (CAN1, CAN2) -- dwie niezależne magistrale CAN.
+      \item USB (D+, D$-$) -- programowanie i diagnostyka.
+      \item +12\,V stby -- zasilanie pomocnicze.
+      \item GND.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Topologia}
+    Karty ModuCard $\leftrightarrow$ backplane $\leftrightarrow$ karta adaptera $\leftrightarrow$ kontrolery MMS3 (połączone łańcuchowo)
+  \end{block}
+\end{frame}
+
+\begin{frame}{ChainLink -- przyporządkowanie styków RJ45}
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \centering
+      \begin{tabular}{@{}cl@{}}
+        \toprule
+        \textbf{Styk} & \textbf{Sygnał} \\ \midrule
+        1 & CAN1$-$ \\
+        2 & CAN1+ \\
+        3 & GND \\
+        4 & CAN2$-$ \\
+        5 & CAN2+ \\
+        6 & +12\,V stby \\
+        7 & USB D$-$ \\
+        8 & USB D+ \\ \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{rj45_footprint.png}
+      \begin{block}{Rola karty adaptera}
+        Wyprowadza sygnały z backplane'u na złącze RJ45, do którego dołącza się kontroler MMS3.
+        Nie tłumaczy protokołów.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Backplane -- złącze karty}
+  \begin{block}{Złącze DIN41612 R, 3 rzędy $\times$ 32 styki}
+    \begin{itemize}
+      \item Rząd A -- GND, USB D$-$, CAN1, CAN2, GPIO L0--L15, Vbat.
+      \item Rząd B -- Index1, Index2, Strobe1, Strobe2, GND, Vbat.
+      \item Rząd C -- GND, USB D+, CAN1, CAN2, GPIO R0--R15, Vbat.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Linie GPIO}
+    Linie GPIO L łączą kartę z kartą sąsiednią po lewej stronie, a linie GPIO R z kartą sąsiednią po prawej stronie.
+  \end{block}
+  \begin{block}{Linie Index}
+    Index1 wskazuje karcie w pierwszym gnieździe, że pełni funkcję komputera pokładowego.
+    Index2 jest sterowany przez komputer pokładowy i zezwala pozostałym kartom na załączenie.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Backplane -- przyporządkowanie styków DIN41612}
+  \centering
+  \scriptsize
+  \begin{tabular}{@{}cccc@{}}
+    \toprule
+    \textbf{Styk} & \textbf{Rząd A} & \textbf{Rząd B} & \textbf{Rząd C} \\ \midrule
+    1      & GND        & Index1     & GND        \\
+    2      & USB D$-$   & Index2     & USB D+     \\
+    3      & CAN1+      & Strobe1+   & CAN1+      \\
+    4      & CAN1$-$    & Strobe1$-$ & CAN1$-$    \\
+    5      & CAN2+      & Strobe2+   & CAN2+      \\
+    6      & CAN2$-$    & Strobe2$-$ & CAN2$-$    \\
+    7--22  & GPIO L0--L15 & GND      & GPIO R0--R15 \\
+    23     & GND        & GND        & GND        \\
+    24--31 & Vbat       & Vbat       & Vbat       \\
+    32     & GND        & GND        & GND        \\ \bottomrule
+  \end{tabular}
+  \vfill
+  \includegraphics[width=\linewidth,height=0.3\textheight,keepaspectratio]{din41612_footprint.png}
+\end{frame}
+
+\zdjecie{Szyny zasilające}{power_rails.png}{Schemat szyn zasilających systemów ModuCard i MiniModuCard}
+
+\begin{frame}{Backplane -- obciążalność złącza}
+  \begin{block}{Obciążalność prądowa pojedynczego styku DIN41612}
+    \begin{itemize}
+      \item 2\,A w temperaturze 25\,\textdegree{}C.
+      \item 1\,A w temperaturze 70\,\textdegree{}C.
+      \item Przy projektowaniu przyjmuje się trzykrotny współczynnik bezpieczeństwa.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Zasilanie kart}
+    Szyna Vbat jest doprowadzona do każdej karty przez 24 styki (styki 24--31 we wszystkich trzech rzędach).
+  \end{block}
+\end{frame}
+
+\begin{frame}{ChainBus -- połączenie kontrolera MMS3 z hatami}
+  \begin{block}{Złącze na kontrolerze MMS3: 3 rzędy $\times$ 16 styków}
+    \begin{itemize}
+      \item Rząd A -- 16 linii AltMode1--AltMode16 (bezpośrednie wyprowadzenia GPIO mikrokontrolera).
+      \item Rząd B -- magistrala cyfrowa: ADDR1--ADDR8, I2C, SPI, UART.
+      \item Rząd C -- zasilanie: GND, +5\,V, BRD\_VIN, +12\,V stby.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Dwa tryby pracy tego samego złącza}
+    \begin{itemize}
+      \item Tryb ChainBus -- rzędy B i C (haty mają złącza dwurzędowe).
+      \item Tryb AltMode -- rzędy A, B i C.
+    \end{itemize}
+  \end{block}
+  \vfill
+  \centering
+  \includegraphics[width=0.9\linewidth,height=0.22\textheight,keepaspectratio]{chainbus_overview.png}
+\end{frame}
+
+\begin{frame}{ChainBus -- przyporządkowanie styków (kontroler MMS3)}
+  \centering
+  \scriptsize
+  \begin{tabular}{@{}cccc@{}}
+    \toprule
+    \textbf{Styk} & \textbf{Rząd A (AltMode)} & \textbf{Rząd B (adresy i magistrale)} & \textbf{Rząd C (zasilanie)} \\ \midrule
+    1     & AltMode 1   & ADDR1        & GND          \\
+    2--3  & AltMode 2--3 & ADDR2--ADDR3 & +5\,V       \\
+    4     & AltMode 4   & ADDR4        & GND          \\
+    5--8  & AltMode 5--8 & ADDR5--ADDR8 & BRD\_VIN    \\
+    9     & AltMode 9   & I2C SDA      & GND          \\
+    10    & AltMode 10  & I2C SCL      & GND          \\
+    11    & AltMode 11  & SPI CS       & GND          \\
+    12    & AltMode 12  & SPI SCK      & GND          \\
+    13    & AltMode 13  & SPI MOSI     & zarezerwowany \\
+    14    & AltMode 14  & SPI MISO     & zarezerwowany \\
+    15    & AltMode 15  & UART RX      & +12\,V stby  \\
+    16    & AltMode 16  & UART TX      & GND          \\ \bottomrule
+  \end{tabular}
+  \vfill
+  \includegraphics[width=0.7\linewidth,height=0.25\textheight,keepaspectratio]{chainbus_footprint.png}
+\end{frame}
+
+\begin{frame}{Tryb ChainBus -- sygnały w rzędzie B}
+  \begin{block}{Linie adresowe}
+    ADDR1--ADDR8 -- osiem linii wyboru hatów.
+  \end{block}
+  \begin{block}{Magistrale danych}
+    \begin{itemize}
+      \item I2C -- SDA, SCL.
+      \item SPI -- CS, SCK, MOSI, MISO.
+      \item UART -- RX, TX.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Liczba hatów}
+    Do jednego kontrolera MMS3 można dołączyć maksymalnie 8 hatów.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Tryb ChainBus -- mechanizm adresowania}
+  \begin{block}{Każdy hat zajmuje jedną linię adresową}
+    Hat traktuje linię ADDR1 jako swój sygnał wyboru. Pozostałe linie przekazuje do
+    następnego hata, przesunięte o jedną pozycję.
+  \end{block}
+  \begin{block}{Odwzorowanie wejść na wyjścia hata}
+    \begin{itemize}
+      \item ADDR1 (wejście) $\rightarrow$ wybór danego hata (aktywny stan niski).
+      \item ADDR2 (wejście) $\rightarrow$ ADDR1 (wyjście).
+      \item ADDR3 (wejście) $\rightarrow$ ADDR2 (wyjście).
+      \item \ldots
+      \item ADDR8 (wejście) $\rightarrow$ ADDR7 (wyjście); wyjście ADDR8 pozostaje niepodłączone.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\tekstGD{Tryb ChainBus -- adresowanie pozycyjne}{Adresowanie pozycyjne}{
+  \item Pozycja hata w stosie wynika z jego fizycznego położenia.
+  \item Kontroler MMS3 ustawia stan niski na linii ADDR$N$, wybierając hat na pozycji $N$.
+  \item Magistrale I2C, SPI i UART zostają wówczas dołączone wyłącznie do tego hata.
+}{hat_selecting_diagram.png}
+
+\begin{frame}{Tryb ChainBus -- przykład komunikacji}
+  \begin{block}{Krok 1: kontroler MMS3 ustawia ADDR3 w stan niski}
+    \begin{itemize}
+      \item Hat na pozycji 1 widzi stan niski na swoim wejściu ADDR3 i nie reaguje.
+      \item Hat na pozycji 2 widzi go na wejściu ADDR2 i nie reaguje.
+      \item Hat na pozycji 3 widzi go na wejściu ADDR1 i dołącza się do magistral.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Krok 2: kontroler MMS3 przesyła dane przez I2C, SPI lub UART}
+    Dane odbiera wyłącznie wybrany hat.
+  \end{block}
+  \begin{block}{Krok 3: kontroler MMS3 zmienia adres}
+    Wybrany hat odłącza się od magistral, a dołącza się hat na nowej pozycji.
+    Niewybrane haty kontynuują pracę (np. sterowanie silnikiem), nie komunikując się.
+  \end{block}
+\end{frame}
+
+\zdjecie{Tryb ChainBus -- przykład komunikacji}{hat_selecting_example.png}{Wybór hata na pozycji 3}
+
+\begin{frame}{Tryb AltMode}
+  \small
+  \begin{block}{Charakterystyka}
+    Hat korzysta z dodatkowych linii AltMode1--AltMode16 w rzędzie A, czyli bezpośrednich
+    wyprowadzeń GPIO mikrokontrolera kontrolera MMS3.
+  \end{block}
+  \begin{block}{Konsekwencje}
+    \begin{itemize}
+      \item Na danym kontrolerze MMS3 może pracować tylko jeden hat.
+      \item Kontroler MMS3 pracuje jak moduł mikrokontrolera z wyprowadzonymi wszystkimi liniami.
+      \item Hat ma pełny dostęp do peryferiów mikrokontrolera: przetworników ADC, timerów, dodatkowych interfejsów SPI i UART, PWM wysokiej częstotliwości.
+      \item Rzędy B i C (zasilanie i magistrale ChainBus) pozostają dostępne.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Tryb AltMode -- zastosowania}
+  \begin{block}{Zastosowania}
+    \begin{itemize}
+      \item Oprogramowanie Betaflight i VESC.
+      \item Haty o 2. i 3. stopniu integracji.
+      \item Zdecydowana większość hatów nie wymaga trybu AltMode.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Tryb ChainBus a tryb AltMode -- porównanie}
+  \centering
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    & \textbf{Tryb ChainBus} & \textbf{Tryb AltMode} \\ \midrule
+    Wykorzystywane rzędy        & B + C            & A + B + C \\
+    Liczba hatów na kontroler   & do 8             & 1 \\
+    Dostępne interfejsy         & I2C, SPI, UART   & wszystkie + 16 linii GPIO \\
+    Sygnały analogowe i PWM     & nie              & tak (przez linie AltMode) \\
+    Adresowanie                 & pozycyjne (ADDR1--ADDR8) & nie dotyczy \\
+    Typowe zastosowanie         & standardowy hat  & VESC, Betaflight \\ \bottomrule
+  \end{tabular}
+  \vspace{1em}
+
+  \raggedright
+  Oba tryby wykorzystują to samo złącze na kontrolerze MMS3. Haty ChainBus używają dwóch jego
+  rzędów, a hat AltMode -- wszystkich trzech.
+\end{frame}
+
+\begin{frame}{ChainBus -- zasilanie (rząd C)}
+  \begin{block}{Szyny zasilające}
+    \begin{itemize}
+      \item +5\,V -- zasilanie układów logicznych.
+      \item BRD\_VIN -- główne zasilanie hata, 12--48\,V.
+      \item +12\,V stby -- szyna pomocnicza.
+      \item GND -- masa.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Budżet mocy}
+    \centering
+    \small
+    \begin{tabular}{@{}lccc@{}}
+      \toprule
+      \textbf{Szyna} & \textbf{Napięcie} & \textbf{Prąd łączny} & \textbf{Prąd na hat (8 hatów)} \\ \midrule
+      +5\,V        & 5{,}0\,V      & 1{,}0\,A & 125\,mA \\
+      +12\,V stby  & 12{,}0\,V     & 0{,}5\,A & 65\,mA \\
+      BRD\_VIN     & 12--48\,V     & 1{,}5\,A & 185\,mA \\ \bottomrule
+    \end{tabular}
+  \end{block}
+  Hat o większym poborze prądu musi mieć własne złącze zasilające XT60.
+\end{frame}
+
+%=============== Część 4 ===============
+\sekcja{Część 4}{Realizacje i plany}
+
+\begin{frame}{Projekty przed wprowadzeniem systemu}
+  \begin{itemize}
+    \item \textbf{Ariadna} -- elektronika projektowana wyłącznie dla konkretnej konstrukcji, bez możliwości ponownego wykorzystania.
+    \item \textbf{Hefajstos V1} -- pierwsze próby modułowości, bez ujednoliconego standardu.
+  \end{itemize}
+  \begin{block}{Główne trudności}
+    \begin{itemize}
+      \item Każdy projekt wymagał zaprojektowania, uruchomienia i poprawienia nowej płytki.
+      \item Płytki nie były wymienne między robotami.
+      \item Rozwiązane wcześniej problemy trzeba było rozwiązywać od nowa.
+      \item Nowi członkowie musieli poznawać każdy system od podstaw.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Działające implementacje}
+  \begin{block}{Rodzina robotów Nomad}
+    \begin{itemize}
+      \item Nomad 1 -- pierwszy robot w pełni oparty na systemie ModuCard.
+      \item Nomad 2 -- rozbudowana platforma z większą liczbą kart.
+      \item Nomad 3 -- aktualna wersja; weryfikacja architektury w warunkach terenowych.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Zaobserwowane korzyści}
+    \begin{itemize}
+      \item Znaczne skrócenie czasu integracji nowego robota.
+      \item Łatwe uruchamianie i diagnostyka kart.
+      \item Raz zaprojektowana karta jest wykorzystywana w wielu projektach.
+      \item Wymiana uszkodzonego modułu podczas zawodów zajmuje kilka minut.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Projekty w trakcie realizacji}
+  \begin{itemize}
+    \item \textbf{Hefajstos V2+} -- system przetwarzania odpadów z druku 3D na filament.
+    \item \textbf{Cerber} -- robot patrolowy.
+    \item \textbf{Projekty obronne} -- zastosowania w technice obronnej.
+    \item \textbf{Betkon} -- drukarka 3D do wznoszenia struktur betonowych.
+    \item \textbf{Konarm} -- ramię robotyczne.
+  \end{itemize}
+  \vspace{1em}
+  Wszystkie projekty współdzielą karty komputera pokładowego i zasilacza, haty,
+  bibliotekę STMEpic oraz dokumentację.
+\end{frame}
+
+\zdjecie{Nomad 1}{nomad1.jpg}{}
+\zdjecie{Nomad 2}{nomad2.jpg}{}
+\zdjecie{Nomad -- kolejna wersja}{nomad_x.jpg}{}
+\zdjecie{Projekty obronne}{defence_tech.jpg}{}
+\zdjecie{Cerber}{cerber.png}{}
+\zdjecie{Betkon}{betkon.jpg}{}
+\zdjecie{Hefajstos}{hefajstos.jpg}{}
+\zdjecie{Konarm 2}{konarm2.jpg}{}
+
+\begin{frame}{Inne obszary zastosowań}
+  \begin{itemize}
+    \item Platformy ruchu (symulatory, platformy Stewarta).
+    \item Bezzałogowe statki powietrzne -- ModuCard jako autopilot i moduł ładunku użytecznego.
+    \item Drukarki 3D i obrabiarki CNC -- sterowanie ruchem i narzędziem.
+    \item Stanowiska badawcze -- akwizycja danych z wielu czujników.
+    \item Dydaktyka -- platforma do nauki systemów wbudowanych i robotyki oraz do realizacji prac naukowych.
+    \item Prototypowanie -- wykorzystanie istniejących kart i hatów do szybkiego i taniego sprawdzania nowych koncepcji.
+  \end{itemize}
+\end{frame}
+
+\zdjecie{Platforma Stewarta}{stewart_platform.png}{}
+\zdjecie{Bezzałogowy statek powietrzny}{drone.jpg}{}
+
+\begin{frame}{ModuCard a MiniModuCard -- porównanie}
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{ModuCard} & \textbf{MiniModuCard} \\ \midrule
+    Montowany w obudowie centralnej (rack Eurocard) & Montowany w pobliżu urządzeń peryferyjnych \\
+    Obsługuje złożone urządzenia (kamery, USB, Ethernet) & Obsługuje czujniki, przyciski, wyświetlacze, silniki \\
+    Zawiera komputer pokładowy, zasilacz, karty z mikrokontrolerami & Zawiera kontroler MMS3 i haty \\
+    Komunikacja przez backplane & Komunikacja przez ChainBus i ChainLink \\
+    Jednostka centralna robota & Układ wykonawczy i pomiarowy robota \\ \bottomrule
+  \end{tabularx}
+  \vspace{1em}
+
+  Oba systemy są komplementarne i nie konkurują ze sobą.
+\end{frame}
+
+%=============== Część 5 ===============
+\sekcja{Część 5}{Open source, dokumentacja, szablony}
+
+\begin{frame}{Publicznie dostępne zasoby}
+  \begin{block}{Repozytoria open source}
+    \begin{itemize}
+      \item Schematy i projekty PCB wszystkich kart, hatów i kontrolerów.
+      \item Biblioteka STMEpic.
+      \item Biblioteki sterowników hatów.
+      \item Dokumentacja interfejsów ChainLink i ChainBus.
+      \item Szablony projektów KiCad.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Korzyści z otwartości}
+    \begin{itemize}
+      \item Inne koła naukowe mogą korzystać z gotowych rozwiązań.
+      \item Rozwiązanie danego problemu mogło już zostać opracowane i udostępnione przez innych.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\tekstLP{Handbook -- dokumentacja systemu}{Zawartość}{
+  \item Specyfikacja systemów ModuCard i MiniModuCard.
+  \item Opis interfejsów i protokołów.
+  \item Wytyczne projektowania nowych płytek.
+  \item Przykłady krok po kroku.
+  \item Typowe błędy i sposoby ich unikania.
+  \item Uzasadnienie przyjętych rozwiązań.
+}{handbook_cover.png}
+
+\tekstLP{Szablony i proces projektowania płytek}{Szablon KiCad zawiera}{
+  \item Obrys płytki.
+  \item Rozmieszczenie złączy i otworów montażowych.
+  \item Wymagane układy (złącze ChainBus, adresowanie, EEPROM).
+  \item Wydzielony obszar na układy użytkownika.
+}{hat_template_pcb.png}
+
+\begin{frame}{Proces projektowania płytki}
+  \begin{enumerate}
+    \item Utworzenie kopii repozytorium szablonu.
+    \item Dodanie nowych elementów do schematu i projektu PCB.
+    \item Zamówienie płytek.
+    \item Uruchomienie i testy.
+  \end{enumerate}
+  \vspace{1em}
+  Projektowanie płytek zostanie omówione na osobnym seminarium.
+\end{frame}
+
+\begin{frame}{Programowanie -- STMEpic}
+  \footnotesize
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \begin{block}{Charakterystyka}
+        \begin{itemize}
+          \item Język C++.
+          \item Konfiguracja w plikach YAML definiujących zmienne przesyłane i odbierane przez CAN oraz udostępniane w ROS2.
+        \end{itemize}
+      \end{block}
+      \begin{block}{Zalety}
+        \begin{itemize}
+          \item Automatyzacja -- generowanie funkcji niskiego poziomu i struktur danych na podstawie opisu w YAML.
+          \item Spójność -- identyczne ramki danych u nadawcy i odbiorcy eliminują błędy implementacji protokołu.
+          \item Abstrakcja -- biblioteka realizuje identyfikację hatów i kart oraz obsługę protokołów.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{stmepic_logo.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.5em}
+  Programowanie zostanie omówione na osobnym seminarium.
+\end{frame}
+
+\begin{frame}{Uzasadnienie techniczne i ekonomiczne}
+  \footnotesize
+  \begin{block}{Modułowość}
+    \begin{itemize}
+      \item Te same płytki są wykorzystywane w wielu projektach bez modyfikacji.
+      \item Projektowanie elektroniki można rozpocząć bez znajomości pełnej listy wymagań.
+      \item Nowa funkcja wymaga jedynie nowej karty lub nowego hata, bez zmian w istniejących płytkach.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Eksploatacja}
+    \begin{itemize}
+      \item Szybka wymiana uszkodzonych modułów, również podczas zawodów.
+      \item Pojedyncza płytka jest prosta w projektowaniu.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Koszt}
+    \begin{itemize}
+      \item Pojedyncza płytka jest tania, więc błędy i uszkodzenia generują niewielkie koszty.
+      \item Większość płytek odwzorowuje płytki ewaluacyjne producentów układów, co ogranicza ryzyko błędów.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+%=============== Podsumowanie ===============
+\section{Podsumowanie}
+
+\begin{frame}{Podsumowanie}
+  \small
+  \begin{block}{Omówione zagadnienia}
+    \begin{itemize}
+      \item Struktura: ModuCard (jednostka centralna) i MiniModuCard (rozproszone peryferia) połączone przez ChainLink.
+      \item Warstwa fizyczna: backplane, karty komputera pokładowego, zasilacza i użytkowe, kontroler MMS3, haty.
+      \item Interfejsy: 2$\times$ CAN, USB, GPIO, ChainLink, ChainBus.
+      \item Zastosowania: roboty Nomad, Hefajstos, Cerber, Konarm i inne.
+      \item Otwartość: dokumentacja i projekty dostępne na licencji open source.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Najbliższe plany}
+    \begin{itemize}
+      \item Uruchomienie kontrolera MMS3.
+      \item Publikacja Handbooka.
+      \item Projektowanie nowych kart i hatów.
+      \item Wdrażanie systemu w kolejnych projektach koła.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}
+  \vfill
+  \begin{center}
+    {\fontsize{32}{38}\selectfont\color{PWRred}\textbf{Dziękujemy za uwagę}}\\[1em]
+    {\Large Pytania?}\\[1em]
+    \includegraphics[height=0.45\textheight]{nomad2.jpg}
+  \end{center}
+  \vfill
+\end{frame}
+
+\end{document}

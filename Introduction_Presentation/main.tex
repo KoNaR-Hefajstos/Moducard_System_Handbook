@@ -101,7 +101,9 @@
 
 %=============== Dane Tytułowe ===============
 \title[]{Wprowadzenie do systemu ModuCard}
-\author[Koło Naukowe]{Wojciech Szafrański}
+\subtitle{ModuCard i MiniModuCard}
+\author[KoNaR]{Wojciech Szafrański}
+\institute{Koło Naukowe Robotyków KoNaR}
 \date{\today}
 
 \begin{document}
@@ -114,40 +116,37 @@
 % --- Plan prezentacji ---
 \begin{frame}{Plan prezentacji}
     \begin{enumerate}
-        \item Wstęp
-        \item Gdzie go używamy
-        \item Duży ModuCard
-        \item Mały ModuCard
+        \item Wprowadzenie
+        \item Zastosowania
+        \item ModuCard
+        \item MiniModuCard
         \item Łączenie systemów
         \item Projektowanie
         \item Programowanie
         \item Mechanika
         \item Dokumentacja
-        \item Koniec
     \end{enumerate}
 \end{frame}
-
-% TODO: wszystkie example-image to placeholdery do podmiany na właściwe zdjęcia
 
 %=============== Wstęp ===============
 %\sekcja{Wstęp}
 
-\tekstLP[height=0.9\textheight]{Co to jest ModuCard}{Lego do projektów}{
-    \item System standardów do składania projektów
-    \item Duży i mały ModuCard
-    \item Ekstremalna modularność
-    \item Niski poziom wejścia projektowania
+\tekstLP[height=0.9\textheight]{Czym jest ModuCard}{Modułowy system elektroniki}{
+    \item System standardów sprzętowych do budowy urządzeń robotycznych
+    \item Dwie komplementarne części: ModuCard i MiniModuCard
+    \item Pełna modularność -- jedna płytka realizuje jedną funkcję
+    \item Niski próg wejścia dla nowych projektantów
 }{Moducard_and_the_boys.jpg}
 
-\tekstGD{Dlaczego go używamy}{Modularność}{
-    \item Łatwo coś wymienić, jak się zepsuje
-    \item Gotowe rozwiązania da się przenosić między projektami
-    \item Każda płytka jest prosta i tania
-    \item Można organicznie rozwijać projekt
+\tekstGD{Dlaczego ModuCard}{Zalety modularności}{
+    \item Szybka wymiana uszkodzonego modułu
+    \item Gotowe moduły przenoszone między projektami
+    \item Proste i tanie płytki
+    \item Stopniowa rozbudowa projektu w trakcie realizacji
 }{Inserting_cards_diagram.png}
 
 %=============== Gdzie go używamy ===============
-\sekcja{Gdzie go używamy}
+\sekcja{Zastosowania}
 
 \zdjecie{Nomad}{Nomad2.png}{}
 \zdjecie{Hefajstos}{Hefajstos.jpg}{}
@@ -155,12 +154,12 @@
 \zdjecie{Betcon}{Betcon.png}{}
 
 %=============== Duży ModuCard ===============
-\sekcja{Duży ModuCard}
+\sekcja{ModuCard}
 
-\tekstGD{Czym jest duży ModuCard}{Duży ModuCard to backplane + karty}{
-    \item Mózg całego systemu
+\tekstGD{Czym jest ModuCard}{Backplane i wpinane do niego karty}{
+    \item Jednostka centralna całego systemu
     \item Przetwarzanie i analiza danych
-    \item Podzespoły za duże na małego ModuCarda
+    \item Podzespoły wymagające znacznych zasobów
 }{ModuCard.jpg}
 
 \zdjecie{Backplane}{Backplane_solo.jpg}{}
@@ -169,74 +168,74 @@
 %=============== Rodzaje kart ===============
 \sekcja{Rodzaje kart}
 
-\zdjecie{Karta komputer pokładowy, np. Raspberry Pi CM5}{Dominik-sbc.png}{}
-\zdjecie{Karta zasilacz}{Card Power supply.jpg}{}
+\zdjecie{Karta komputera pokładowego, np. Raspberry Pi CM5}{Dominik-sbc.png}{}
+\zdjecie{Karta zasilacza}{Card Power supply.jpg}{}
 \zdjecie{Karta użytkowa, np. Navigation Card}{Moducard nav module.png}{}
 \zdjecie{Backplane z kartami}{ModuCard-rack.png}{}
 
-\tekstGD{Jak karty się komunikują}{Karty połączone są przez backplane}{
-    \item CAN -- główna komunikacja
-    \item USB -- debugging
-    \item STROBE -- synchronizacja
-    \item GPIO -- reszta
+\tekstGD{Komunikacja kart}{Karty są połączone przez backplane}{
+    \item CAN -- główny interfejs komunikacyjny
+    \item USB -- programowanie i debugowanie
+    \item Strobe -- synchronizacja czasowa
+    \item GPIO -- połączenia z sąsiednimi kartami
 }{Backplane_MM3.png}
 
 \tekstLP[trim=190 90 195 75,clip]{CAN}{Główna magistrala systemu}{
-    \item Odporny na zakłócenia -- sygnał różnicowy
-    \item Pewny przesył, błędne przesyłu są automatycznie wykrywane
+    \item Odporność na zakłócenia dzięki transmisji różnicowej
+    \item Niezawodna transmisja -- automatyczne wykrywanie błędów
     \item Standard w motoryzacji, robotyce i automatyce przemysłowej
     \item Łatwa integracja z ROS2
 }{CANBUS.jpg}
 
 %=============== Mały ModuCard ===============
-\sekcja{Mały ModuCard}
+\sekcja{MiniModuCard}
 
-\tekstGD{Czym jest mały ModuCard}{Mały ModuCard to płytka sterująca MMS3 + Haty}{
-    \item Ręce i oczy całego systemu -- silniki i czujniki
-    \item Współpracuje z dużym ModuCardem
-    \item Ale też może pracować niezależnie
+\tekstGD{Czym jest MiniModuCard}{Kontroler MMS3 i haty}{
+    \item Warstwa wykonawcza i pomiarowa -- napędy i czujniki
+    \item Współpracuje z systemem ModuCard
+    \item Może również pracować samodzielnie
 }{MiniModuCard.jpg}
 
 \zdjecie{MMS3 -- kontroler systemu}{MMS3_solo.jpg}{}
-\zdjecie{Hat -- moduł wykonawczy}{MMS3_Hat_Solo.jpg}{}
-\zdjecie{MMS3 + Haty}{MMS3_Full_stack.jpg}{}
+\zdjecie{Hat -- płytka wykonawcza}{MMS3_Hat_Solo.jpg}{}
+\zdjecie{Kontroler MMS3 z hatami}{MMS3_Full_stack.jpg}{}
 
-\tekstGD{Jak MMS3 steruje Hatami}{Haty są podłączone ChainBusem}{
+\tekstGD{Sterowanie hatami}{Haty są przyłączone magistralą ChainBus}{
     \item I2C
     \item SPI
     \item UART
-    \item HAT SELECT -- Multiplexowanie komunikacji
+    \item Linie adresowe ADDR1--ADDR8 -- wybór aktywnego hata
 }{MMS3_hat_selecting_diagram.png}
 
 \tekstGD{SPI, I2C, UART}{Najpopularniejsze protokoły do rozmowy z układami scalonymi}{
-    \item Standardowe sposoby, w jakie mikrokontroler rozmawia z układami scalonymi -- czujnikami, sterownikami, pamięciami
-    \item Prawie każdy układ obsługuje któryś z nich, więc pasuje do Hata
-    \item Każdy Hat ma swoją pule adresów I2C i CS dla SPI
+    \item Standardowe interfejsy komunikacji mikrokontrolera z układami scalonymi -- czujnikami, sterownikami, pamięciami
+    \item Niemal każdy układ obsługuje co najmniej jeden z nich
+    \item Każdy hat ma własną przestrzeń adresową I2C i linię CS dla SPI
 }{SPI_I2C_UART.png}
 
 %=============== Łączenie systemów ===============
 \sekcja{Łączenie systemów}
 
-\tekstGD{Jak połączyć duży ModuCard z małym}{Przez kartę adapter}{
-    \item Obydwa komunikują się przez CAN i USB
-    \item Wystarczy je do siebie podpiąć kablem RJ45
+\tekstGD{Łączenie ModuCarda z MiniModuCardem}{Za pośrednictwem karty adaptera}{
+    \item Oba systemy komunikują się przez CAN i USB
+    \item Połączenie realizuje przewód RJ45 (ChainLink)
 }{ModucardMMSlink.png}
 
-\zdjecie{Duży ModuCard połączony z małym}{Adapter+MMS3.jpg}{}
-\zdjecie{MMS3 można połączyć jeden za drugim}{MMS3_Daisy_chain.jpg}{}
-\zdjecie{2x MMS3 + Haty}{2xMMS3.jpg}{}
+\zdjecie{ModuCard połączony z MiniModuCardem}{Adapter+MMS3.jpg}{}
+\zdjecie{Szeregowe łączenie kontrolerów MMS3}{MMS3_Daisy_chain.jpg}{}
+\zdjecie{Dwa kontrolery MMS3 z hatami}{2xMMS3.jpg}{}
 
-\begin{frame}{Mały ModuCard -- stopnie integracji}
-    \begin{block}{Stopień 1: MMS3 z kilkoma Hatami}
-        Domyślny stopień -- jeden MMS3 steruje kilkoma Hatami podłączonymi do niego.
-        Umożliwia łatwe dodawanie i usuwanie Hatów oraz nowych funkcjonalności.
+\begin{frame}{MiniModuCard -- stopnie integracji}
+    \begin{block}{Stopień 1: kontroler MMS3 z hatami}
+        Wariant domyślny -- jeden kontroler MMS3 steruje kilkoma przyłączonymi hatami.
+        Umożliwia łatwe dodawanie i usuwanie hatów oraz nowych funkcji.
     \end{block}
-    \begin{block}{Stopień 2: MMS3 z Hatem AltMode}
-        Połączenie układów z kilku Hatów w jeden Hat AltMode. System jest mniejszy,
-        ale już nie modularny (MMS3 jest kompatybilny z Betaflight i VESC).
+    \begin{block}{Stopień 2: kontroler MMS3 z hatem AltMode}
+        Układy z kilku hatów połączone na jednym hacie AltMode. System jest mniejszy,
+        lecz nie jest już modularny (MMS3 jest zgodny z Betaflight i VESC).
     \end{block}
     \begin{block}{Stopień 3: pojedyncza płytka}
-        Połączenie mikrokontrolera i Hata AltMode na tym samym PCB.
+        Mikrokontroler i układy hata AltMode na wspólnej płytce drukowanej.
     \end{block}
 \end{frame}
 
@@ -246,10 +245,10 @@
 
 \sekcja{Projektowanie}
 
-\tekstGD{Jak zaprojektować Hata}{Zaczynasz od gotowego szablonu w KiCadzie}{
-    \item Szablon ma już obrys płytki, otwory montażowe, ChainBus i zasilanie
-    \item Dodajesz tylko swoją funkcję -- często jeden układ scalony
-    \item Instalacja programów i poradniki są opisane w Handbook'u 
+\tekstGD{Projektowanie hata}{Punktem wyjścia jest szablon projektu KiCad}{
+    \item Szablon zawiera obrys płytki, otwory montażowe, ChainBus i zasilanie
+    \item Projektant dodaje jedynie właściwą funkcję -- często jeden układ scalony
+    \item Konfiguracja narzędzi i wytyczne projektowe są opisane w Handbooku
 }{MMS3_hat_template_pcb.png}
 
 
@@ -257,29 +256,29 @@
 %=============== Programowanie ===============
 \sekcja{Programowanie}
 
-\tekstGD{Podłączenie się do mikrokontrolera}{Programowanie jest plug-and-play}{
-    \item Każda płytka ma na sobie programator
-    \item Wystarczy się podpiąć po USB-C
-    \item Można zdalnie programować z komputera pokładowego
+\tekstGD{Programowanie mikrokontrolerów}{Bez zewnętrznego programatora}{
+    \item Każda płytka ma wbudowany programator
+    \item Programowanie i debugowanie przez złącze USB-C
+    \item Zdalne programowanie z poziomu komputera pokładowego
 }{USB - Stealy Wheely.png}
 
-\tekstLP{Mały ModuCard}{Używamy Zephyra}{
-    \item Haty jako biblioteki -- kopiujesz między projektami
-    \item Ten sam kod na STM32, ESP32, nRF etc.
-    \item Zephyr to RTOS rozwijany przez Linux Foundation, używany w przemyśle
+\tekstLP{MiniModuCard}{System operacyjny Zephyr}{
+    \item Obsługa hatów w postaci bibliotek przenoszonych między projektami
+    \item Ten sam kod dla STM32, ESP32, nRF i innych
+    \item RTOS rozwijany pod auspicjami Linux Foundation, szeroko stosowany w przemyśle
 }{Zephyr_logo.png}
 
-\tekstLP{Duży ModuCard}{Używamy STMEPIC}{
-    \item Autorski framework programistyczny
-    \item Nakładka na HAL – mniej powtarzalnego kodu
-    \item Automatyczny generator ramek CAN
+\tekstLP{ModuCard}{Biblioteka STMEpic}{
+    \item Autorski szkielet programistyczny dla STM32
+    \item Warstwa abstrakcji nad HAL -- mniej powtarzalnego kodu
+    \item Automatyczne generowanie ramek CAN
 }{STM_epic.png}
 
 %=============== Mechanika ===============
 \sekcja{Mechanika}
 
-\zdjecie{Mocowanie dużego ModuCarda -- rack Eurocard}{Eurorack_wikipedia.jpg}{}
-\zdjecie{Mocowanie małego ModuCarda -- szyna DIN}{Din_rail_mount.jpg}{}
+\zdjecie{Mocowanie ModuCarda -- kaseta Eurocard}{Eurorack_wikipedia.jpg}{}
+\zdjecie{Mocowanie MiniModuCarda -- szyna DIN}{Din_rail_mount.jpg}{}
 
 %\tekstGD{Wymiary}{Skąd wziąć wymiary}{
 %    \item Wymiary są opisane w handbooku
@@ -289,13 +288,13 @@
 %=============== Zakończenie ===============
 
 
-\tekstLP{Dlaczego ModuCard}{Co zyskujemy}{
-    \item Łatwe projektowanie -- gotowe szablony
-    \item Organiczny rozrost -- dokładasz moduły w trakcie
-    \item Łatwy upgrade procesora
+\tekstLP{Podsumowanie}{Korzyści ze stosowania systemu}{
+    \item Łatwe projektowanie dzięki gotowym szablonom
+    \item Stopniowa rozbudowa -- moduły dodawane w trakcie projektu
+    \item Łatwa wymiana mikrokontrolera
     \item Proste i tanie płytki
-    \item Łatwy debug i programowanie -- jednym kablem
-    \item Open source
+    \item Programowanie i debugowanie jednym przewodem
+    \item Otwarte źródła (open source)
 }{6+1_boards.jpg}
 
 \sekcja{Zakończenie}
@@ -303,18 +302,17 @@
 \begin{frame}{Dokumentacja}
     \begin{columns}[c]
         \begin{column}{0.6\textwidth}
-            \begin{block}{Główną dokumentacją jest Handbook}
+            \begin{block}{Główną dokumentacją systemu jest Handbook}
                 \begin{itemize}
-                    \item To PDF opisujący całą elektronikę
-                    \item Jest stara, techniczna prezentacja
-                    \item Pracujemy nad stroną internetową
+                    \item Pełny opis systemu w formacie PDF
+                    \item Prezentacja techniczna -- szczegółowy przegląd systemu
+                    \item Strona internetowa -- w przygotowaniu
                 \end{itemize}
             \end{block}
-            \begin{block}{Jak masz pytania, to pisz do mnie}
+            \begin{block}{Kontakt}
                 \begin{itemize}
-                    \item Jestem: Wojtek Szafrański
+                    \item Wojciech Szafrański
                     \item Discord: @themuse061
-                    \item WhatsApp: +48 796 313 524
                 \end{itemize}
             \end{block}
         \end{column}
@@ -328,59 +326,58 @@
 \begin{frame}
     \vfill
     \begin{center}
-      {\fontsize{40}{40}\selectfont\color{PWRred}\textbf{Pytania?}}\\[1.5em]
-      \includegraphics[height=0.8\textheight]{Documentation_QR_Code.png}
+      {\fontsize{40}{40}\selectfont\color{PWRred}\textbf{Pytania?}}
     \end{center}
     \vfill
 \end{frame}
 
 %=============== Slajdy dodatkowe ===============
 
-\sekcja{Slajdy dodatkowe -- protokoły}
+\sekcja{Slajdy dodatkowe -- interfejsy}
 
-\tekstLP{Backplane}{Co przez niego idzie}{
+\tekstLP{Backplane}{Sygnały doprowadzone do kart}{
     \item 2$\times$ CAN
     \item 1$\times$ USB na kartę
-    \item 2$\times$ index
-    \item 2$\times$ STROBE
+    \item 2$\times$ Index
+    \item 2$\times$ Strobe
     \item 16$\times$ GPIO
-    \item Zasilanie 48\,V
+    \item Zasilanie Vbat (do 48\,V)
 }{backpane_protocol_example.png}
 
-\tekstLP{ChainLink}{Co przez niego idzie}{
+\tekstLP{ChainLink}{Sygnały złącza RJ45}{
     \item 2$\times$ CAN
     \item 1$\times$ USB
-    \item 12\,V
+    \item Zasilanie pomocnicze +12\,V stby
 }{ChainLink_Example.png}
 
-\tekstLP{ChainBus}{Co przez niego idzie}{
+\tekstLP{ChainBus}{Sygnały magistrali hatów}{
     \item SPI
     \item I2C
     \item UART
-    \item HAT SELECT
+    \item Linie adresowe ADDR1--ADDR8
     \item Zasilanie 5\,V
-    \item Zasilanie od 12\,V do 48\,V
+    \item Zasilanie BRD\_VIN (12--48\,V)
 }{Chainus_example.png}
 
 \sekcja{Slajdy dodatkowe -- zdjęcia}
 
-\zdjecie{Przykładowa karta -- nav module}{Moducard nav module.png}{}
+\zdjecie{Przykładowa karta -- karta nawigacyjna}{Moducard nav module.png}{}
 \zdjecie{Przykładowa karta -- komputer pokładowy CM5}{Dominik-sbc.png}{}
 \zdjecie{Przykładowa karta -- komputer pokładowy Orange Pi 5}{RPI-baord.png}{}
-\zdjecie{Przykładowa karta -- Arduino z shieldem relay}{Moducard arduino.png}{}
-\zdjecie{Przykładowy MMS3 -- STM32F405}{MMS3.png}{}
-\zdjecie{Przykładowy Hat -- Hat protocol}{hat protocol.png}{}
-\zdjecie{Przykładowy Hat -- Hat relay}{hat relay.png}{}
-\zdjecie{Przykładowy Hat -- Hat stepper}{hat stepper.png}{}
-\zdjecie{Przykładowy Hat -- Hat thermocouple}{hat thermocouple.png}{}
+\zdjecie{Przykładowa karta -- Arduino z nakładką przekaźnikową}{Moducard arduino.png}{}
+\zdjecie{Przykładowy kontroler -- MMS3 z STM32F405}{MMS3.png}{}
+\zdjecie{Przykładowy hat -- hat protocol}{hat protocol.png}{}
+\zdjecie{Przykładowy hat -- hat relay}{hat relay.png}{}
+\zdjecie{Przykładowy hat -- hat stepper}{hat stepper.png}{}
+\zdjecie{Przykładowy hat -- hat thermocouple}{hat thermocouple.png}{}
 
 
 \begin{frame}{Źródła}
     \begin{enumerate}
-        \item  https://www.motionandmechatronics.ca/features/guide-to-controller-area/ -- Logo CAN
-        \item   https://en.wikipedia.org/wiki/Eurorack -- Eurorack
-        \item https://www.raypcb.com/din-rail-mount-pcb/ -- szyna DIN
-        \item https://personales.upv.es/ancebfer/EMBEB/slides/T5.html -- SPI I2C UART
+        \item Logo CAN -- https://www.motionandmechatronics.ca/features/guide-to-controller-area/
+        \item Kaseta Eurorack -- https://en.wikipedia.org/wiki/Eurorack
+        \item Szyna DIN -- https://www.raypcb.com/din-rail-mount-pcb/
+        \item SPI, I2C, UART -- https://personales.upv.es/ancebfer/EMBEB/slides/T5.html
     \end{enumerate}
 \end{frame}
 

@@ -1,16 +1,15 @@
-
 % ============================================================
 %  ModuCard System 3 — Handbook
+%  Dokumentacja techniczna systemu ModuCard i MiniModuCard
 % ============================================================
 \documentclass[b5paper, 10pt, twoside]{book}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
 
 % ── Fonts ───────────────────────────────────────────────────
-% Body: Palatino (warm, slightly old-school)
-% Titles: Helvetica bold condensed (TI-style authority)
-\usepackage{palatino}
+\usepackage{tgpagella}
 \usepackage[scaled=0.92]{helvet}
 \usepackage{courier}
 
@@ -21,45 +20,36 @@
   inner=22mm, outer=18mm,
   headheight=13pt
 ]{geometry}
+\usepackage{graphicx}
 \usepackage{tabularx}
 \usepackage{float}
+\usepackage[font=small, labelfont=bf]{caption}
 
 % ── Colors ──────────────────────────────────────────────────
 \usepackage{xcolor}
-\definecolor{inkBlack}{RGB}{18, 16, 14}      % warm near-black (not cold)
-\definecolor{paperCream}{RGB}{250, 246, 235} % aged paper
-\definecolor{accentRed}{RGB}{185, 40, 30}    % TI-style accent
+\definecolor{inkBlack}{RGB}{18, 16, 14}
+\definecolor{accentRed}{RGB}{185, 40, 30}
 \definecolor{midGray}{RGB}{130, 125, 118}
 \definecolor{lightGray}{RGB}{210, 205, 195}
 
 % ── TikZ ────────────────────────────────────────────────────
 \usepackage{tikz}
-\usetikzlibrary{calc, decorations.pathmorphing, decorations.markings}
+\usetikzlibrary{calc, decorations.pathmorphing}
 
-% Hand-drawn line style — slight wobble
 \tikzset{
   hand/.style={
     decorate,
     decoration={random steps, segment length=4pt, amplitude=0.4pt},
     line cap=round, line join=round
-  },
-  handthick/.style={
-    decorate,
-    decoration={random steps, segment length=5pt, amplitude=0.5pt},
-    line width=2.2pt, line cap=round, line join=round
-  },
-  handfill/.style={
-    decorate,
-    decoration={random steps, segment length=3pt, amplitude=0.3pt},
-    line cap=round, line join=round, fill
   }
 }
 
 % ── Microtype & layout ──────────────────────────────────────
 \usepackage{microtype}
 \usepackage{ragged2e}
-\usepackage{multicol}
 \usepackage{setspace}
+\usepackage{multicol}
+\raggedbottom
 
 % ── Headers ─────────────────────────────────────────────────
 \usepackage{fancyhdr}
@@ -73,7 +63,6 @@
 % ── Chapter / section titles ────────────────────────────────
 \usepackage{titlesec}
 
-% Chapter: big slab number + hand-rule underneath
 \titleformat{\chapter}[hang]
   {\sffamily\bfseries\LARGE}
   {\thechapter}{1em}{}[\vspace{4pt}\titlerule]
@@ -89,35 +78,48 @@
   {\thesubsection}{1em}{}
 \titlespacing*{\subsection}{0pt}{*1}{*0.5}
 
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\small}
+  {\thesubsubsection}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{*1}{*0.4}
+
 % ── Utilities ───────────────────────────────────────────────
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{siunitx}
-\usepackage{listings}
+\sisetup{output-decimal-marker={,}}
+\usepackage{xurl}
 \usepackage{hyperref}
 \hypersetup{hidelinks}
 
-\lstset{
-  basicstyle=\footnotesize\ttfamily,
-  backgroundcolor=\color{lightGray!30},
-  frame=single, framerule=0.4pt,
-  rulecolor=\color{midGray},
-  numbers=left, numberstyle=\tiny\color{midGray},
-  breaklines=true
-}
-
-% ── Note box (hand-border style) ────────────────────────────
-\newcommand{\mcsbox}[2][Note]{%
-  \vspace{6pt}%
+% ── Ramka z uwagą ───────────────────────────────────────────
+% \uwaga[Tytuł]{Treść}
+\newcommand{\uwaga}[2][Uwaga]{%
+  \par\vspace{6pt}%
   \noindent
   \begin{tikzpicture}
-    \node[inner sep=7pt, text width=\dimexpr\linewidth-14pt] (txt)
+    \node[inner sep=7pt, text width=\dimexpr\linewidth-17pt] (txt)
       {\footnotesize\rmfamily\textbf{#1:} #2};
     \draw[hand, line width=1pt, inkBlack]
       (txt.north west) rectangle (txt.south east);
   \end{tikzpicture}%
-  \vspace{4pt}%
+  \par\vspace{4pt}%
 }
+
+% Słowa kluczowe wymagań normatywnych
+\newcommand{\MUSI}{\textsf{\textbf{MUSI}}}
+\newcommand{\MUSZA}{\textsf{\textbf{MUSZĄ}}}
+\newcommand{\NIEMOZE}{\textsf{\textbf{NIE MOŻE}}}
+\newcommand{\POWINIEN}{\textsf{\textbf{POWINIEN}}}
+\newcommand{\POWINNA}{\textsf{\textbf{POWINNA}}}
+\newcommand{\POWINNY}{\textsf{\textbf{POWINNY}}}
+\newcommand{\POWINNO}{\textsf{\textbf{POWINNO}}}
+\newcommand{\NIEPOWINIEN}{\textsf{\textbf{NIE POWINIEN}}}
+\newcommand{\NIEPOWINNA}{\textsf{\textbf{NIE POWINNA}}}
+\newcommand{\MOZE}{\textsf{\textbf{MOŻE}}}
+
+% Sygnały i nazwy sieci
+\newcommand{\sig}[1]{\texttt{#1}}
 
 \newcommand{\mcs}{\textsf{\textbf{MCS\,3}}}
 \newcommand{\mcsfull}{ModuCard System~3}
@@ -128,18 +130,18 @@
 % ============================================================
 
 % ────────────────────────────────────────────────────────────
-%  COVER — full page photo only
+%  Okładka
 % ────────────────────────────────────────────────────────────
+\newgeometry{margin=0pt}
 \begin{titlepage}
-  \newgeometry{margin=0pt}
   \thispagestyle{empty}
   \noindent
   \includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false]{photos/ModuCard-Handbook.png}
-  \restoregeometry
 \end{titlepage}
+\restoregeometry
 
 % ────────────────────────────────────────────────────────────
-%  VERSO — title page (TI inner style, warm paper)
+%  Strona tytułowa
 % ────────────────────────────────────────────────────────────
 \thispagestyle{empty}
 \color{inkBlack}
@@ -147,12 +149,11 @@
 \vspace*{10mm}
 
 {\sffamily\fontsize{8}{9}\selectfont\bfseries
-  \MakeUppercase{MODULAR MECHANICA 2026}}\par
+  \MakeUppercase{Koło Naukowe Robotyków KoNaR}}\par
 \vspace{14mm}
 
 \noindent\rule{\linewidth}{0.3pt}\par
 \vspace{8mm}
-% Inner title — mirrors TI-82 exactly
 {\sffamily\fontsize{40}{40}\bfseries\selectfont MCS\,3}\par
 \vspace{2mm}
 {\sffamily\fontsize{9}{10}\bfseries\selectfont
@@ -160,28 +161,29 @@
 \vspace{2mm}
 {\sffamily\fontsize{20}{20}\bfseries\selectfont
   \MakeUppercase{Handbook}}\par
+\vspace{4mm}
+{\sffamily\small Dokumentacja techniczna systemów ModuCard i~MiniModuCard}\par
 
-
-{\small\rmfamily
-  \vfill
+\vfill
+\noindent\begin{minipage}[b]{\linewidth}
+  \footnotesize\rmfamily
+  \begin{tabular}{@{}ll@{}}
+    Status dokumentu: & wersja robocza \\
+    Opracowanie:      & Wojciech Szafrański \\
+    Twórca standardu: & Artem Horiunov \\
+  \end{tabular}\par
   \vspace{3mm}
-  {\footnotesize\rmfamily
-    Copyright \textcopyright\ 2024 by Modular Card Consortium.
-    All rights reserved.\par
-    \vspace{2mm}
-    \textit{Modular Card System} and \textit{MCS} are trademarks of the
-    Modular Card Consortium. All other trademarks belong to their
-    respective owners.
-  }
-}
+  Dokument przeznaczony do użytku wewnętrznego Koła Naukowego Robotyków
+  KoNaR. Dopuszcza się jego udostępnianie osobom zainteresowanym
+  systemem ModuCard.
+\end{minipage}
 
 \clearpage
-\pagecolor{white}
 \color{black}
 
 
 % ────────────────────────────────────────────────────────────
-%  FRONT MATTER
+%  Spis treści
 % ────────────────────────────────────────────────────────────
 \frontmatter
 \pagestyle{fancy}
@@ -189,1558 +191,1857 @@
 \clearpage
 
 
-% ────────────────────────────────────────────────────────────
-%  CHAPTER 1 — INTRODUCTION
-% ────────────────────────────────────────────────────────────
 \mainmatter
 
-\chapter{Fork}
-\section{Dlaczego tak chaotycznie}
-ogólnie potrzebuję pisać i mieć gdzie pokazać nowym ludziom jak to działa. Jeśli będą rzeczy w różnych językach, pomieszane, powtórzone itd to sorka.
-Potrzeba żeby ktoś napisał jak to działa faktycznie, zrobił zdjęcia a potem się to rzuci do Chata "popraw to. make no mistake".
+% ============================================================
+\chapter{O dokumencie} \label{ch:o_dokumencie}
+% ============================================================
 
-\section{Sekcje}
-Wstępnie planowaliśmy podzielić handbooka na kilka książek, jedna dla elektronika jedna dla programisty etc. Ale mi się będzie łatwiej pisało w jednym pliku, więc here we are.
+\section{Cel i zakres}
+Niniejszy podręcznik stanowi dokumentację techniczną systemu \mcsfull{}
+(dalej: ModuCard), obejmującego dwa komplementarne standardy sprzętowe:
+\textbf{ModuCard} oraz \textbf{MiniModuCard}. Dokument opisuje architekturę
+systemu, interfejsy elektryczne i~komunikacyjne, wymagania stawiane
+poszczególnym płytkom oraz zalecane procedury projektowe.
 
-\section{Prezentacja}
-Kiedyś zrobiłem prezentację o ModuCardzie. Przerzucam wszystko co ważne w niej tutaj, w szczególności to co techniczne. Jeśli jej szukasz, to wszystko jest w tej książce jak na razie.
+Podręcznik jest przeznaczony dla członków koła naukowego, którzy
+projektują, programują lub integrują urządzenia oparte na systemie ModuCard,
+ze szczególnym uwzględnieniem osób rozpoczynających pracę z~systemem.
 
+\section{Status dokumentu}
+Dokument ma status wersji roboczej i~jest sukcesywnie uzupełniany.
+Najpełniej opisano część elektroniczną systemu MiniModuCard. Opis
+systemu ModuCard, oprogramowania oraz mechaniki jest na obecnym etapie
+niekompletny. Dokument zastępuje wcześniejszą prezentację techniczną
+systemu, której istotna treść została do niego przeniesiona.
 
-\section{Język}
-Spoko byłoby pisać dokumentację po angielsku, bo to poważny system a angielski to poważny język. Maybe another day.
-
-\section{Struktura}
-Zacznij czytać od Primera, tam jest ogólny opis systemu. W rozdziałach ModuCard - zasada działania masz trochę więcej szczegółów, a potem w kolejnych rozdziałach masz już wszystkie szczegóły. Znowu to samo powtarzam w rozdziałach projektowanie kart/hatów. Jak nie załapiesz, to zapytaj się kogoś z koła.
-
-\section{I reszta}
-
-Aktualnie książka jest do użytku wewnętrznego KoNaR-u, ale możecie na spokojnie ją udostępniać komu trzeba. Czasem będę rzucał inside joke'i albo nazwiskami jak coś.
-
-Fork jest mój, Wojtka Szafrańskiego (@themuse061 na Discordzie), a siedzę głównie w elektronice. Ona będzie najdokładniej opisana, mechanika też git powinna być, ale programowanie będzie tak sobie.
-
-\textbf{Oh, i możesz szukać "Jak projektować hat'a \ref{MiniModuCard - Projektowanie hatów}"  albo "jak projektować Karte \ref{Duży ModuCard - Projektowanie kart}"}
-
-% \chapter{Introduction}
-
-% \section{About This Handbook}
-
-% This handbook describes the \mcsfull\ (\mcs) interface standard —
-% a system of interlocking modular robotic cards that can be freely
-% combined, extended, and reconfigured without tools.
-
-% \mcsbox{Read this chapter in full before assembling any modules.
-%   Incorrect insertion order may damage bus termination circuits.}
-
-% The document is structured in four self-contained parts. Each part
-% can be read independently; cross-references indicate dependencies
-% where they exist.
-
-% \section{What Is \mcsfull?}
-
-% \mcs\ is a family of interchangeable robotic building blocks.
-% Every module exposes four standardised connector faces
-% (N, S, E, W) and communicates over a shared differential bus.
-% Modules are hot-swappable: the bus protocol detects insertion
-% and negotiates addresses automatically.
-
-% \medskip
-% \noindent Core properties at a glance:
-
-% \begin{itemize}[itemsep=3pt, topsep=4pt, leftmargin=*]
-%   \item \textbf{Power:} \SI{24}{\volt} shared rail,
-%         \SI{3}{\ampere} per face maximum
-%   \item \textbf{Data:} \SI{10}{\mega bit\per\second}
-%         half-duplex serial, CRC-16 framing
-%   \item \textbf{Addressing:} automatic negotiation on hot-attach
-%   \item \textbf{Topology:} tree or daisy-chain, up to 63 modules
-% \end{itemize}
-
-% \section{Conventions Used in This Handbook}
-
-% \begin{description}[style=nextline, leftmargin=10mm,
-%     itemsep=4pt, topsep=4pt]
-%   \item[\texttt{Monospace}]
-%         Register names, bus commands, and literal byte values.
-%   \item[\textbf{Bold sans}]
-%         First use of a defined term; see Glossary (Appendix~A).
-%   \item[{[ranges]}]
-%         Square brackets denote inclusive value ranges,
-%         e.g.\ \texttt{[0x00--0xFF]}.
-%   \item[Dimensions]
-%         All dimensions in millimetres at \SI{20}{\degreeCelsius}
-%         unless otherwise stated.
-% \end{description}
-
-% \mcsbox[Important]{Chapters marked $\star$ in the Table of Contents
-%   contain normative requirements (shall / shall not).
-%   All other chapters are informative.}
-
-% \section{How To Use This Handbook}
-
-% If you are a \textbf{hardware designer}, start with Part~I
-% (Mechanical) and Part~II (Electrical), then refer to Part~IV
-% (Conformance) for test procedures.
-
-% If you are a \textbf{firmware developer}, start with Part~III
-% (Communication Protocol), where the complete packet format and
-% API are defined.
-
-% If you are a \textbf{system integrator}, Part~I Chapter~3
-% (Assembly Rules) and Part~III Chapter~9 (Topology Planning)
-% are the most immediately useful sections.
-
-\chapter{Primer -> Zacznij tutaj} \label{Primer}
-\section{Co i po co - Część \#1 "Co"}
-ModuCard to system dwóch standardów do tworzenia projektów robotycznych. Można w nim zrobić roboty, które wykonują skomplikowane czynności (chodzenie, regulacja procesów technologicznych, wizja komputerowa i inne).
-
-Jest wymyślony w taki sposób, żeby zminimalizować ilość pracy włożoną w projektowanie i naprawianie robotów. Realizowane jest to przez używanie takich samych elementów w wielu miejscach. Te elementy są zgodne ze standardem, więc łatwo \textbf{je} zaprojektować oraz łatwo \textbf{do nich} zaprojektować mechanikę i programowanie. Czytaj: co tylko się da, ma takie same wymiary i złącza.
-
-\subsection{Duży ModuCard a MiniModuCard}
-\begin{itemize}
-  \item ModuCard (nazywany też dużym ModuCardem) -> Duże karty wpinane do backplate'a jak karta graficzna do płyty głównej. Na kartach dużego ModuCarda są bardziej wymagające peryferia, jakieś kamery, duże zasilacze, całe podsystemy. ModuCard to mózg całego systemu -> ma w sobie główny komputer systemu, analizuje dane, decyduje co zrobić dalej i steruje MiniModuCardem.
-  \item MiniModuCard -> Haty wpinane do MMS-a. MMS to płytka z mikrokontrolerem i zasilaczem 5V. Na hatach są proste układy, które robią jedną rzecz, np. sterowniki silników, czujniki jakości powietrza, sterowniki taśm LED, przekaźniki. MiniModuCard to ręce i oczy systemu - wykonują pracę, raportują wartości czujników etc.
+\section{Struktura dokumentu}
+\begin{itemize}[itemsep=2pt]
+  \item Rozdział~\ref{ch:wprowadzenie} przedstawia ogólną koncepcję
+        systemu i~jest zalecanym punktem wyjścia dla każdego czytelnika.
+  \item Rozdział~\ref{ch:slownik} zawiera definicje pojęć i~skrótów.
+  \item Rozdziały~\ref{ch:mms}--\ref{ch:integracja_systemow} stanowią
+        specyfikację elektryczną systemów MiniModuCard i~ModuCard oraz
+        sposobu ich łączenia.
+  \item Rozdział~\ref{ch:projektowanie_hata} jest praktycznym przewodnikiem
+        projektowania hata.
+  \item Rozdziały~\ref{ch:oprogramowanie} i~\ref{ch:mechanika} dotyczą
+        odpowiednio oprogramowania i~mechaniki.
+  \item Rozdział~\ref{ch:integrator} jest przeznaczony dla osób
+        odpowiedzialnych za integrację całego projektu.
+  \item Dodatki zawierają otwarte zagadnienia rozwojowe oraz wykaz
+        materiałów uzupełniających.
 \end{itemize}
 
+\section{Konwencje}
+\subsection{Wymagania normatywne}
+W rozdziałach zawierających wymagania stosuje się następujące słowa kluczowe:
+\begin{description}[itemsep=2pt, leftmargin=30mm, labelwidth=28mm]
+  \item[\MUSI{} / \MUSZA] wymaganie bezwzględne; płytka niespełniająca go nie jest
+        zgodna ze standardem.
+  \item[\NIEMOZE] bezwzględny zakaz.
+  \item[\POWINIEN] zalecenie; odstępstwo jest dopuszczalne wyłącznie
+        z~uzasadnionych przyczyn.
+  \item[\NIEPOWINIEN] rozwiązanie odradzane.
+  \item[\MOZE] rozwiązanie dopuszczalne, lecz nieobowiązkowe.
+\end{description}
 
-% /#\#/\/#\ Kijowa nazwa alert: MMS nazywa się tak samo jak MiniModuCard. System i jego cpu
+\subsection{Oznaczenia}
+\begin{itemize}[itemsep=2pt]
+  \item Nazwy sygnałów, sieci i~wyprowadzeń zapisuje się czcionką
+        o~stałej szerokości, np.~\sig{ADDR1}, \sig{BRD\_VIN}.
+  \item Linie adresowe hatów numeruje się od \sig{ADDR1} do \sig{ADDR8}.
+  \item Stan niski (\sig{LOW}) odpowiada napięciu \SI{0}{V}, stan wysoki
+        (\sig{HIGH}) napięciu \SI{3,3}{V}, o~ile nie zaznaczono inaczej.
+\end{itemize}
 
-ModuCard i MiniModuCard komunikują się ze sobą dwiema liniami CAN. Taki protokół komunikacyjny wymyślony do samochodów. Jest spoko, bo wiesz, że jak wyślesz jakąś paczkę danych, to na pewno dojdzie do adresata, ma priorytety wiadomości i inne. Te same linie CAN idą przez duży i mały ModuCard. 
+\section{Osoby kontaktowe}
+Pytania i~uwagi dotyczące dokumentu oraz systemu należy kierować do
+następujących osób:
 
-\subsection{Naprawa i wytrzymałość}
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    \textbf{Osoba} & \textbf{Zakres} \\ \midrule
+    Wojciech Szafrański & autor dokumentu, elektronika
+                          (Discord: \texttt{@themuse061}) \\
+    Artem Horiunov      & twórca standardu ModuCard, kontroler MMS3 \\
+    Max Książka         & oprogramowanie systemu MiniModuCard (Zephyr) \\
+    Patryk Dudziński    & autor biblioteki STMEpic \\
+    Damian Rados        & wdrożenie i~szkolenia z~biblioteki STMEpic \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
-Wszystkie elementy, z których złożony jest robot w ModuCardzie, są wymienialne. Jak ci się zepsuje jakaś karta, to możesz ją po prostu wyjąć i włożyć nową, dokładnie taką samą. Te złącza, na które się wpinają, Artem (ten, co ogólnie wymyślił ten standard) zakosił z kolei, więc są całkiem odporne. Jak raz chłopaki
-wjechali łazikiem w ścianę, to sytuacja była analogiczna do Nokii 3310 spadającej na podłogę. MiniModuCard też ma podobny wątek, fajne złącza, modularność,łatwa wymiana i tak dalej.
+
+% ============================================================
+\chapter{Wprowadzenie do systemu} \label{ch:wprowadzenie}
+% ============================================================
+
+\section{Czym jest ModuCard}
+ModuCard jest systemem dwóch standardów sprzętowych przeznaczonym do
+budowy urządzeń robotycznych, w~tym konstrukcji realizujących złożone
+zadania, takie jak lokomocja krocząca, regulacja procesów technologicznych
+lub przetwarzanie obrazu.
+
+Podstawowym celem systemu jest ograniczenie nakładu pracy związanego
+z~projektowaniem, uruchamianiem i~naprawą elektroniki. Cel ten
+realizowany jest poprzez wielokrotne wykorzystanie tych samych,
+ustandaryzowanych modułów. Ponieważ wymiary, złącza i~interfejsy
+komunikacyjne modułów są ujednolicone, zarówno same moduły, jak i~związane
+z~nimi rozwiązania mechaniczne oraz oprogramowanie mogą być projektowane
+raz i~stosowane w~wielu projektach.
+
+\section{ModuCard i MiniModuCard}
+System składa się z~dwóch komplementarnych części:
+
+\begin{description}[itemsep=4pt]
+  \item[ModuCard] (nazywany również dużym ModuCardem) -- system kart
+        wpinanych do wspólnej płyty bazowej (\emph{backplane}), analogicznie
+        do kart rozszerzeń w~komputerze. Karty ModuCard realizują funkcje
+        wymagające znacznych zasobów: komputer pokładowy, zasilacze, kamery
+        oraz kompletne podsystemy. ModuCard pełni funkcję jednostki
+        centralnej: przetwarza dane, podejmuje decyzje i~nadzoruje pracę
+        systemu MiniModuCard.
+  \item[MiniModuCard (MMS)] -- system niewielkich płytek wykonawczych
+        (\emph{hatów}) łączonych w~wieżę z~kontrolerem MMS3, czyli płytką
+        z~mikrokontrolerem i~przetwornicą \SI{5}{V}. Każdy hat realizuje
+        jedną funkcję, np.~sterowanie silnikiem, pomiar jakości powietrza,
+        sterowanie taśmą LED lub przełączanie przekaźników. MiniModuCard
+        realizuje warstwę wykonawczą i~pomiarową systemu.
+\end{description}
+
+ModuCard i~MiniModuCard komunikują się za pomocą dwóch magistral CAN.
+Protokół CAN, opracowany pierwotnie na potrzeby motoryzacji, zapewnia
+odporność na zakłócenia dzięki transmisji różnicowej, potwierdzanie
+odbioru ramek, automatyczne wykrywanie błędów oraz priorytetyzację
+wiadomości. Te same magistrale CAN są wspólne dla obu systemów.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Porównanie systemów ModuCard i~MiniModuCard}
+  \label{tab:porownanie}
+  \begin{tabularx}{\linewidth}{@{}lXX@{}}
+    \toprule
+    & \textbf{ModuCard} & \textbf{MiniModuCard} \\ \midrule
+    Umiejscowienie & centralnie, w~kasecie lub szafie sterowniczej
+                   & w~pobliżu urządzeń peryferyjnych \\
+    Typowe funkcje & komputer pokładowy, zasilanie, kamery, USB, Ethernet
+                   & czujniki, przyciski, wyświetlacze, napędy \\
+    Budowa         & backplane i~karty z~własnymi mikrokontrolerami
+                   & kontroler MMS3 i~do 8~hatów \\
+    Komunikacja    & backplane, CAN, USB & ChainBus, ChainLink (CAN, USB) \\
+    Rola           & jednostka centralna & warstwa wykonawcza i~pomiarowa \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Oba systemy są komplementarne i~nie stanowią dla siebie alternatywy.
+Wskazówki dotyczące doboru systemu do zadania zawiera
+sekcja~\ref{sec:dobor_systemu}.
+
+\section{Założenia projektowe}
+
+\subsection{Modularność}
+Różne konstrukcje robotyczne wykorzystują w~dużej mierze te same elementy:
+czujniki, napędy i~mikrokontrolery, różniące się jedynie sposobem
+połączenia. W~podejściu tradycyjnym każda konstrukcja wymagała
+zaprojektowania nowej płytki drukowanej zawierającej te same układy,
+a~uszkodzenie takiej płytki podczas testów oznaczało konieczność
+wykonania kolejnego egzemplarza.
+
+W~systemie ModuCard funkcjonalność dzieli się na niewielkie płytki,
+z~których każda realizuje jedną funkcję. Docelowe urządzenie powstaje
+przez połączenie odpowiedniego zestawu płytek. Płytka zaprojektowana
+i~oprogramowana raz może być stosowana w~kolejnych projektach bez
+modyfikacji, a~ponieważ standard jest otwarty, w~wielu przypadkach
+potrzebny moduł został już wcześniej opracowany przez innych członków
+koła.
+
+\subsection{Naprawialność i wymienność}
+Wszystkie elementy systemu są wymienne. Uszkodzony moduł, np.~karta
+zasilacza, może zostać wyjęty i~zastąpiony identycznym egzemplarzem
+zapasowym bez ingerencji w~pozostałą część elektroniki. Ogranicza to
+zarówno czas przestoju, np.~podczas zawodów, jak i~koszt naprawy,
+ponieważ wymianie podlega pojedynczy moduł, a~nie cała płyta główna
+urządzenia.
+
+Złącza kart ModuCard zostały zaczerpnięte z~rozwiązań stosowanych
+w~kolejnictwie i~charakteryzują się wysoką odpornością mechaniczną,
+co potwierdziła eksploatacja w~łazikach koła. System MiniModuCard
+wykorzystuje analogiczne założenia.
+
+\subsection{Stopniowa rozbudowa}
+Nowa funkcjonalność wymaga jedynie dołożenia nowego modułu (karty lub
+hata), bez przeprojektowywania istniejących, działających płytek.
+Pozwala to rozpocząć projekt bez znajomości pełnej listy wymagań
+i~uzupełniać go w~trakcie realizacji, np.~o~dodatkowe czujniki
+odległości.
+
+\subsection{Prostota i niski koszt}
+Projektowanie nowego modułu rozpoczyna się od gotowego szablonu,
+zawierającego obrys płytki, złącza i~elementy wymagane przez standard.
+Projektant uzupełnia jedynie właściwą funkcjonalność, często ograniczającą
+się do jednego układu scalonego. Niewielkie, proste płytki są tanie
+w~produkcji, dzięki czym koszt ewentualnego błędu projektowego jest niski.
 
 \subsection{Uniwersalność}
+System nie jest ograniczony do robotów mobilnych. Może być stosowany
+w~instalacjach technologicznych, czego przykładem jest Hefajstos
+(urządzenie do przetwarzania odpadów na filament do druku 3D). Kontroler
+MMS3 z~hatami może również pracować samodzielnie, jako odpowiednik
+platformy Arduino z~zestawem gotowych modułów rozszerzeń, np.~w~prostych
+instalacjach automatyki budynkowej.
 
-Oh, i w ModuCardzie można nie tylko robić duże i poważne roboty. Nawet nie tylko roboty. Jak chcesz, to możesz robić instalację produkcyjną, jak w Hefajsosie (maszyna do przerobu odpadów w filament 3D) albo wziąć tylko MiniModuCarda i używać go jak Arduino. Wpinasz hata z przekaźnikiem, jakieś PWM-y i komunikację po UART i już możesz przełączać żarówki w smart home'ie.
+\section{Budowa systemu}
 
-I to były słowa. Co do zdjęć...
-\newpage
-\subsection{ModuCard zdjęcia}
+\subsection{ModuCard}
+\begin{itemize}[itemsep=2pt]
+  \item Podstawą systemu jest \textbf{backplane}, do którego wpina się karty.
+  \item Backplane doprowadza do kart zasilanie oraz interfejsy
+        komunikacyjne: 2$\times$CAN, 1$\times$USB, 16$\times$GPIO
+        i~2$\times$Strobe.
+  \item Wyróżnia się trzy typy kart:
+        \begin{enumerate}[itemsep=1pt]
+          \item \textbf{karta komputera pokładowego} -- nadzoruje pracę
+                całego systemu (np.~Raspberry Pi),
+          \item \textbf{karta zasilacza} -- zasila system,
+          \item \textbf{karta użytkowa} -- realizuje właściwe funkcje
+                urządzenia, np.~obsługę kamer lub radarów.
+        \end{enumerate}
+  \item ModuCard realizuje zazwyczaj sterowanie nadrzędne, jednak jego
+        rola zależy od zastosowanego zestawu kart.
+\end{itemize}
 
-\begin{figure}[!h]
+\subsection{MiniModuCard}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Kontroler MMS3} -- płytka z~mikrokontrolerem sterującym
+        hatami.
+  \item \textbf{Haty} -- do ośmiu płytek wykonawczych, np.~sterowników
+        silników lub przetworników termopar. Ich rola jest analogiczna do
+        nakładek (\emph{shieldów}) platformy Arduino.
+  \item Kontroler komunikuje się z~hatami za pomocą interfejsów SPI, I2C
+        i~UART, poprzez dwurzędowe złącze goldpin (ChainBus).
+  \item Kontroler jest wyposażony w~złącza ChainLink (RJ45), którymi
+        wyprowadzono magistralę USB i~dwie magistrale CAN.
+\end{itemize}
+
+\subsection{Połączenie systemów}
+Złącze ChainLink kontrolera MMS3 można przyłączyć do backplane'u
+ModuCarda za pośrednictwem karty adaptera. Komputer pokładowy komunikuje
+się wówczas w~jednolity sposób zarówno z~kartami ModuCard, jak
+i~z~kontrolerami MiniModuCard. Szczegóły opisano
+w~rozdziale~\ref{ch:integracja_systemow}.
+
+W~uproszczeniu: backplane pełni rolę szafy sterowniczej, w~której
+montowane są jednostki obliczeniowe i~podsystemy wymagające znacznych
+zasobów (karty). Z~szafy wyprowadzony jest przewód (ChainLink) łączący ją
+z~kontrolerami MMS3 rozmieszczonymi w~konstrukcji robota, które sterują
+napędami i~odczytują stan czujników.
+
+\section{Przykłady wykonania}
+
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/moducard one board.png}
   \caption{Pojedyncza karta ModuCard}
-  %\label{fig:NoLabel}
 \end{figure}
 
-\begin{figure}[!h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/Moducard Backplane.png}
-  \caption{Backplane ModuCard. Do niego wpina się karty}
-  % \label{fig:Nomad_ModuCard}
+  \caption{Backplane systemu ModuCard}
 \end{figure}
 
-\begin{figure}[!h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{photos/Nomad_ModuCard.png}
-  \caption{Na zdjęciu są karty dużego ModuCarda wpięte do Backplane'a. Zdjęcie z robota Nomad}
-  % \label{fig:NoLabel}
+  \caption{Karty ModuCard zamontowane w~backplanie robota Nomad}
 \end{figure}
-% /#\#/\/#\ To zdjęcie jest trochę kijowe
-
-\newpage
-\subsection{MiniModuCard zdjęcia}
-
-Tiaaa, musze tu coś dodać i guess
-
-%/#\#/\/#\ Dodaj zdjęcie MMS3 z wieżą hatów
-\newpage
-\section{Co i po co - Część \#2 "Po co"}
-Iii wracamy do słów.
-
-\subsection{Modularność}
-Cały ten system wyszedł z tego, że w sumie wszystkie roboty potrzebują tego samego - te same czujniki, te same silniki, te same procesory. Tylko
-w innych miejscach podpięte. Więc każdy robot miał nową płytkę PCB z tymi samymi elementami, ale z innymi złączami. Każda płytka mogła się zepsuć przy testowaniu. Weź teraz lutuj drugą albo projektuj to samo do nowego projektu, idzie się zanudzić.
-
-Żeby rozwiązać ten problem, w obu częściach systemu wszystko jest podzielone na mniejsze płytki, które robią tylko jedną rzecz. Kilka takich płytek
-łączysz ze sobą, żeby robiły kilka rzeczy i masz gotowego robota! Od razu możesz zamówić 5 płytek zlutowanych, bo przydadzą się do innego projektu, więc nie szkoda kasy.
-
-Jak raz zrobisz dobrą płytkę ze sterownikiem do silników, to idzie do wszystkich projektów. Nie musisz jej projektować ani programować od nowa do każdego, bo to jest to samo. I prawdopodobnie już ktoś kiedyś zaprojektował to, co potrzebujesz, a standard jest open source, to możesz sobie ukraść.
-
-\subsection{Naprawa przez wymienialność}
-Dodatkowo mega łatwo jest to wszystko naprawiać i modyfikować - jak coś ci się spali przy testowaniu robota, to wystarczy wyjąć zepsutą kartę "zasilacz 230" i włożyć zapasową. Są małe, więc szybki swap, kilka złączy przepiąć i na piwo. Plus tanio wychodzi, bo wymieniłeś tylko zasilacz, a nie całą płytę główną robota, więc możesz wziąć 2 piwa zamiast jednego (;
-
-\subsection{Modularność jako organiczny rozrost}
-A co do modyfikowania, to jak nagle się okaże, że potrzebujesz np. jeszcze jednego serwa w projekcie albo czegoś, to zamiast projektować od nowa "ROBOT MOTOR MAIN BOARD", która już działa, to wystarczy dołożyć nowy moduł (hata/kartę), który to wysteruje. Nie musisz wiedzieć wszystkiego, co potrzebujesz na samym początku. Możesz w połowie projektu uznać, że w sumie fajnie byłoby mieć czujniki odległości, bez których myślałeś, że się obejdzie.
-
-\subsection{Podział na mniejsze elementy jako prostota}
-Dalej, łatwo to projektować. Masz gotowe szablony projektów, na których już są podstawowe elementy, obrysy płytek i tylko dodajesz swoją funkcjonalność, często tylko 1 układ. I taka mała i prosta płytka tanio wychodzi, więc jak ją źle zaprojektujesz, to whatever.
-
-\newpage
-\section{Co i po co - Część \#3 "Co ale konkrety"}
-
-Duży ModuCard składa się z:
-\begin{itemize}
-  \item Backplane'a, do którego wpięte są karty.
-  \item Backplane podłącza zasilanie i komunikację do kart.
-  \item Komunikacja jest w postaci 2x CAN, 1x USB, 16x GPIO i 2x Strobe
-  \item Są 3 typy kart:
-  \item 1. Karta Komputer pokładowy - steruje całym systemem (np. Raspberry Pi).
-  \item 2. Karta Zasilanie - zasila system, duh.
-  \item 3. Karta Użytkowa - na niej są rzeczy, które faktycznie coś robią - kamery, radary i inne duże poważne rzeczy.
-  \item Duży ModuCard zwykle zajmuje się wysokim sterowaniem, ale może robić cokolwiek, zależy jakie karty do niego włożysz.
-\end{itemize}
-
-Teraz mały ModuCard. On składa się z:
-
-\begin{itemize}
-  \item MMS3 MCU - Jedna płytka z mikrokontrolerem, który kontroluje haty.
-  \item Hatów - Do 8 płytek wykonawczych. Są np. sterownikiem silników, przetwornikiem termopary etc.
-  \item (myśl o hatach jak o shieldach do Arduino, ale można ich dać aż 8).
-  \item MCU i haty komunikują się po SPI, I2C i UART takim dużym złączem goldpin z dwoma rzędami.
-  \item MCU ma złącze ChainLink (złączka RJ45, ta ethernet), na którym jest USB i 2x CAN
-\end{itemize}
-
-I teraz ważne: to złącze ChainLink MMS3 z 2x CAN i USB można podłączyć do backplane'a dużego ModuCarda. Dzięki temu Raspberry z dużego ModuCarda może jednocześnie rozmawiać z kartami dużego ModuCarda i MiniModuCardem. Dzięki temu cały system, duży i mały
-ModuCard są w idealnej harmonii, dopełniają siebie.
-
-\subsection{To samo, ale bardziej łopatologicznie}
-Masz dużą szafę sterowniczą (Backplane), do której montujesz duże mózgi i poważne układy (karty). Od tej szafy odchodzi kabel (ChainLink), który idzie do małych sterowników (MMS) rozrzuconych po całym robocie, które ruszają silnikami i odczytują przyciski.
-
-Trzymam kciuki, że chociaż ogólnie łapiesz, z czym to się je. Powodzenia z resztą dokumentacji (;
 
 
+% ============================================================
+\chapter{Słownik pojęć i skrótów} \label{ch:slownik}
+% ============================================================
 
-\chapter{Skróty i nazwy własne}
-Jest dużo różnych protokołów, płytek i wgl. Tu jest lista:
+\begin{description}[style=nextline, leftmargin=8mm, itemsep=4pt]
+  \item[AltMode]
+        Trzeci rząd wyprowadzeń złącza kontrolera MMS3, na który
+        wyprowadzono wolne piny mikrokontrolera, oraz tryb pracy hata
+        wykorzystującego ten rząd (sekcja~\ref{sec:altmode}).
+  \item[Backplane]
+        Płyta bazowa systemu ModuCard, do której wpina się karty.
+        Doprowadza do nich zasilanie oraz interfejsy 2$\times$CAN,
+        1$\times$USB, 2$\times$Index, 2$\times$Strobe i~16$\times$GPIO.
+  \item[ChainBus]
+        Magistrala łącząca kontroler MMS3 z~hatami. Obejmuje interfejsy
+        SPI, I2C, UART, linie adresowe \sig{ADDR1}--\sig{ADDR8} oraz
+        zasilanie.
+  \item[ChainLink]
+        Połączenie kontrolerów MMS3 z~backplane'em ModuCarda, realizowane
+        na złączu RJ45. Obejmuje 2$\times$CAN, 1$\times$USB i~zasilanie
+        \sig{+12V\_stby}. W~starszych materiałach określane jako
+        MMS-Link.
+  \item[Gałąź MMS3]
+        Kilka kontrolerów MMS3 połączonych szeregowo za pomocą ChainLink.
+  \item[Hat]
+        Płytka wykonawcza systemu MiniModuCard, realizująca jedną funkcję
+        i~wpinana do kontrolera MMS3 lub do poprzedniego hata.
+  \item[IC]
+        (ang.~\emph{integrated circuit}) Układ scalony.
+  \item[Karta ModuCard]
+        Płytka wpinana do backplane'u. Wyróżnia się kartę komputera
+        pokładowego (Gateway), kartę zasilacza (PSU) oraz karty użytkowe,
+        do których należy również karta adaptera.
+  \item[Kontroler MMS3]
+        Płytka z~mikrokontrolerem sterująca wieżą hatów i~komunikująca się
+        z~ModuCardem przez CAN. Oznaczenie MMS3 odnosi się do trzeciej
+        generacji kontrolera.
+  \item[MCU]
+        (ang.~\emph{microcontroller unit}) Mikrokontroler.
+  \item[MMS]
+        (ang.~\emph{MiniModuCard System}) System MiniModuCard.
+  \item[PCB]
+        (ang.~\emph{printed circuit board}) Płytka drukowana.
+  \item[Wieża MMS3]
+        Kontroler MMS3 wraz z~dołączonymi do niego hatami.
+\end{description}
 
-\begin{itemize}
-  \item MMS - W zależności od kontekstu:
-        \begin{itemize}
-          \item Albo chodzi o MiniModuCard System.
-          \item Albo o płytkę z mikrokontrolerem sterującą całą wieżą hatów. Ta, która po CAN-ie rozmawia.
-          \item Raczej jak chodzi o płytkę z MCU to jest MMS3, a jak system to MMS.
-          \item Często też pisze Kontroler MiniModuCard jako MMS3.
-          \item Ogólnie nazwy są jeszcze płynne.
-        \end{itemize}
-  \item Backplane -> płytka w dużym ModuCardzie, do której wpina się karty. Ma w sobie 2x CAN, 4x GPIO, 1x USB i zasilanie.
-  \item ChainLink -> połączenie między MMS3 a backplanem dużego ModuCarda. Ma 2x CAN, 1x USB, 12V stby.
-  \item ChainBus -> magistrala komunikacyjna między kontrolerem a hatami.
-  \item Karta ModuCard:
-        \begin{itemize}
-          \item Karta Komputera pokładowego / Gateway (to samo)
-          \item Karta Zasilacza.
-          \item Karta Użytkowa/Mikrokontrolerowa (to samo).
-        \end{itemize}
-  \item MCU - Mikrokontroler.
-  \item Wieża, drzewko MMS3 -> 1 lub więcej hatów połączonych z Kontrolerem MiniModuCard.
-  \item Sznurek/gałąź MMS3 -> kilka MMS3 podłączonych ze sobą po ChainLink.
-  \item IC - Integrated Circuit, układ zinetgrowany. Cokolwiek co jest małym czarnym boxem z nóżkami i lutujesz na PCB
-  \item PCB - Printed circuit board. Taka zielona płytka drukowana na której jest elekotrnika
-  \item Zielony - Kolor definowany jako światło o długości fali 550nm
-  \item Fala - Okay starczy mi. Takie na morzu co się rusza i jest z wody.
-\end{itemize}
+\uwaga{Skrót MMS bywa w~praktyce stosowany zarówno w~odniesieniu do
+systemu MiniModuCard, jak i~do samego kontrolera. W~niniejszym dokumencie
+system określa się nazwą MiniModuCard (MMS), a~płytkę z~mikrokontrolerem
+nazwą \emph{kontroler MMS3}.}
 
-\chapter{Książka elektroniczna}
-% /#\#/\/#\ zrób chapter o złączach jakie używamy (XT60, JST-XH etc)
-\section{MiniModuCard - zasada działania} \label{MiniModuCard - zasada działania}
-\subsection{Overview}
-Jak masz dużego ModuCarda, to każda kartka ma swój MCU i gdybyś robił osobną kartę na każdy feature (sterownik silnika, kontroler LED-ów), to wyszłoby ci drogo, połowy kanałów byś nie użył i te wszystkie karty potrzebują dużo miejsca. + parę innych problemów.
 
-Więc zrobiliśmy mniejszy system, MiniModuCard. Basically Arduino, do którego dopinasz shieldy, ale można dużo tych shieldów dawać i sterować tym po CAN-ie, który łączysz potem z ROS-em (Robot Operating System). Arduino w naszym wypadku to płytka kontroler, a shield to hat.
+% ============================================================
+\chapter{MiniModuCard} \label{ch:mms}
+% ============================================================
 
-\subsubsection{MiniModuCard - Hat}
+\section{Zasada działania} \label{sec:mms_zasada}
+W~systemie ModuCard każda karta jest wyposażona we własny mikrokontroler.
+Realizowanie każdej funkcji (np.~sterownika silnika lub sterownika diod
+LED) na osobnej karcie byłoby kosztowne, prowadziłoby do niewykorzystania
+znacznej części zasobów kart i~wymagałoby dużej przestrzeni montażowej.
+Z~tego względu opracowano mniejszy system -- MiniModuCard.
 
-Na hacie zwykle masz 1-2 IC, które coś robią, np. sterownik krokówki. Wyjścia są wyprowadzone na złączki JST-XH na długiej krawędzi płytki, a wszystko co konfiguracyjne na krótką krawędź. Tanio i łatwo to zaprojektować. Niby mało, ale w jednym projekcie używasz kilku hatów, np. możesz zrobić przycisk włącz-wyłącz na hacie GPIO, dodać hata LED do wyświetlania statusu, hat protocol z konwerterem UART -> RS485 i już masz elektronikę do sterowania falownikiem dla silnika 230V. Chcesz utrzymywać haty proste z jedną funkcjonalnością, żeby łatwo było składać je ze sobą.
+Zasada działania MiniModuCarda jest analogiczna do platformy Arduino
+z~nakładkami: rolę płytki bazowej pełni kontroler MMS3, a~rolę nakładek --
+haty. W~odróżnieniu od Arduino do jednego kontrolera można dołączyć
+do ośmiu hatów, a~kontroler może komunikować się przez CAN z~komputerem
+pokładowym pracującym pod kontrolą ROS (\emph{Robot Operating System}).
 
-Dalej, haty bardzo łatwo dodawać i odejmować z projektu, więc możesz postawić połowę elektroniki na nogi i dopiero potem zacząć projektować resztę. Nie musisz robić reworku softu od zera jak w normalnych projektach. Możesz wziąć na szybko hata z innej części projektu na testy, zanim zamówisz więcej. Możesz zacząć projekt, nie wiedząc czego potrzebujesz i na bieżąco robić haty.
+\subsection{Hat}
+Hat zawiera zazwyczaj jeden lub dwa układy scalone realizujące określoną
+funkcję, np.~sterownik silnika krokowego. Wyjścia wyprowadzone są na
+złącza JST-XH na długiej krawędzi płytki, a~elementy konfiguracyjne -- na
+krótkiej krawędzi. Haty są proste i~tanie w~projektowaniu, a~złożoną
+funkcjonalność uzyskuje się przez ich łączenie. Przykładowo, układ
+sterowania falownikiem silnika \SI{230}{V} można zestawić z~hata GPIO
+(przycisk załączający), hata LED (sygnalizacja stanu) oraz hata protocol
+(konwerter UART--RS485).
 
-\subsubsection{MiniModuCard - Kontroler}
+Haty można dodawać i~usuwać w~dowolnym momencie realizacji projektu.
+Umożliwia to uruchomienie części elektroniki przed zaprojektowaniem
+pozostałych modułów, wykorzystanie hata z~innego projektu do testów
+przed zamówieniem kolejnych egzemplarzy oraz rozwijanie projektu
+w~miarę precyzowania wymagań.
 
-MCU komunikuje się z hatem po SPI, I2C, UART i może wybierać, do którego hata się podłącza. Możesz myśleć o tym, że wszystkie linie komunikacji są podłączone do każdego hata przez przekaźnik, więc możesz je kompletnie odłączyć (IRL jest bus switch zamiast przekaźnika), więc z punktu widzenia twojego hata masz swoje własne linie SPI i UART. Tylko jeśli na swoim hacie potrzebujesz więcej niż jedno SPI albo UART, to musisz kombinować, np. jak na hacie protocol albo thermocouple.
+\subsection{Kontroler}
+Mikrokontroler kontrolera MMS3 komunikuje się z~hatami za pomocą
+interfejsów SPI, I2C i~UART i~wybiera hat, z~którym prowadzi komunikację.
+Linie magistral są doprowadzone do każdego hata za pośrednictwem
+przełącznika magistrali (\emph{bus switch}), który pozwala całkowicie je
+odłączyć. Z~punktu widzenia hata dostępne są zatem dedykowane linie SPI
+i~UART. Jeżeli hat wymaga więcej niż jednego interfejsu SPI lub UART,
+należy zastosować rozwiązanie dodatkowe (zob.~hat protocol lub hat
+thermocouple).
 
-MCU zajmuje się kontrolą wszystkich rzeczy, które są na hacie, czyli rozmawia z IC i steruje nimi. (btw, możesz dać też co-procesor, czyli jakieś mniejsze MCU na hata, jeśli nie ma IC do tego, zob. hat relay). Jego zadaniem jest też komunikowanie się CAN-em z komputerem pokładowym dużego ModuCarda i raportowanie stanu czujników oraz sterowaniem silnikami i innymi efektorami.
+Mikrokontroler steruje wszystkimi układami umieszczonymi na hatach.
+W~przypadku braku odpowiedniego układu scalonego na hacie można umieścić
+koprocesor -- mniejszy mikrokontroler realizujący daną funkcję
+(zob.~hat relay). Zadaniem kontrolera jest również komunikacja przez CAN
+z~komputerem pokładowym ModuCarda, raportowanie stanu czujników oraz
+sterowanie napędami i~innymi elementami wykonawczymi.
 
-MCU można programować przez port USB, ale też zdalnie przez ChainLink. (Można flashować MCU zdalnie z poziomu komputera pokładowego dużego ModuCarda)
+Kontroler można programować lokalnie przez złącze USB-C lub zdalnie,
+z~poziomu komputera pokładowego, przez ChainLink. Kontroler może również
+pracować samodzielnie, bez ModuCarda i~magistrali CAN, jako
+mikrokontroler z~zestawem gotowych, oprogramowanych modułów rozszerzeń.
 
-To, i jak tak ci bardziej odpowiada, to możesz użyć MCU bez dużego ModuCarda i CAN-a, żeby mieć mikrokontroler z masą gotowych i obkodzonych kart rozszerzeń.
+Sposób połączenia MiniModuCarda z~ModuCardem opisano
+w~sekcji~\ref{sec:karta_adapter}, a~kryteria wyboru systemu --
+w~sekcji~\ref{sec:dobor_systemu}.
 
-\subsubsection{I ważne, MMS można seamless podłączyć z Duży moducard -> \ref{karta_adapter}}
+\section{Kontroler MMS3} \label{sec:mms3}
+Kontroler jest główną płytką systemu MiniModuCard. Steruje hatami oraz
+komunikuje się z~ModuCardem.
 
-\subsubsection{Oh, i to może cie też interesować}
-Kiedy którego użyć -> \ref{Kiedy_ktorego_uzyc}
-
-\section{MiniModuCard - Kontroler}
-
-Kontroler MiniModuCarda to główna płytka tego systemu. Ona steruje hatami oraz raportuje do dużego ModuCarda.
-
-\subsection{Jakie złącza}
-MMS3 ma:
-\begin{itemize}
-  \item Złącze ChainBus + AltMode (AltMode możesz ignorować zob. \ref{AltMode}) do podłączania hatów.
-  \item 2x złącze XT60 do zasilania.
-  \item 2x złącze ChainLink do podłączenia do dużego ModuCarda.
-  \item USB-C do debugowania i flashowania.
+\subsection{Złącza}
+Kontroler MMS3 jest wyposażony w:
+\begin{itemize}[itemsep=1pt]
+  \item złącze ChainBus z~rzędem AltMode (sekcja~\ref{sec:altmode}) do
+        przyłączenia hatów,
+  \item dwa złącza zasilające XT60,
+  \item dwa złącza ChainLink (RJ45) do połączenia z~ModuCardem i~kolejnymi
+        kontrolerami,
+  \item złącze USB-C do programowania i~debugowania.
 \end{itemize}
 
 \subsection{Komunikacja z hatami}
-Jak pisałem w zasadzie działania, MMS3 ma SPI, I2C i UART podłączone do każdego hata. Domyślnie są odłączone, ale przez piny ADDR może się podłączyć do dowolnego. Więcej o wybieraniu w \ref{sec:wybieranie_logika}.
+Interfejsy SPI, I2C i~UART są doprowadzone do każdego hata. W~stanie
+spoczynkowym są one odłączone; kontroler przyłącza wybrany hat za pomocą
+linii \sig{ADDR} (sekcja~\ref{sec:adresowanie}).
 
-\subsection{Komunikacja z dużym ModuCardem}
-MMS3 raportuje i dostaje polecenia od dużego ModuCarda protokołem CAN. Podpięty jest przez złącza ChainLink. ChainLink zaczyna się na karcie adapter (zob. \ref{karta_adapter}) i idzie do MMS3. I teraz, MMS3 ma dwie złączki ChainLink, więc można podłączyć kolejnego MMS3 przez tę drugą łączkę (Daisy-Chain). Dlatego to jest ChainLink.
+\subsection{Komunikacja z ModuCardem}
+Kontroler przyjmuje polecenia i~raportuje stan do ModuCarda za
+pośrednictwem magistrali CAN, przez złącza ChainLink. ChainLink rozpoczyna
+się na karcie adaptera (sekcja~\ref{sec:karta_adapter}). Ponieważ kontroler
+ma dwa złącza ChainLink, kolejne kontrolery można łączyć szeregowo
+(\emph{daisy-chain}); od tej właściwości pochodzi nazwa interfejsu.
 
 \subsection{Programowanie}
-MMS3 można programować albo przez złącze USB-C na nim, albo zdalnie przez ChainLink.
+Kontroler można programować przez złącze USB-C lub zdalnie przez
+ChainLink. W~obu przypadkach sygnał USB trafia do koncentratora USB,
+do którego dołączone są programator umieszczony na płytce oraz
+interfejs USB mikrokontrolera. Umożliwia to jednoczesne programowanie
+mikrokontrolera i~komunikację z~nim przez wirtualny port szeregowy.
 
-W obu wypadkach USB idzie na huba, który podpina się naraz do programatora, który jest na płytce, i do pinów USB mikrokontrolera, który jest na MMS3, więc możesz też użyć USB serial do debugowania.
+\subsubsection{Wybór źródła USB}
+Przełącznik USB automatycznie wybiera źródło sygnału. Po przyłączeniu
+przewodu do złącza USB-C kontroler przełącza się na to złącze; USB-C ma
+zatem pierwszeństwo przed ChainLinkiem.
 
-\subsubsection{Ale jak to dwa wejścia USB naraz?}
-Jest zrobiony USB switch który automatycznie przełącza między USB-C a ChainLink. Jak podepniesz USB-C to switch to wykrywa i przełącza proca na USB-C.
+\subsubsection{Programowanie przez ChainLink}
+Domyślnie linie USB ChainLinku nie są przyłączone do kontrolera. Aby
+przyłączyć wybrany kontroler, należy przestawić jego przełącznik USB;
+stan ten sygnalizuje zaświecona dioda. W~danej gałęzi MMS3 przełącznik
+USB może być załączony tylko w~jednym kontrolerze -- w~danej chwili przez
+ChainLink można programować i~debugować tylko jeden kontroler. Magistrale
+CAN pozostają przyłączone do wszystkich kontrolerów niezależnie od
+położenia przełącznika.
 
-Basically USB-C ma priorytet nad ChainLink'iem.
-
-\subsubsection{Programowanie z ChainLink'a}
-Troche jank, ale w ChainLink'u USB nie jest do niczego podłaczone. Żeby podlączyć jakiegoś MMS3 do USB musisz przełączyć taki przełączniczek na MMS3 żeby się dioda świeciła. Wtedy MMS3 jest gotowy do komunikacji przez ChainLink.
-
-Tylko jeden MMS3 można na raz programować po USB na ChainLink'u (czyli w wiązce MMS3 na tylko jednym
-ta dioda może być zapalona bo nie będzie działać). I ofc jak jesteś podpięty po USB-C to ono ma priorytet
-
-\subsection{Jaki proc jest włożony}
-Kontroler MiniModuCard to nie jest konkretna płytka, ale tak samo jak hat — rodzina płytek. Możesz zrobić kontroler na ESP32, Atmedze albo czym chcesz. W kole głównie używamy MMS3 na STM32F405 zrobionego przez Artema.
-
-% Każdy dobry MMS3 musi mieć te wszystkie feature'y, o których piszę, chyba że nie ma (\ref{MMS3_basic}).
+\subsection{Mikrokontroler}
+Kontroler MiniModuCarda nie jest pojedynczą płytką, lecz -- podobnie jak
+hat -- rodziną płytek zgodnych ze standardem. Kontroler może być
+zbudowany w~oparciu o~dowolny mikrokontroler, np.~ESP32 lub AVR.
+W~kole stosowany jest kontroler MMS3 z~mikrokontrolerem STM32F405
+(\SI{168}{MHz}), opracowany przez Artema Horiunova.
 
 \subsection{Zasilanie}
-MMS3 zasila wszystkie haty szyną 5V. Przez to musi mieć na sobie przetworkę VBUS 12V-48V na 5V 1A.
-
-% \subsection{MMS3 Basic} \label{MMS3_basic}
-% Czasem chce użyć hat'ów, ale nie chce używać całego MMS3. Wtedy używam MMS3 basic -> MMS3 ale nie
-% ma wszystkich feauture'ów (np. Nie ma przetworki i CAN).
-
-% W kole raczej nie będziemy używać MMS3 Basic, ja je na szybko zrobiłem do swoich prywatnych projektów.
-
-
-\subsection{Rysunek MMS3}
+Kontroler zasila wszystkie haty z~szyny \SI{5}{V}. W~tym celu musi być
+wyposażony w~przetwornicę obniżającą napięcie \sig{BRD\_VIN}
+(\SIrange{12}{48}{V}) do \SI{5}{V} o~wydajności co najmniej \SI{1}{A}.
+Szczegółowy budżet mocy podano w~sekcji~\ref{sec:budzet_mocy}.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/MMS3_MCU_Top_view.png}
-  \caption{Widok kontrolera MMS3 z góry}
-  %\label{fig:NoLabel}
+  \caption{Kontroler MMS3 -- widok z~góry}
 \end{figure}
 
-
-\section{MiniModuCard - Hat} \label{MiniModuCard - Hat}
-Hat to ta płytka, która faktycznie coś robi w MiniModuCard. Do niej są podłączone
-czujniki, silniki i wszystko inne.
+\section{Hat} \label{sec:hat}
+Hat jest płytką realizującą właściwe funkcje systemu MiniModuCard.
+Przyłącza się do niego czujniki, napędy i~pozostałe urządzenia
+peryferyjne.
 
 \subsection{Złącza}
-\begin{itemize}
-  \item 2x ChainBus (jeden na dole, jeden na górze) do podłączenia hatów.
-  \item 2x XT60 jeśli potrzebujesz więcej zasilania.
-  \item 1x 4-pin złącze do flashowania EEPROMA.
-  \item I złącza JST-XH, do których faktycznie podłączasz to, co musisz.
+\begin{itemize}[itemsep=1pt]
+  \item dwa złącza ChainBus (dolne i~górne) do łączenia hatów w~wieżę,
+  \item opcjonalnie dwa złącza XT60, jeżeli hat wymaga zasilania
+        o~większej mocy,
+  \item złącza JST-XH do przyłączenia urządzeń zewnętrznych.
 \end{itemize}
 
-\subsection{Modularność}
-Na jednym hacie jest tylko jedna rzecz - osobny hat na serwo, osobny na czujniki odległości itd.
-Dzięki temu każdy hat jest łatwo zaprojektować i łatwo je przenosić między projektami.
+\subsection{Zasada jednej funkcji}
+Każdy hat realizuje jedną funkcję -- np.~osobny hat obsługuje serwomechanizmy,
+a~osobny czujniki odległości. Dzięki temu haty są proste w~projektowaniu
+i~łatwe do przenoszenia między projektami. Do jednego kontrolera MMS3
+można przyłączyć do ośmiu hatów; większa liczba hatów wymaga zastosowania
+kolejnego kontrolera z~własną wieżą.
 
-Do jednego MMS3 można podłączyć do 8 hatów. Jeśli potrzebujesz więcej, to musisz dodać nowy kontroler
-MiniModuCard ze swoją wieżą hatów.
+\subsection{Rozmieszczenie elementów}
+Krawędzie hata oznacza się zgodnie z~kierunkami geograficznymi:
 
-\subsection{Krawędzie}
-Mamy 4 krawędzie, powiedzmy NEWS jak kierunki świata:
-\begin{itemize}
-  \item N, długa górna - tam jest ChainBus.
-  \item E, krótka prawa - tam są diody LED, zworki konfiguracyjne i przyciski.
-  \item W, krótka lewa - ta zostaje pusta.
-  \item S, długa dolna - tam są złącza XT60 i JST-XH.
-\end{itemize}
-
-
-
-\subsection{Rysunek hata}
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\linewidth}{@{}llX@{}}
+    \toprule
+    \textbf{Krawędź} & \textbf{Położenie} & \textbf{Przeznaczenie} \\ \midrule
+    N & długa, górna  & złącze ChainBus \\
+    E & krótka, prawa & diody LED, zworki konfiguracyjne, przyciski \\
+    W & krótka, lewa  & pozostaje wolna \\
+    S & długa, dolna  & złącza XT60 i~JST-XH \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/MMS3_Hat_Top_view.png}
-  \caption{Widok hata z góry}
-  %\label{fig:NoLabel}
+  \caption{Hat -- widok z~góry}
 \end{figure}
 
-
-
-\section{MiniModuCard - Łączenie hatów}
-Na początku masz kontroler MMS. Do niego wpinasz kolejne haty. Kontroler ma złącze albo 3x16, albo 2x16 goldpin żeński THT. Do niego wpinasz hata. Ten pierwszy hat ma z dołu złącze 2x16 goldpin męski SMD, które wpinasz do MMS3. I teraz na pierwszym hacie na górze masz złącze 2x16 goldpin żeński SMD, do którego możesz wpiąć kolejnego hata.
+\section{Łączenie hatów}
+Kontroler MMS3 jest wyposażony w~żeńskie złącze goldpin THT 3$\times$16
+(lub 2$\times$16). Pierwszy hat wpina się w~nie męskim złączem goldpin SMD
+2$\times$16 umieszczonym na spodzie płytki. Na górnej stronie hata znajduje
+się żeńskie złącze goldpin SMD 2$\times$16, w~które wpina się kolejny hat.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/MMS3_Tower_Side_view.png}
-  \caption{3 haty wpięte w Kontroler MMS3}
-  %\label{fig:NoLabel}
+  \caption{Trzy haty przyłączone do kontrolera MMS3. Kolorem żółtym
+    oznaczono złącze kontrolera, kolorem czarnym złącza hatów (dolne
+    męskie, górne żeńskie).}
 \end{figure}
 
-\begin{itemize}
-  \item To żółte to złącze z kontrolera MMS3.
-  \item A czarne to złącza hatów. Dolny jest męski, górny żeński.
-\end{itemize}
+\section{Adresowanie hatów} \label{sec:adresowanie}
+Haty są przyłączane do magistral przez przełączniki magistrali, które
+łączą lub rozłączają linie komunikacyjne.
 
-\section{Wybieranie hatów} \label{sec:wybieranie_logika}
-Haty są podpięte przez bus switche, które odpinają i podpinają magistrale. Tak wygląda wybieranie:
+\subsection{Zasada działania}
+Kontroler MMS3 dysponuje ośmioma liniami adresowymi
+\sig{ADDR1}--\sig{ADDR8}. Ustawiając odpowiedni stan na tych liniach,
+kontroler wybiera hat, z~którym prowadzi komunikację.
 
-\subsection{Jak to działa}
-MMS3 MCU ma 8 pinów, ADDR1 do ADDR8. Służą do adresowania hatów. Poprzez wystawianie na odpowiednie HIGH albo LOW można wybierać haty.
+Przełączniki magistrali na hatach działają w~logice odwróconej: przy
+napięciu \SI{3,3}{V} na linii sterującej są rozwarte, a~przy napięciu
+\SI{0}{V} przyłączają hat do magistral. Każdy hat reaguje wyłącznie na
+stan swojej linii \sig{ADDR1}.
 
-\subsection{Wybieranie}
-Bus switche na hatach mają odwróconą logikę. Jak dostają 3V3, to są wyłączone, a jak 0V, to podpinają hata do magistral. Każdy hat patrzy tylko na swoją linię ADDR1, a resztę przekazują dalej.
-
-\subsection{Przesunięcie}
-Z MMS piny ADDR idą prosto na pierwszego hata. Ale z hatów idą już na skos - linia ADDR3 idzie na ADDR2, ADDR2 na ADDR1 itd. Linia wchodząca na ADDR1 jest używana przez hata i nieprzekazywana dalej.
+\subsection{Przesunięcie linii adresowych}
+Linie \sig{ADDR} kontrolera są doprowadzone bezpośrednio do pierwszego
+hata. Każdy hat przekazuje je dalej z~przesunięciem o~jedną pozycję:
+linia \sig{ADDR2} na wejściu hata staje się linią \sig{ADDR1} na jego
+wyjściu, \sig{ADDR3} staje się \sig{ADDR2} itd. Linia \sig{ADDR1} jest
+wykorzystywana przez dany hat i~nie jest przekazywana dalej. W~efekcie
+linia \sig{ADDR}$n$ kontrolera wybiera hat na pozycji $n$ w~wieży.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/MMS3_hat_selecting_diagram.png}
-  \caption{Tak wyglądają te połączenia hatów i MMS3}
-  %\label{fig:NoLabel}
+  \caption{Połączenie linii adresowych między kontrolerem MMS3 a~hatami}
 \end{figure}
 
 \subsection{Przykład}
+Wybór trzeciego hata przebiega następująco:
+\begin{enumerate}[itemsep=1pt]
+  \item W~stanie wyjściowym wszystkie linie \sig{ADDR} mają stan wysoki
+        (\SI{3,3}{V}), co odpowiada logicznemu zeru -- żaden hat nie jest
+        wybrany.
+  \item Kontroler ustawia linię \sig{ADDR3} w~stan niski.
+  \item Pierwszy hat odbiera stan niski na wejściu \sig{ADDR3}; jego linia
+        \sig{ADDR1} ma stan wysoki, więc hat pozostaje nieaktywny.
+  \item Drugi hat odbiera stan niski na wejściu \sig{ADDR2}; jego linia
+        \sig{ADDR1} ma stan wysoki, więc hat pozostaje nieaktywny.
+  \item Trzeci hat odbiera stan niski na wejściu \sig{ADDR1} i~przyłącza
+        się do magistral.
+  \item Kontroler prowadzi komunikację z~trzecim hatem.
+  \item Kontroler ustawia linię \sig{ADDR3} w~stan wysoki; hat odłącza się
+        od magistral i~system powraca do stanu wyjściowego.
+\end{enumerate}
 
-MMS3 chce wybrać 3. hat.
-\begin{itemize}
-  \item Zaczynamy z punktu wyjścia, wszystkie ADDR są na 3V3 (HIGH), czyli logiczne 0. Żaden hat nie jest wybrany.
-  \item MMS3 ustawia ADDR3 na LOW.
-  \item Pierwszy hat widzi, że ADDR3 jest LOW, reszta HIGH. Jego ADDR1 jest HIGH, czyli nie reaguje.
-  \item Drugi hat widzi, że ADDR2 jest LOW, reszta HIGH. Jego ADDR1 jest HIGH, czyli nie reaguje.
-  \item Trzeci hat widzi, że ADDR1 jest LOW, reszta HIGH. Jego ADDR1 jest LOW, czyli się aktywuje.
-  \item MMS3 komunikuje się z hatem 3.
-  \item MMS3 ustawia ADDR3 na HIGH, hat się wyłącza.
-  \item I wracamy do punktu wyjścia, można aktywować kolejny hat.
-\end{itemize}
-
-To jest tylko komunikacja, takto haty pracują w tle (np. czujniki temperatury mogą się kalibrować, silniki kręcić ze stałą prędkością etc).
+Adresowanie dotyczy wyłącznie komunikacji. Niewybrane haty kontynuują
+pracę -- np.~czujniki temperatury wykonują pomiary, a~sterowniki
+utrzymują zadaną prędkość silników.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/MMS3_hat_selecting_example.png}
-  \caption{To, o czym właśnie napisałem}
-  %\label{fig:NoLabel}
+  \caption{Przykład wyboru trzeciego hata}
 \end{figure}
 
+\section{Interfejsy komunikacyjne} \label{sec:mms_interfejsy}
 
-\section{MiniModuCard - Interfejsy i protokoły komunikacyjne}
-\subsection{MMS3 a haty}
-MMS3 i haty komunikują się po SPI, I2C i UART przez złącze ChainBus.
+\subsection{Komunikacja kontrolera z hatami}
+Kontroler MMS3 komunikuje się z~hatami za pomocą interfejsów SPI, I2C
+i~UART, doprowadzonych przez złącze ChainBus.
 
 \subsubsection{I2C}
-Normalne I2C, ale każdy hat ma osobną pulę adresów. Adres 1010000 jest zajęty przez EEPROM (np. M24C64 z A0 A1 A2 zwartymi do masy). EEPROM ma dane identyfikacyjne (nazwa, UUID, hardware revision, software revision)
+Każdy hat dysponuje własną, niezależną przestrzenią adresową I2C. Adres
+\texttt{1010000} (\texttt{0x50}) jest zarezerwowany dla pamięci EEPROM
+(np.~M24C64 z~wyprowadzeniami A0--A2 połączonymi z~masą), zawierającej
+dane identyfikacyjne hata (sekcja~\ref{sec:eeprom}).
 
 \subsubsection{SPI}
-No, normalne SPI. Jak potrzebujesz mieć więcej slave'ów niż 1, to zabraknie ci Chip Select. Polecam dać ekspander GPIO po I2C albo zaimplementować expander na CH32V003, bo jest tańszy.
+Złącze ChainBus udostępnia jedną linię wyboru układu (\sig{CS}). Jeżeli
+hat zawiera więcej niż jeden układ podrzędny SPI, dodatkowe linie wyboru
+należy zrealizować za pomocą ekspandera GPIO sterowanego przez I2C lub
+koprocesora (np.~CH32V003).
 
 \subsubsection{UART}
-UART. Pamiętaj, że podpinasz się do hatów tylko na chwilę, więc nie możesz cały czas nasłuchiwać RX. Chcesz wysłać coś po TX i dostać odpowiedź.
+Hat jest przyłączony do magistral wyłącznie na czas komunikacji, dlatego
+kontroler nie może w~sposób ciągły odbierać danych na linii RX.
+Komunikacja z~hatem przez UART musi mieć charakter zapytanie--odpowiedź.
+Alternatywnie na hacie można umieścić koprocesor (np.~CH32V003)
+tłumaczący UART na SPI lub I2C.
 
-To, albo dać jakiś MCU (CH32V003) na hat'a który przetłumaczy z UART na SPI albo I2C.
+\uwaga{Oznaczenia linii TX i~RX podawane są z~perspektywy danej płytki:
+linia RX kontrolera jest połączona z~linią TX hata i~odwrotnie. Poprawne
+połączenie przedstawia rysunek~\ref{fig:uart}.}
 
-Oh, i ja już się pomyliłem i zamieniłem TX z RX. Tak to ma wyglądać:
 \begin{figure}[H]
   \centering
   \includegraphics[width=1\textwidth]{photos/MMS3_Uart_Flip_Situation.png}
-  \caption{Gdzie jest TX i RX}
-  %\label{fig:NoLabel}
+  \caption{Kierunek linii TX i~RX między kontrolerem a~hatem}
+  \label{fig:uart}
 \end{figure}
 
-
-
-\subsection{MMS3 a główny komputer ModuCard}
-MMS3 komunikuje się z komputerem pokładowym ModuCarda po ChainLink.
-\subsubsection{CAN}
-Są 2 linie CAN w ChainLink. Jakoś to gada. Problem programisty. Jak jesteś programistą, to masz problem.
-% /#\#/\/#\ Trzeba coś tu dopisać
-\subsubsection{USB}
-Jest 1 linia USB. Można się nią podłączyć do MMS3 i go programować po niej.
-
-\subsection{Programowanie i debugowanie}
-Więc hata da się debugować po USB-C.
-\subsubsection{USB hub}
-MMS3 ma wbudowanego huba USB i programator. Więc każdego MMS3 możesz debugować jednym kablem, bo masz USB hub -> Mikrokontroler (więc możesz użyć np. USB serial) i masz USB hub -> programator -> mikrokontroler (więc możesz wgrywać program przez to USB).
-\subsubsection{USB-C a ChainLink}
-Więc to jest opcja debugowania i flashowania lokalnego. Możesz też robić to samo z poziomu głównego komputera ModuCard przez ChainLink, bo do niego idzie USB przez ChainLink. MMS3 ma przełączniki USB, które automatycznie przełączają się między USB-C a ChainLinkiem. Normalnie jest do ChainLinka, ale jak się podłączysz kablem, to priorytet ma kabel.
-
-\subsubsection{Sznurek/gałąź MMS3}
-Każdy MMS3 ma 2 złącza ChainLink, więc możesz je daisy-chainować (łączyć pierwszy z kolejnym i tak dalej). Dzięki temu musisz wyprowadzić tylko jedno złącze ChainLink z ModuCarda i do tego możesz podłączyć ile chcesz MMS3.
-
-% /#\#/\/#\ Ile konkretnie
-Adnotacja: Huby USB mają limit, ile ich można dać za sobą, albo signal integrity USB się spierdzieli. Czyli jest jakiś limit, jak będę wiedział jaki, to napiszę.
-Odpowiedź: Jak masz kilka MMS3 podlączonych przez ChainLink'a to domyślnie nie są podłączone do USB ChainLink'a. Musisz przełączyć przełązcnik na MMS3 i wtedy podłączasz go do USB, i on zajmuje ten port. Czyli na raz możesz debugować tylko jednego MMS3, ale możesz na jednym ChainLink'u mieć podłączone ile chcesz (zakładając że nie chcesz więcej niż ci signal integrity pozwala). Can'a to nie obchodzi, on jest zawsze podłączony 
-
-\section{MiniModuCard - AltMode i stopnie integracji} \label{AltMode}
-
-\subsection{O co chodzi z rzędem AltMode}
-MMS3 ma 3 rzędy pinów, a hat tylko 2. Wątek jest taki: mikrokontrolery zwykle mają więcej pinów niż potrzeba na sam ChainBus, więc te luźne wystawiliśmy na 3. rząd. Oto dlaczego:
-
-Normalnie MMS3 używamy z ChainBusem + hatami, więc mamy wszystkie zalety modularności etc. Fajnie wszystko idzie, jak prototypujesz albo rozwijasz projekt. Ale gdybyś chciał bardziej zintegrować, pomniejszyć projekt, to możesz zrobić hata AltMode.
-
-Pinout rzędu AltMode jest inny dla każdego MMS3.
-
-\subsection{A z hatem AltMode?}
-Jak już masz przetestowane układy i kod, to możesz swoje 8 hatów połączyć w jednego dużego. Teraz możesz użyć pinów AltMode i adresowania jako zwykłe GPIO i nowe magistrale komunikacyjne. Wtedy na jednego MMS3 wpinasz jedną dużą płytkę, która robi to samo co 8 hatów.
-
-Już raczej jej nie będziesz przenosił między projektami, ale to jest tylko do finalizacji projektów. I dalej, możesz na tę samą płytkę dać samego MMS3 i mieć cały projekt na 1 PCB.
-
-Zaleta od zaczęcia tak zaraz zamiast skipnięcia od razu do 1 PCB jest taka, że możesz wszystko stopniowo testować, łatwo modyfikować i tanio prototypować.
-
-W kole nie używamy ani AltMode, ani stopniów integracji projektu 2 i 3. (At least for now)
-
-\subsubsection{Stopnie integracji}
-\begin{itemize}
-  \item Stopień 1 - MMS3 + 8 hatów ChainBus.
-  \item Stopień 2 - MMS3 + 1 hat AltMode.
-  \item Stopień 3 - Wszystko na tym samym PCB.
+\subsection{Komunikacja z komputerem pokładowym}
+Kontroler MMS3 komunikuje się z~komputerem pokładowym ModuCarda przez
+ChainLink, który zawiera:
+\begin{itemize}[itemsep=1pt]
+  \item dwie magistrale CAN, służące do wymiany danych,
+  \item jedną magistralę USB, służącą do programowania i~debugowania
+        kontrolera.
 \end{itemize}
 
-To jest pierwszy wątek, w praniu jeszcze wyszedł drugi wątek: co jak programista bardzo krzyczy że potrzebuje interruptów a w chainbus'ie nie ma interruptów?
+\subsection{Programowanie i debugowanie}
+Kontroler MMS3 jest wyposażony we wbudowany koncentrator USB i~programator
+(Black Magic Probe).
+Za pomocą jednego przewodu USB-C można zarówno programować mikrokontroler
+(ścieżka: koncentrator -- programator -- mikrokontroler), jak
+i~komunikować się z~nim przez wirtualny port szeregowy (ścieżka:
+koncentrator -- mikrokontroler). Te same funkcje są dostępne zdalnie
+z~poziomu komputera pokładowego przez ChainLink, z~zachowaniem
+pierwszeństwa złącza USB-C.
 
-Oto kolejność postępowania
+\subsection{Łączenie kontrolerów w gałąź}
+Każdy kontroler MMS3 ma dwa złącza ChainLink, co pozwala łączyć kontrolery
+szeregowo. Z~ModuCarda wystarczy wówczas wyprowadzić jedno złącze ChainLink.
+Liczba kontrolerów w~gałęzi jest ograniczona integralnością sygnałów
+magistrali; ponieważ linie USB są przyłączane tylko do jednego kontrolera
+naraz (przełącznikiem USB), ograniczenie liczby kaskadowanych
+koncentratorów USB nie ma zastosowania.
 
-1. Powiedz mu że ma skill issue i że to da rade zaprogramować bez nich na polling
+\section{AltMode i stopnie integracji} \label{sec:altmode}
 
-2. Możesz dać jakiś MCU na hat'a który obsłuży twój układ z interruptami i przekaże te dane do głównego proca MMS3
+\subsection{Rząd AltMode}
+Złącze kontrolera MMS3 ma trzy rzędy wyprowadzeń, a~złącze hata -- dwa.
+Mikrokontrolery mają zazwyczaj więcej wyprowadzeń, niż wymaga ChainBus;
+niewykorzystane wyprowadzenia udostępniono w~trzecim rzędzie, nazwanym
+AltMode. Rozkład wyprowadzeń rzędu AltMode jest specyficzny dla danego
+kontrolera.
 
-3. Zastanów się czy nie lepiej zrobić to na Karcie dużego ModuCard'a
+W~typowym zastosowaniu kontroler pracuje z~hatami przyłączonymi przez
+ChainBus, co zapewnia pełną modularność na etapie prototypowania
+i~rozwoju projektu. W~celu zmniejszenia rozmiarów gotowego urządzenia
+można zastosować \emph{hat AltMode}.
 
-4. Możesz zrobić hat'a altmode. Czyli nie używasz chainbus'a i wykorzystujesz piny MMS3 jako GPIO. Robisz jedną płytke która wpina się do wszystkich trzech rzędów MMS'a. Wtedy masz jedną płytke na jednego MMS3, bez chainbus'a ale masz interrupty and all that jazz. 
+\subsection{Hat AltMode}
+Po przetestowaniu układów i~oprogramowania funkcje kilku hatów można
+połączyć na jednej płytce -- hacie AltMode -- wpinanej we wszystkie trzy
+rzędy złącza kontrolera. Hat AltMode wykorzystuje wyprowadzenia AltMode
+oraz linie adresowe jako zwykłe linie GPIO lub dodatkowe interfejsy
+i~uzyskuje pełny dostęp do peryferiów mikrokontrolera (przetworniki ADC,
+liczniki, dodatkowe interfejsy SPI/UART, sygnały PWM). Do kontrolera
+przyłącza się wówczas tylko jeden hat.
 
-Spoko w czwartej opcji jest że możesz podłączyć kilka MMS3 ze sobą i na jednym mieć altmode'a bo go bardzo potrzebujesz a na reszcie chainbus. One gadają po CAN więc jest git.
+Hat AltMode jest z~reguły dedykowany konkretnemu projektowi i~nie podlega
+przenoszeniu między projektami; jest przeznaczony na etap finalizacji.
+Stopniowe przejście od wieży hatów do jednej płytki pozwala jednak
+testować rozwiązanie etapami, łatwo je modyfikować i~ograniczać koszty
+prototypowania. Kontroler MMS3 pracujący z~hatem AltMode jest zgodny
+z~oprogramowaniem Betaflight i~VESC.
 
-\section{MiniModuCard - Przykładowe MMS-y i haty}
-\subsection{MMS3}
-\begin{figure}[!h]
+\subsection{Stopnie integracji}
+\begin{description}[itemsep=2pt, leftmargin=22mm, labelwidth=20mm]
+  \item[Stopień 1] Kontroler MMS3 z~hatami przyłączonymi przez ChainBus
+        (wariant domyślny).
+  \item[Stopień 2] Kontroler MMS3 z~jednym hatem AltMode.
+  \item[Stopień 3] Mikrokontroler i~układy hata AltMode na wspólnej
+        płytce drukowanej.
+\end{description}
+
+\uwaga[Stan wdrożenia]{W~projektach koła stosowany jest obecnie wyłącznie
+stopień~1. Hat AltMode oraz stopnie integracji 2 i~3 nie są aktualnie
+wykorzystywane.}
+
+\subsection{Obsługa przerwań}
+Magistrala ChainBus nie udostępnia linii przerwań. Jeżeli funkcja hata
+wymaga obsługi przerwań, należy rozważyć poniższe rozwiązania
+w~podanej kolejności:
+\begin{enumerate}[itemsep=2pt]
+  \item realizację obsługi układu przez cykliczne odpytywanie
+        (\emph{polling}), które w~większości zastosowań jest wystarczające;
+  \item umieszczenie na hacie koprocesora, który obsługuje przerwania
+        układu i~przekazuje dane do mikrokontrolera kontrolera MMS3;
+  \item realizację funkcji na karcie ModuCard zamiast na hacie;
+  \item zastosowanie hata AltMode, wykorzystującego wyprowadzenia
+        kontrolera jako linie GPIO z~obsługą przerwań.
+\end{enumerate}
+
+W~przypadku czwartego rozwiązania możliwe jest połączenie w~jednej gałęzi
+kontrolera pracującego z~hatem AltMode oraz kontrolerów pracujących
+z~hatami ChainBus; komunikacja między nimi odbywa się przez CAN.
+
+\section{Przykładowe kontrolery i haty}
+
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/MMS3.png}
-  \caption{MMS3 STM32F405}
-  %\label{fig:NoLabel}
+  \caption{Kontroler MMS3 z~mikrokontrolerem STM32F405}
 \end{figure}
 
-
-\subsection{Haty}
-
-
-\begin{figure}[!h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/MMS_hat_protocol.png}
-  \caption{Hat protocol}
-  %\label{fig:NoLabel}
+  \caption{Hat protocol -- wyprowadzenia interfejsów I2C, SPI i~UART,
+    konwertery poziomów napięć, konwerter UART--RS485}
 \end{figure}
 
-\begin{figure}[!h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/MMS_hat_stepper.png}
-  \caption{Hat stepper}
-  %\label{fig:NoLabel}
+  \caption{Hat stepper -- sterownik silnika krokowego sterowany przez SPI,
+    ze zintegrowaną przetwornicą obniżającą napięcie zasilania silnika}
 \end{figure}
 
-\begin{figure}[!h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/MMS_hat_relay.png}
-  \caption{Hat relay}
-  %\label{fig:NoLabel}
+  \caption{Hat relay -- pięć kanałów przekaźnikowych}
 \end{figure}
 
-\begin{figure}[!h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.5\textwidth]{photos/MMS_hat_thermocouple.png}
-  \caption{Hat thermocouple}
-  %\label{fig:NoLabel}
+  \caption{Hat thermocouple -- osiem kanałów pomiarowych termopar}
 \end{figure}
 
-\newpage
+\section{Budżet mocy} \label{sec:budzet_mocy}
+Kontroler MMS3 jest zasilany przez złącze XT60, z~którego napięcie trafia
+na szynę \sig{BRD\_VIN}. Kontroler \MUSI{} wytwarzać z~tego napięcia,
+za pomocą przetwornicy obniżającej DC-DC, napięcie \SI{5}{V} o~wydajności
+co najmniej \SI{1}{A}.
 
-% /#\#/\/#\ Opis TBD
-\section{MiniModuCard - Budżet mocy}
+Wydajność prądowa szyny \sig{BRD\_VIN} doprowadzonej przez złącze ChainBus
+jest ograniczona. Hat pobierający z~szyny \sig{BRD\_VIN} prąd większy niż
+ok.~\SI{185}{mA} \MUSI{} być wyposażony we własne złącze XT60 (o~obciążalności
+do \SI{60}{A}). Szyna \sig{+12V\_stby} \NIEPOWINNA{} być wykorzystywana do
+zasilania hatów.
 
+Dostępny prąd dzieli się między przyłączone haty. Przy wydajności szyny
+\SI{5}{V} równej \SI{1}{A} każdy z~ośmiu hatów może pobierać
+\SI{125}{mA}, natomiast przy dwóch hatach -- po \SI{500}{mA}. Haty
+zawierające wyłącznie czujniki pobierają zwykle prąd znacznie mniejszy.
 
-Normalnie MMS3 zasilasz ze złącza XT60 i to idzie na BRD VIN. MMS3 ma obowiązek zrobić z tego przetworkę BUCK DC-DC na 5V co najmniej 1A. 12V Standby nie używajcie. I ChainBus za dużo nie puści prądu BRD VIN przez siebie, więc jak hat pobiera więcej prądu niż jakieś 185mA z niego, to dajcie XT60 na swojego hata. Ona może puścić max 60A.
-
-Więc jak mamy np. 1A 5V, to jak dasz 8 hatów, to każdy może pociągnąć 125mA. Ale jak dasz tylko 2 haty, to już każdy może pociągnąć 500mA. A niektóre haty mogą ciągnąć mniej, jak mają np. same czujniki.
-
-Na dole masz mniej więcej limity, staraj się ich nie przekraczać, a jak przekraczać to ostrożnie:
-\begin{table}[h]
+\begin{table}[H]
   \centering
-  \renewcommand{\arraystretch}{1.5}
-  \begin{tabular}{|l|c|c|c|}
-    \hline
-    \textbf{Nazwa} & \textbf{Napięcie} & \textbf{Sumaryczny prąd} & \textbf{prąd na jeden hat} \\ \hline
-    5V             & 5.0 V             & 1.0 A                    & 125 mA                     \\ \hline
-    12V stby       & 12.0 V            & 0.5 A                    & 65 mA                      \\ \hline
-    BRD\_VIN       & 12.0 V -- 48.0 V  & 1.5 A                    & 185 mA                     \\ \hline
+  \small
+  \caption{Orientacyjne limity obciążenia szyn zasilających ChainBus}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Szyna} & \textbf{Napięcie} & \textbf{Prąd sumaryczny}
+                   & \textbf{Prąd na hat (8 hatów)} \\ \midrule
+    \sig{+5V}       & \SI{5,0}{V}            & \SI{1,0}{A} & \SI{125}{mA} \\
+    \sig{+12V\_stby} & \SI{12,0}{V}          & \SI{0,5}{A} & \SI{65}{mA}  \\
+    \sig{BRD\_VIN}  & \SIrange{12}{48}{V}    & \SI{1,5}{A} & \SI{185}{mA} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Przekroczenie podanych wartości jest dopuszczalne wyłącznie po analizie
+budżetu mocy całej wieży. Elementy przyłączone do szyny \sig{BRD\_VIN}
+\MUSZA{} być przystosowane do pracy w~całym zakresie napięć od
+\SI{12}{V} do \SI{48}{V}.
+
+\section{Wymagania dla hata} \label{sec:wymagania_hat}
+Większość poniższych wymagań jest spełniona przez szablon projektu hata
+(sekcja~\ref{sec:szablon}).
+
+\subsection{Wymagania mechaniczne}
+\begin{enumerate}[label=H\arabic*., ref=H\arabic*, itemsep=1pt, leftmargin=10mm]
+  \item Płytka \MUSI{} mieć wymiary 100\,$\times$\,50\,mm.
+  \item Płytka \MUSI{} mieć sześć otworów montażowych M2,5.
+  \item W~strefach zastrzeżonych (rozdział~\ref{ch:mechanika})
+        \NIEMOZE{} być umieszczonych elementów.
+  \item Elementy \MUSZA{} być umieszczone wyłącznie na górnej stronie
+        płytki, a~ich wysokość nie może uniemożliwiać przyłączenia
+        kolejnego hata.
+  \item Złącza ChainBus \MUSZA{} znajdować się w~położeniu określonym
+        w~szablonie: złącze żeńskie na górnej, a~męskie na dolnej stronie
+        płytki.
+\end{enumerate}
+
+\subsection{Rozmieszczenie złączy i elementów}
+\begin{enumerate}[resume*]
+  \item Złącza wyjściowe \MUSZA{} być umieszczone na długiej, dolnej
+        krawędzi płytki.
+  \item Złącza wyjściowe \POWINNY{} mieć raster \SI{2,54}{mm}
+        i~być wykonane jako złącza JST-XH.
+  \item Złącza XT60, jeżeli występują, \MUSZA{} być umieszczone na dolnej
+        krawędzi, jako pierwsze od lewej strony.
+  \item Zworki konfiguracyjne, przyciski i~diody LED \MUSZA{} być
+        umieszczone na prawej, krótkiej krawędzi płytki.
+  \item Lewa, krótka krawędź płytki \MUSI{} pozostać wolna.
+\end{enumerate}
+
+\subsection{Wymagania elektryczne}
+\begin{enumerate}[resume*]
+  \item Hat \MUSI{} przekazywać linie \sig{ADDR} z~przesunięciem o~jedną
+        pozycję (sekcja~\ref{sec:adresowanie}); pozostałe sygnały ChainBus
+        \MUSZA{} być przekazywane bez zmian.
+  \item Hat \MUSI{} przyłączać się do magistral wyłącznie przy stanie
+        niskim na linii \sig{ADDR1}.
+  \item Hat \MUSI{} być przystosowany do napięcia \sig{BRD\_VIN} w~zakresie
+        od \SI{12}{V} do \SI{48}{V}.
+  \item Pobór prądu hata \NIEMOZE{} przekraczać wartości określonych
+        w~budżecie mocy (sekcja~\ref{sec:budzet_mocy}).
+  \item Hat \MUSI{} wykorzystywać z~ChainBus wyłącznie interfejsy SPI, I2C
+        i~UART, bez niestandardowych modyfikacji elektrycznych tych
+        magistral.
+  \item Linie komunikacyjne i~linia \sig{ADDR1} \MUSZA{} mieć rezystory
+        podciągające lub ściągające, zapewniające określony stan po
+        odłączeniu hata od magistral.
+  \item Hat \MUSI{} zawierać pamięć EEPROM z~danymi identyfikacyjnymi,
+        dostępną przez I2C pod adresem zarezerwowanym
+        (sekcja~\ref{sec:mms_interfejsy}) i~zgodną z~pamięciami
+        stosowanymi w~pozostałych hatach.
+  \item Hat \MUSI{} mieć diodę LED sygnalizującą wybranie hata.
+  \item Każda funkcja hata, dla której jest to możliwe, \POWINNA{} być
+        sygnalizowana diodą LED (np.~aktywność linii \sig{CS}, praca
+        silnika).
+  \item Elementy programowalne (np.~ekspander GPIO, koprocesor)
+        \POWINNY{} mieć diodę LED do celów diagnostycznych.
+\end{enumerate}
+
+\subsection{Wymagania programowe}
+\begin{enumerate}[resume*]
+  \item Hat \NIEMOZE{} samodzielnie inicjować komunikacji; komunikację
+        rozpoczyna zawsze kontroler MMS3.
+\end{enumerate}
+
+\subsection{Oznaczenia i dokumentacja}
+\begin{enumerate}[resume*]
+  \item Nazwa, autor i~rewizja hata \MUSZA{} być umieszczone na warstwie
+        opisowej płytki.
+  \item Rozkład wyprowadzeń wszystkich złączy \MUSI{} być opisany na
+        warstwie opisowej płytki.
+  \item Przeznaczenie złączy \POWINNO{} być opisane wielkimi literami.
+  \item Repozytorium hata w~serwisie GitHub \MUSI{} zawierać zdjęcie
+        płytki, wykaz elementów (BOM), pliki produkcyjne (Gerber) oraz
+        dokumentację.
+  \item Repozytorium \MUSI{} mieć przypisane odpowiednie tematy
+        (\emph{Topics}) umożliwiające jego wyszukanie.
+  \item Repozytorium \MUSI{} zawierać wydanie (\emph{Release}) o~numerze
+        wersji zgodnym z~oznaczeniem na płytce.
+\end{enumerate}
+
+\uwaga[Zalecenie]{Po ukończeniu projektu zaleca się jego ponowny przegląd
+po upływie co najmniej jednego dnia oraz ocenę estetyki płytki w~widoku
+3D programu KiCad.}
+
+\section{Wymagania dla kontrolera MMS3} \label{sec:wymagania_mms3}
+\begin{enumerate}[label=K\arabic*., ref=K\arabic*, itemsep=1pt, leftmargin=10mm]
+  \item Płytka \MUSI{} mieć wymiary 100\,$\times$\,50\,mm.
+  \item Płytka \MUSI{} mieć sześć otworów montażowych M2,5.
+  \item W~strefach zastrzeżonych \NIEMOZE{} być umieszczonych elementów.
+  \item Kontroler \MUSI{} mieć złącza XT60 męskie i~żeńskie, połączone
+        równolegle w~celu umożliwienia szeregowego łączenia zasilania.
+  \item Kontroler \MUSI{} mieć przetwornicę napięcia \sig{BRD\_VIN} na
+        \SI{5}{V} o~wydajności co najmniej \SI{1}{A}.
+  \item Kontroler \MUSI{} mieć dwa złącza RJ45 ChainLink, oznaczone na
+        warstwie opisowej jako \emph{Upstream} i~\emph{Downstream}.
+  \item Kontroler \MUSI{} przekazywać magistrale CAN między złączami
+        ChainLink.
+  \item Kontroler \MUSI{} przekazywać magistralę USB między złączami
+        ChainLink, chyba że przełącznik USB jest załączony.
+  \item Po załączeniu przełącznika USB kontroler \MUSI{} odłączyć
+        magistralę USB od dalszej części ChainLinku, przyłączyć ją do
+        własnego koncentratora USB i~zasygnalizować ten stan diodą LED.
+  \item Kontroler \MUSI{} przekazywać napięcie \sig{+12V\_stby} między
+        złączami ChainLink oraz na złącze ChainBus.
+  \item Mikrokontroler \MUSI{} obsługiwać dwie magistrale CAN FD.
+  \item Mikrokontroler \MUSI{} być programowalny przez USB; jeżeli nie
+        obsługuje tej funkcji natywnie, płytka \MUSI{} zawierać
+        programator.
+  \item Złącze USB-C \MUSI{} mieć pierwszeństwo przed ChainLinkiem.
+  \item Kontroler \MUSI{} mieć przycisk RESET mikrokontrolera, umieszczony
+        przy złączu USB-C.
+  \item Kontroler \MUSI{} mieć co najmniej jeden przycisk i~jedną diodę LED
+        do celów diagnostycznych.
+  \item Kontroler \MUSI{} mieć diodę LED sygnalizującą obecność napięcia
+        \SI{3,3}{V}, umieszczoną na przedniej stronie płytki.
+  \item Mikrokontroler \MUSI{} sterować liniami \sig{ADDR1}--\sig{ADDR8}.
+  \item Mikrokontroler \MUSI{} obsługiwać interfejsy SPI, I2C i~UART
+        doprowadzone do złącza ChainBus.
+  \item Niewykorzystane wyprowadzenia mikrokontrolera \POWINNY{} być
+        doprowadzone do rzędu AltMode.
+  \item Autor i~rewizja płytki \MUSZA{} być umieszczone na warstwie opisowej.
+\end{enumerate}
+
+\section{Rozkład wyprowadzeń złączy} \label{sec:pinout_mms}
+
+\subsection{ChainBus z rzędem AltMode (kontroler MMS3)}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{photos/Footprint_Chainbus_altmode.png}
+  \caption{Złącze ChainBus z~rzędem AltMode, 3$\times$16}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Rozkład wyprowadzeń złącza ChainBus z~rzędem AltMode}
+  \begin{tabular}{@{}cllll@{}}
+    \toprule
+    \textbf{Pin} & \textbf{Rząd A (AltMode)} & \textbf{Rząd B (adresy, magistrale)}
+                 & \textbf{Rząd C (zasilanie)} \\ \midrule
+    1  & AltMode 1  & \sig{ADDR1}         & \sig{GND}        \\
+    2  & AltMode 2  & \sig{ADDR2}         & \sig{+5V}        \\
+    3  & AltMode 3  & \sig{ADDR3}         & \sig{+5V}        \\
+    4  & AltMode 4  & \sig{ADDR4}         & \sig{GND}        \\
+    5  & AltMode 5  & \sig{ADDR5}         & \sig{BRD\_VIN}   \\
+    6  & AltMode 6  & \sig{ADDR6}         & \sig{BRD\_VIN}   \\
+    7  & AltMode 7  & \sig{ADDR7}         & \sig{BRD\_VIN}   \\
+    8  & AltMode 8  & \sig{ADDR8}         & \sig{BRD\_VIN}   \\
+    9  & AltMode 9  & ChainBus \sig{SDA}  & \sig{GND}        \\
+    10 & AltMode 10 & ChainBus \sig{SCL}  & \sig{GND}        \\
+    11 & AltMode 11 & ChainBus \sig{CS}   & \sig{GND}        \\
+    12 & AltMode 12 & ChainBus \sig{SCK}  & \sig{GND}        \\
+    13 & AltMode 13 & ChainBus \sig{MOSI} & zarezerwowany    \\
+    14 & AltMode 14 & ChainBus \sig{MISO} & zarezerwowany    \\
+    15 & AltMode 15 & ChainBus \sig{RX}   & \sig{+12V\_stby} \\
+    16 & AltMode 16 & ChainBus \sig{TX}   & \sig{GND}        \\ \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{ChainBus (hat)}
+Każdy hat ma dwa złącza ChainBus: męskie na dolnej i~żeńskie na górnej
+stronie płytki. Wszystkie sygnały z~wyjątkiem linii \sig{ADDR} są
+przekazywane bezpośrednio między złączami; linie \sig{ADDR} są
+przekazywane z~przesunięciem. Sygnał \sig{VIN\_ChainBus} odpowiada
+szynie \sig{BRD\_VIN} kontrolera.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{photos/footprint_chainbus.png}
+  \caption{Złącze ChainBus 2$\times$16 SMD na górnej warstwie hata}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Złącze wejściowe ChainBus -- dolna strona, 2$\times$16 SMD, męskie}
+  \begin{tabular}{@{}cl|cl@{}}
+    \toprule
+    \textbf{Pin} & \textbf{Sygnał} & \textbf{Pin} & \textbf{Sygnał} \\ \midrule
+    1  & \sig{GND}           & 2  & \sig{ADDR1}         \\
+    3  & \sig{+5V}           & 4  & \sig{ADDR2}         \\
+    5  & \sig{+5V}           & 6  & \sig{ADDR3}         \\
+    7  & \sig{GND}           & 8  & \sig{ADDR4}         \\
+    9  & \sig{VIN\_ChainBus} & 10 & \sig{ADDR5}         \\
+    11 & \sig{VIN\_ChainBus} & 12 & \sig{ADDR6}         \\
+    13 & \sig{VIN\_ChainBus} & 14 & \sig{ADDR7}         \\
+    15 & \sig{VIN\_ChainBus} & 16 & \sig{ADDR8}         \\
+    17 & \sig{GND}           & 18 & ChainBus \sig{SDA}  \\
+    19 & \sig{GND}           & 20 & ChainBus \sig{SCL}  \\
+    21 & \sig{GND}           & 22 & ChainBus \sig{CS}   \\
+    23 & \sig{GND}           & 24 & ChainBus \sig{SCK}  \\
+    25 & zarezerwowany       & 26 & ChainBus \sig{MOSI} \\
+    27 & zarezerwowany       & 28 & ChainBus \sig{MISO} \\
+    29 & \sig{+12V\_stby}    & 30 & ChainBus \sig{TX}   \\
+    31 & \sig{GND}           & 32 & ChainBus \sig{RX}   \\ \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Złącze wyjściowe ChainBus -- górna strona, 2$\times$16 SMD, żeńskie}
+  \begin{tabular}{@{}cl|cl@{}}
+    \toprule
+    \textbf{Pin} & \textbf{Sygnał} & \textbf{Pin} & \textbf{Sygnał} \\ \midrule
+    1  & \sig{GND}           & 2  & \sig{ADDR2}         \\
+    3  & \sig{+5V}           & 4  & \sig{ADDR3}         \\
+    5  & \sig{+5V}           & 6  & \sig{ADDR4}         \\
+    7  & \sig{GND}           & 8  & \sig{ADDR5}         \\
+    9  & \sig{VIN\_ChainBus} & 10 & \sig{ADDR6}         \\
+    11 & \sig{VIN\_ChainBus} & 12 & \sig{ADDR7}         \\
+    13 & \sig{VIN\_ChainBus} & 14 & \sig{ADDR8}         \\
+    15 & \sig{VIN\_ChainBus} & 16 & NC                  \\
+    17 & \sig{GND}           & 18 & ChainBus \sig{SDA}  \\
+    19 & \sig{GND}           & 20 & ChainBus \sig{SCL}  \\
+    21 & \sig{GND}           & 22 & ChainBus \sig{CS}   \\
+    23 & \sig{GND}           & 24 & ChainBus \sig{SCK}  \\
+    25 & zarezerwowany       & 26 & ChainBus \sig{MOSI} \\
+    27 & zarezerwowany       & 28 & ChainBus \sig{MISO} \\
+    29 & \sig{+12V\_stby}    & 30 & ChainBus \sig{TX}   \\
+    31 & \sig{GND}           & 32 & ChainBus \sig{RX}   \\ \bottomrule
+  \end{tabular}
+\end{table}
+
+\uwaga{Oznaczenia \sig{TX} i~\sig{RX} w~tabelach hata podano z~perspektywy
+hata, a~w~tabeli kontrolera -- z~perspektywy kontrolera
+(zob.~rysunek~\ref{fig:uart}).}
+
+\subsection{ChainLink}
+Złącze ChainLink występuje podwójnie na każdym kontrolerze MMS3 oraz na
+karcie adaptera.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{photos/footprint_rj45.png}
+  \caption{Złącze RJ45 ChainLink}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Rozkład wyprowadzeń złącza ChainLink}
+  \begin{tabular}{@{}cl@{}}
+    \toprule
+    \textbf{Pin} & \textbf{Sygnał} \\ \midrule
+    1 & \sig{CAN1-}      \\
+    2 & \sig{CAN1+}      \\
+    3 & \sig{GND}        \\
+    4 & \sig{CAN2-}      \\
+    5 & \sig{CAN2+}      \\
+    6 & \sig{+12V\_stby} \\
+    7 & \sig{USB\_D-}    \\
+    8 & \sig{USB\_D+}    \\ \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{XT60}
+Złącza XT60 służą do doprowadzenia zasilania do kontrolerów MMS3 oraz
+hatów o~zwiększonym poborze mocy.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{photos/footprint_XT60.png}
+  \caption{Złącza XT60 męskie i~żeńskie}
+\end{figure}
+
+\subsection{JST-XH}
+Złącza wyjściowe hatów wykonuje się jako złącza JST-XH o~rastrze
+\SI{2,54}{mm}. Ze względu na różnorodność funkcji hatów nie określa się
+uniwersalnego rozkładu wyprowadzeń. Zaleca się umieszczenie sygnału
+\sig{GND} na pinie~1.
+
+\subsection{Złącze I2C}
+Jeżeli hat wyprowadza interfejs I2C na złącze zewnętrzne, zaleca się
+stosowanie rozkładu wyprowadzeń przedstawionego na rysunku.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{photos/footprint_I2C.png}
+  \caption{Zalecany rozkład wyprowadzeń złącza I2C (goldpin 1$\times$4)}
+\end{figure}
+
+\subsection{Złącze programowania mikrokontrolera CH32V003}
+Jeżeli hat zawiera mikrokontroler CH32V003, zaleca się zastosowanie
+złącza programowania o~rozkładzie zbliżonym do programatora WCH-LinkE.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\textwidth]{photos/footprint_jst_xh_3pin.png}
+  \caption{Złącze programowania JST-XH 1$\times$3}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Rozkład wyprowadzeń złącza programowania CH32V003}
+  \begin{tabular}{@{}cl@{}}
+    \toprule
+    \textbf{Pin} & \textbf{Sygnał} \\ \midrule
+    1 & \sig{SWIO} \\
+    2 & \sig{GND}  \\
+    3 & \sig{3V3}  \\ \bottomrule
   \end{tabular}
 \end{table}
 
 
-Komponenty podłączone do linii \texttt{BRD\_VIN} muszą być przystosowane do pracy z napięciem od 12V do \textbf{48 V}.
+% ============================================================
+\chapter{Projektowanie hata} \label{ch:projektowanie_hata}
+% ============================================================
 
+\section{Zakres}
+Rozdział jest przeznaczony dla osób, którym powierzono zaprojektowanie
+hata realizującego określoną funkcję, np.~odbiór sygnału GPS, sterowanie
+silnikiem BLDC lub obsługę wskazanego układu scalonego. Rozdział
+streszcza informacje niezbędne do wykonania tego zadania; pełny opis
+systemu zawierają rozdziały~\ref{ch:wprowadzenie} i~\ref{ch:mms}.
 
-\section{MiniModuCard - Wymagania dla hata}
-Tbh większość z tego jest już na templatce:
+\section{Wymagana wiedza}
 
-\begin{itemize}
-  \item Wymiary 100x50mm.
-  \item Ma 6 otworów montażowych M2.5.
-  \item Nie daje komponentów na keepout zone'ach (zob. sekcja mechaniczna).
-  \item Komponenty są tylko z przodu, nie wyższe niż XXXmm bo kolejny hat musi się zmieścić. % /#\#/\/#\
-  \item Jeśli są, to złącza XT60 są na długiej dolnej krawędzi pierwsze po lewo
-  \item Złącza wyjściowe są na długiej dolnej krawędzi.
-  \item Złącza wyjściowe mają raster 2.54mm i używają JST-XH kiedy to możliwe.
-  \item Zworki konfiguracyjne są na prawej krótkiej krawędzi.
-  \item Przyciski, LED-y też są prawej.
-  \item Lewa krótka krawędz jest zostawiona wolna.
-  \item Złącze ChainBus w dobrym miejscu, z góry female i z dołu male.
-  \item ChainBus przesuwa piny ADDR, a reszte sygnałów przekazuje po prostu.
-  \item Obsługuje napięcie na BRD VIN od 12V do 48V.
-  \item Nie pobiera więcej prądu niż z budżetu mocy.
-  \item Podłącza ChainBus tylko do SPI, I2C, UART i nie odwala nic dziwnego z nimi elektrycznie.
-  \item Nic dziwnego też programistycznie, między innymi sam nie zaczyna komunikacji, tylko grzecznie czeka na MMS3 aż zacznie gadać.
-  \item Podłącza magistralę tylko kiedy ADDR1 = LOW. (ADDR1 albo ADDR0, zależy jak zaczynasz liczyć)
-  \item Ma EEPROM do identyfikacji po I2C o dobrym adresie i zgodnej komunikacji z użytymi w reszcie hat'ów. 
-  %\item Ma złącze I2C (3V3, GND, SCL, SDA) na prawej krawędzi, żeby łatwo flashować EEPROM.
-  % Okay whatever z tym, flash'nij sobie ChainBus'em
-  \item Ma diodę, która się świeci, jak hat jest wybrany.
-  \item Ma pull-upy/downy na komunikacji (i ADDR1), żeby nie była floating jak hat jest odpięty.
-  \item Jest w licencji TO-DO. % /#\#/\/#\
-  \item Ma zdjęcie, BOM i Gerbera na GitHubie.
-  \item Ma dokumentację na GitHubie.
-  \item Ma dodane odpowiednie "Topics" na githubie żeby dało rade go szukać
-  \item Ma zrobione Release z numerem wersji zgodnej z silkscreenem
-  \item Nazwa, autor i rewizja hata jest opisana na silkscreenie.
-  % \item Ma soft na GitHubie.
-  % Trzeba wymyślić jak to zrobić więc komentuje
-  \item Wszystkie złączki mają opisany pinout na silkscreenie żebyś podem nie klął na siebie z przeszłości
-  \item Każda funkcjonalność jaka się da ma led'a z nią związaną (Np. jak odpalasz CS odpala się led, jak silnik się kręci jest led)
-  \item Każda rzecz która może mieć ma jakiegoś led'a który jest tylko do pomocy w debugowaniu programisti (Np. expander GPIO, proc na hat'ie). 
-  \item Złączki są opisane do czego są dużymi literami, żeby było ładnie i czytelnie.
-  \item Jak skończysz hat'a to się prześpij. Następnego dnia gwarantuje ci że znajdiesz jeszcze 2 błędy.
-  \item I Jak skończysz hat'a to poobracaj go sobie na widoku 3D i popraw go troche estetycznie. 
-\end{itemize}
-\section{MiniModuCard - Wymagania dla MMS-a}
-\begin{itemize}
-  \item Ma wymiary 100x50mm
-  \item Ma 6 otworów montażowych M2.5.
-  \item Nie daje komponentów na keepout zone'ach (zob. sekcja mechaniczna).
-  \item Ma złącza XT-60 męskie + żeńskie.
-  \item Ma przetworke VBUS na co najmniej -> 5V 1A.
-  \item Łączy napięcie na obu zlączch (do daisy chain'owania XT60)
-  \item Ma 2x złącza RJ45 na ChainLink
-  \item Przekazuje CAN'A
-  \item Przekujze USB, chyba że przełącznik do USB jest przełączony
-  \item Jeśli przełącznik usb jest przełaczony to zaświeca diode, zabiera USB z ChainLink'a i daje go na USB hub'a
-  \item ChainLink Upstream i Downstream są opisane wyraźnie na silkscreen'ie
-  \item Przekazuje +12V STB z jednego ChainLink'a na drugi i na ChainBus
-  \item Mikrokontroler MMS3 potrafi obsłużyć 2x CAN FD
-  \item Mikrokontroler da się programować przez USB (a jeśli się nie da to jest debugger na płytce)
-  \item Jak podłączysz się przez USB-C to ma priorytet na USB nad ChainLink'iem
-  \item Miktrokonroler ma RESET na przycisku nad USB
-  \item Jest co najmniej 1 przycisk i 1 dioda do debuggowania
-  \item Jest jedna dioda KOLOR (TBD) z przodu płytki która jest popięta tylko do 3V3 (że płytka jest zasilona)  
-  % /#\#/\/#\  Jaki kolor?
-  \item MCU potrafi przełączać linie ADDR
-  \item MCU obsługuje SPI, I2C i UART które są podłączone przez ChainBus'a
-  \item Wolne piny MCU są wyprowadzone na rząd AltMode
-  \item Autor płytki jest podpisany razem z wersją/rewizją
-\end{itemize}
-\section{MiniModuCard - Projektowanie hatów} \label{MiniModuCard - Projektowanie hatów}
-\subsection{Co musisz zrobić}
+\subsection{Rola hata w systemie}
+System MiniModuCard składa się z~płytki z~mikrokontrolerem (np.~STM32F405)
+oraz oddzielnych płytek z~układami wykonawczymi i~pomiarowymi -- hatów.
+Przez układ wykonawczy lub pomiarowy rozumie się dowolny układ odczytujący
+lub sterujący urządzeniem zewnętrznym, np.~sterownik silnika lub moduł GPS.
+Rola hata jest analogiczna do nakładki (\emph{shieldu}) platformy Arduino.
 
-Jeśli tu jesteś, to znaczy, że ktoś cię poprosił o zrobienie Hat'a do MiniModuCard'a. W tej książce jest cała dokumentacja systemu, ale postaram się streścić najważniejsze rzeczy, które musisz wiedzieć tutaj.
+\subsection{Zasada działania}
+Wyprowadzenia mikrokontrolera są doprowadzone do każdego hata przez złącze
+ChainBus, w~postaci interfejsów I2C, SPI i~UART. Za pomocą tych interfejsów
+mikrokontroler steruje układami scalonymi umieszczonymi na hacie.
 
-Zakładam, że dostałeś zadanie w stylu "zrób hat'a, który odbiera GPS", "który steruje silnikiem BLDC" albo "zrób hata z układem scalonym DRV17182". Jeśli się zgadza, to możesz czytać dalej.
+Zadanie projektanta obejmuje:
+\begin{enumerate}[itemsep=1pt]
+  \item dobór układu scalonego realizującego wymaganą funkcję
+        i~komunikującego się przez I2C, SPI lub UART (a~nie przez
+        niestandardowy protokół);
+  \item uzgodnienie doboru układu z~osobą zlecającą zadanie;
+  \item wykonanie schematu ideowego w~programie KiCad;
+  \item wykonanie projektu płytki drukowanej (PCB) w~tym samym programie.
+\end{enumerate}
 
-\subsection{Co musisz wiedzieć}
-Powinieneś przeczytać Primer (\ref{Primer}), zasadę działania MiniModuCard'a (\ref{MiniModuCard - zasada działania}) oraz sekcję o Hat'ach (\ref{MiniModuCard - Hat}).
+Układ adresowania hatów (sekcja~\ref{sec:adresowanie}) jest zawarty
+w~szablonie i~nie wymaga ingerencji projektanta.
 
-Pozwolę sobie założyć, że tego nie zrobiłeś, i na szybko jeszcze raz to opiszę.
-
-\subsubsection{Co to hat}
-
-Mamy system, w którym jest płytka z mikroprocesorem (np. STM32F405) i chcemy, żeby coś robiła. Żeby to było modularne, oddzieliliśmy procesor i układy wyjściowe na osobne płytki. Te osobne płytki z układami wyjściowymi to są "Hat'y" i ty takiego masz robić.
-
-Mówiąc układ wyjściowy, mam na myśli np. właśnie sterownik silnika albo moduł GPS. Cokolwiek, co coś odczytuje albo steruje poza płytką.
-
-Inaczej mówiąc, hat to tak jakby shield na Arduino.
-
-\subsubsection{Jak to działa}
-
-Procesor ma swoje piny (W arduino są wyprowadzone na te czarne złacza do których podłaczasz moduły). One zmieniają swoje napięcia i sterują rzeczami. Są wyprowadzone na złącze ChainBus i przez nie do każdego hat'a.
-
-Konkretnie, do hatów jest doprowadzone I2C, SPI i UART. To są takie mega często stosowane protokoły komunikacyjne. Ich będziesz używać do sterowania układami scalonymi (IC) na hat'ie.
-
-Twoje zadanie to znaleźć układ, który robi to, co chcesz (np. sterownik termopary) i to taki, żeby komunikował się po I2C, SPI albo UART, a nie jakimś dziwnym własnym protokołem. Jak już znajdziesz, to zapytaj się osoby, od której dostałeś zadanie zrobienia płytki, czy będzie pasował.
-
-Jak masz ten układ wybrany, to musisz narysować w programie "KiCad", do czego jest podłączony. To jest schematic. Potem przenosisz go na fizyczną płytkę w tym samym programie. Wtedy masz PCB.
-
-(Jeszcze jest system automatycznego wybierania Hat'ów przez piny ADDR, ale nie musisz się
-o nim martwić, bo już jest na templatce).
-
-\subsection{Templatka}
-Żeby było łatwiej projektować, to zrobiłem projekt z podstawowymi elementami hat'a na GitHubie,
-który możesz z'fork'ować i na nim projektować.
-
-Link -> \url{https://github.com/KoNaR-Hefajstos/MMS3_hat_templates}
-
-Tak wygląda otworzony w programie KiCad (musisz wejść w widok schematu/płytki)
+\section{Szablon projektu} \label{sec:szablon}
+Projekt hata rozpoczyna się od szablonu zawierającego elementy wymagane
+przez standard. Szablon jest dostępny w~repozytorium:
+\url{https://github.com/KoNaR-Hefajstos/MMS3_hat_templates}. Nowy projekt
+tworzy się przez rozwidlenie (\emph{fork}) tego repozytorium.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{photos/MMS3_hat_template_schematic.png}
-  \caption{Widok schematic templatki}
-  %\label{fig:NoLabel}
+  \caption{Szablon hata -- schemat ideowy}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{photos/MMS3_hat_template_pcb.png}
-  \caption{Widok płytki PCB templatki}
-  %\label{fig:NoLabel}
+  \caption{Szablon hata -- projekt płytki drukowanej}
 \end{figure}
 
-(Zdjęcia mogą być stare, są z 4.09.26)
-
-\subsubsection{Noteworthy rzeczy o templatce}
-\begin{itemize}
-  \item Masz już zrobione złącze ChainBus, adresowanie i resztę
-  \item Jedunie musisz dodać układ którego potrzebujesz, pasywki i złącza żeby to do czegoś podłączyć.
-  \item Co potrzebujesz dodać na schematic'u, dodaj w środku "User area". Reszty nie dotykaj ale polecam sobie obejrzeć jak to działa.
-  \item Okay, jedyną rzeczą którą możesz ruszyć poza "User area" jest "Power Connector". To jest złącze XT60 i możesz go usunąć ze schematic'a i PCB jeśli go nie potrzebujesz (ono służy do podlączenia więcej zasilania jak musisz mieć więcej prądu na VIN niż chainbus ci da)
-  \item Nie zmieniaj rozmiaru płytki PCB i nie ruszaj rozstawu śrub montażowych oraz złącz ChainBus.
-  \item Schematic jest podzielony na hierarchical sheet'y (np. Bus switch. Te prostokąty, możesz na nie dwa razy kliknąć, żeby zobaczyć do środka). Proszę też ich używaj <3
-  \item O, i co do hierarchical sheet'ów (schematów hierarchicznych), to możesz zobaczyć, czy na innym hat'ie nie ma jakiegoś, który ci się przyda. Powinny być opisane w README
+Przy pracy z~szablonem obowiązują następujące zasady:
+\begin{itemize}[itemsep=2pt]
+  \item Złącze ChainBus, układ adresowania i~pozostałe elementy wymagane
+        przez standard są zawarte w~szablonie. Projektant dodaje wyłącznie
+        wybrany układ scalony, elementy bierne oraz złącza wyjściowe.
+  \item Elementy dodawane do schematu umieszcza się wewnątrz obszaru
+        \emph{User area}. Pozostałych elementów schematu nie należy
+        modyfikować.
+  \item Jedynym elementem spoza obszaru \emph{User area}, który można
+        modyfikować, jest blok \emph{Power Connector} (złącze XT60). Jeżeli
+        hat nie wymaga zasilania o~mocy większej niż dostępna przez
+        ChainBus, blok ten można usunąć ze schematu i~z~płytki.
+  \item Nie wolno zmieniać wymiarów płytki ani położenia otworów
+        montażowych i~złączy ChainBus.
+  \item Schemat jest podzielony na arkusze hierarchiczne (np.~\emph{Bus
+        switch}). Należy zachować tę strukturę i~stosować ją również we
+        własnej części projektu. Przed rozpoczęciem pracy zaleca się
+        sprawdzenie, czy potrzebny arkusz hierarchiczny nie został już
+        opracowany dla innego hata; arkusze są opisane w~plikach README
+        repozytoriów.
+  \item Dodatkowe wskazówki zawiera plik README szablonu.
 \end{itemize}
 
-Basically musisz dodać swój układ i połączyć z jedną/dwoma/trzema protokołami komunikacyjnymi w środku User Area. I nie usuwać/przesuwać ważnych rzeczy.
-
-Parę jeszcze rzeczy jest napisane w README template'a.
-
-\subsection{Setup programów}
-\begin{itemize}
-  \item Musisz zainstalować \href{https://www.kicad.org}{KiCad'a}
-  \item I te pluginy do niego:
-  \begin{itemize}
-    \item Do generowania pliku BOM (Bill of materials): \href{https://github.com/openscopeproject/InteractiveHtmlBom}{InteractiveHtmlBom}
-    \item Do generowania plików produkcyjnych (tzw. gerber): \href{https://github.com/Bouni/kicad-jlcpcb-tools}{kicad-jlcpcb-tools}
-    \item Do pobierania footprint'ów komponentów z LCSC: \href{https://github.com/hulryung/kicad-lcsc-manager}{kicad-lcsc-manager}
-    \item \href{https://github.com/CDFER/JLCPCB-Kicad-Library}{Biblioteka podstawowych komponentów z JLCPCB assembly}
-  \end{itemize}
+\section{Oprogramowanie narzędziowe}
+Do projektowania hatów wymagany jest program
+\href{https://www.kicad.org}{KiCad} wraz z~następującymi rozszerzeniami:
+\begin{itemize}[itemsep=1pt]
+  \item \href{https://github.com/openscopeproject/InteractiveHtmlBom}{InteractiveHtmlBom}
+        -- generowanie wykazu elementów (BOM),
+  \item \href{https://github.com/Bouni/kicad-jlcpcb-tools}{kicad-jlcpcb-tools}
+        -- generowanie plików produkcyjnych (Gerber),
+  \item \href{https://github.com/hulryung/kicad-lcsc-manager}{kicad-lcsc-manager}
+        -- pobieranie symboli i~obudów elementów z~katalogu LCSC,
+  \item \href{https://github.com/CDFER/JLCPCB-Kicad-Library}{JLCPCB-Kicad-Library}
+        -- biblioteka podstawowych elementów montażu JLCPCB.
 \end{itemize}
 
-\subsection{Jak robić schematic/PCB}
-Pełne tłumaczenie od zera jest out of scope tego dokumentu (wierzę, że znajdziesz jakiś fajny poradnik na YT), ale
+Niniejszy dokument nie obejmuje podstaw projektowania schematów i~płytek
+drukowanych. Materiały szkoleniowe w~tym zakresie wymieniono
+w~dodatku~\ref{app:materialy}.
 
-\subsection{Pobieranie symboli i footprint'ów - pasywki}
-(symbol - element na schematic'u. Jakie ma połączenia. Footprint - element na PCB, jaki ma fizyczny kształt)
+\section{Dobór elementów}
 
-Zwykle zamawiamy PCB częściowo zlutowane (basic assembly) z firmy JLCPCB. Trzeba używać komponentów od nich, żeby nie trzeba było ich później ręcznie wybierać przy zamawianiu. Dodatkowym bonusem jest to, że ładnie widać je na modelu 3D.
+\subsection{Elementy bierne}
+Płytki zamawiane są zazwyczaj w~firmie JLCPCB z~częściowym montażem
+(\emph{basic assembly}). W~projekcie należy stosować elementy z~oferty
+JLCPCB, co eliminuje konieczność ręcznego doboru elementów przy
+zamawianiu i~zapewnia poprawne modele 3D.
 
-Elementy pasywne (pasywki - rezystory, kondensatory, LED-y etc) są już pobrane razem z pluginami. Musisz tylko dobre wybrać.
-Dobre, to znaczy z kategorii PCM\_JLCPCB.
+Symbole i~obudowy elementów biernych (rezystorów, kondensatorów, diod
+LED itp.) są instalowane razem z~rozszerzeniami. Należy wybierać elementy
+z~biblioteki \texttt{PCM\_JLCPCB}.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{./photos/KiCad_adding_JLCPCB_components.png}
-  \caption{Widok z dodawania komponentów KiCad}
-  %\label{fig:NoLabel}
+  \caption{Dodawanie elementów z~biblioteki JLCPCB w~programie KiCad}
 \end{figure}
 
-Staraj się wybierać, jak możesz, komponenty "Basic Component". Za każdy inny komponent trzeba zapłacić dodatkowo 1.5\$ za załadowanie do maszyny pick and place. Zazwyczaj basic będą tylko podstawowe rezystory, kondensatory, diody (w tym LED), oscylatory i parę innych. Pełną listę możesz znaleźć, wchodząc na stronę \url{https://jlcpcb.com/parts} i odfiltrować tylko te basic. 
+Należy w~miarę możliwości stosować elementy z~kategorii \emph{Basic
+Component}. Każdy element spoza tej kategorii wiąże się z~dodatkową
+opłatą (ok.~1,5~USD) za załadowanie do automatu montażowego. Kategoria
+\emph{Basic} obejmuje głównie typowe rezystory, kondensatory, diody
+(w~tym LED) i~rezonatory; pełny wykaz jest dostępny na stronie
+\url{https://jlcpcb.com/parts} po zastosowaniu filtra \emph{Basic}.
+Płytki są zwykle zamawiane wyłącznie z~montażem elementów kategorii
+\emph{Basic}, zatem każdy element spoza niej wymaga osobnego zakupu
+i~ręcznego montażu.
 
-Najprawdopodobniej płytka będziej zamówiona tylko z basic  więc im więcej takich komponentów użyjesz tym mniej zabawy potem z kupowaniem i lutowaniem reszty części.
+Zaleca się stosowanie elementów biernych w~obudowach 0603.
 
-\subsection{Pobieranie symboli i footprint'ów - IC}
-Jeśli nie ma twojego komponentu automatycznie pobranego do KiCad'a (czyli większość nie-basic), musisz go ręcznie pobrać. Używamy do tego plugina kicad-lcsc-manager.
+\subsection{Układy scalone}
+Symbole i~obudowy elementów niedostępnych w~zainstalowanych bibliotekach
+(w~tym większości elementów spoza kategorii \emph{Basic}) pobiera się za
+pomocą rozszerzenia kicad-lcsc-manager:
+\begin{enumerate}[itemsep=1pt]
+  \item otworzyć edytor płytki drukowanej,
+  \item uruchomić rozszerzenie z~paska narzędzi,
+  \item wyszukać element,
+  \item pobrać symbol i~obudowę.
+\end{enumerate}
 
-A więc, procedura, której ja używam, wygląda tak:
-\begin{itemize}
-  \item Wejdź na widok płytki PCB
-  \item Na górze na pasku wybierz plugin
-  \item Znajdź swój komponent
-  \item Pobierz
-  \item Gotowe!
+Symbol i~obudowę zaleca się pobierać z~katalogu LCSC również wtedy, gdy
+element będzie kupowany u~innego dostawcy. Ogranicza to ryzyko błędu przy
+samodzielnym tworzeniu obudowy.
+
+Elementy niedostępne w~JLCPCB zamawia się zazwyczaj w~firmach TME, Mouser
+lub Digi-Key. Preferowanym dostawcą jest TME, przy czym jego oferta jest
+węższa, a~ceny wyższe.
+
+\section{Zalecenia projektowe}
+\begin{itemize}[itemsep=2pt]
+  \item Schemat ideowy należy opracować na podstawie aplikacji typowej
+        (\emph{typical application}) z~noty katalogowej układu lub na
+        podstawie istniejącej płytki ewaluacyjnej.
+  \item Jeżeli układ ma wyprowadzenia przerwań, pozostawia się je
+        niepodłączone (ChainBus nie przenosi przerwań --
+        zob.~sekcja~\ref{sec:altmode}).
+  \item Wyprowadzenia konfiguracyjne układu wyprowadza się na zworki
+        goldpin na prawej krawędzi płytki, jeżeli konfiguracja jest często
+        zmieniana (zaleca się goldpin kątowy), albo konfiguruje zworkami
+        lutowanymi lub rezystorami, jeżeli zmiany są rzadkie.
+  \item ChainBus nie udostępnia zwykłych linii GPIO. Potrzebne linie GPIO
+        należy zrealizować za pomocą ekspandera sterowanego przez I2C.
+  \item Jeżeli dostępne układy wykorzystują niestandardowy protokół lub
+        są zbyt kosztowne, można zastosować koprocesor (np.~CH32V003)
+        tłumaczący protokół na I2C lub SPI. Rozwiązanie to należy uzgodnić
+        z~doświadczonym elektronikiem.
+  \item Złącza wyjściowe wykonuje się jako kątowe złącza JST-XH
+        o~rastrze \SI{2,54}{mm}.
+  \item Wszystkie złącza i~diody należy opisać na warstwie opisowej.
+        Minimalna zalecana wysokość tekstu wynosi
+        \SIrange{1}{1,5}{mm}.
+  \item Diody LED należy stosować wszędzie, gdzie ułatwiają ocenę stanu
+        pracy płytki (zob.~hat protocol).
+  \item Nietypowe wartości rezystancji można uzyskać przez połączenie
+        dwóch lub trzech rezystorów z~kategorii \emph{Basic}; program KiCad
+        zawiera kalkulator ułatwiający dobór takich połączeń.
+  \item Repozytorium projektu powinno należeć do organizacji koła
+        w~serwisie GitHub (np.~KoNaR-Hefajstos), a~nie do konta prywatnego,
+        aby umożliwić weryfikację i~wprowadzanie poprawek.
+  \item Dokumentację w~pliku README należy przygotować bezpośrednio po
+        ukończeniu projektu. Wzorcowym przykładem jest dokumentacja hata
+        meter\_source.
 \end{itemize}
 
-Wcześniej była inna procedura, ale ta jest lepsza i szybsza. whatever
-
-Oh, i nawet jak nie kupujesz komponentów od JLC/LCSC to I tak pobierz od nich symbol i footprint. Tak jest szybciej i lepiej bo nie pomylisz się przy robieniu/wybieraniu footprint'a.
-
-
-
-\subsection{Parę moich komentarzy}
-\begin{itemize}
-  \item Jak możesz, to daj diody LED do czego się da, żeby widać było, że coś się dzieje, jak płytka działa (zob. hat protocol)
-  \item Jak skończysz robić PCB, to opisz wszystkie złącza, diody i co się da na silkscreenie (zob. hat HC-SR04-HX711)
-  \item Pamiętaj podpisać, jaki to hat, która wersja i kto ją zrobił na płytce na silkscreenie
-  \item W KiCadzie jest widok 3D, jak otworzysz PCB. Zobacz go sobie
-  \item 1 / 1.5mm wielkości tekstu silkscreen to minimum, żeby było fajnie widać
-  \item (ale mniej też widać, tylko że nie fajnie)
-  \item Używaj pasywek wielkości 0603
-  \item Jeśli układ, który wybrałeś, ma jakieś piny interrupt, to je ignorujesz,
-        zostaw je floating (do niczego niepodpięte). Jeśli ma jakieś piny konfiguracyjne, to daj je na zworki goldpin na boku płytki (jeśli trzeba je często przełączać - goldpin kątowy jest spoko) albo przez zworkę lutowalną/rezystor na samej płytce (jeśli mniej często trzeba je przełączać). Tutaj musisz trochę pomyśleć, jak to musisz zrobić, żeby było dobrze. Zapytaj się kogoś, jak nie wiesz
-  \item Jako że nie ma wyprowadzonych zwykłych pinów GPIO do hat'a, tylko same protokoły komunikacyjne, to może ci ich brakować. Jeśli będziesz ich potrzebował, to daj expander GPIO po I2C
-  \item Robienie schematic'a (co do czego jest podłączone) nie jest trudne. Basically musisz wziąć jakiś "Typical design" z noty katalogowej układu (ang. datasheet) albo płytkę, którą już ktoś zrobił
-  \item Jak robisz fork'a, to chcesz, żeby właścicielem repo była organizacja Konar'u (np. Hefajstos), a nie ty, bo jak jest na ciebie, to nie mam dostępu, żeby poprawić płytkę, jak ją sprawdzam
-  \item Złącza wyjściowe (to, po co robisz płytkę) daj jako kątowe JST-XH 2.5mm/2.54mm (któreś z tych dwóch)
-  \item Złącza konfiguracyjne (jeśli jakieś masz) daj na prawej krawędzi hat'a. Resztę rzeczy na dolną. Lewą zostaw pustą
-  \item Jeśli szukasz układu scalonego i są tylko z własnym protokołem albo reszta jest droga, to możesz dać po drodze innego proca, np. CH32V003, który to przetłumaczy na I2C/SPI. Napisz do mnie albo innego ogarniętego elektronika, żeby ci to wytłumaczył
-  \item Komponenty zamawiamy zwykle albo z TME, Mouser, może Digikey. TME jest preferowane, ale jest drogo i mało komponentów
-  \item Jak nie ma rezystora, którego potrzebujesz, to możesz połączyć 2/3 ze sobą. KiCad ma wbudowany do tego kalkulator, szturchnij mnie to ci powiem co i jak (;
-  \item Od razu jak skończysz robić płytke, usiądź i zrób dokumentacje w readme. Zobacz jak inne wyglądają, hat meter\_source ma długą więc dobrze widać jaka ma być.
-
+\section{Źródła informacji o układach}
+Przy wyszukiwaniu układów, dokumentacji i~przykładowych projektów płytek
+pomocne są:
+\begin{itemize}[itemsep=1pt]
+  \item moduły dla platformy Arduino,
+  \item katalog MikroElektronika: \url{https://www.mikroe.com},
+  \item płytki ewaluacyjne producentów układów,
+  \item noty katalogowe i~noty aplikacyjne producentów.
 \end{itemize}
 
-\subsection{Dodatkowe źródła do obczajenia}
-
-\subsubsection{Spoko miejsca do znalezienia układu/dokumentacji/layoutu}
-\begin{itemize}
-  \item Moduły do Arduino
-  \item \url{https://www.mikroe.com}
-  \item DevBoard'y producenta
-  \item Noty katalogowe
-\end{itemize}
-
-\subsubsection{Spoko filmy/źródła o projektowaniu schematic'ów/PCB}
-\begin{itemize}
-  \item \url{https://www.youtube.com/@PhilsLab} <- Absolutny GOAT
-  \item I to  jest lista jego filmów \url{https://gist.github.com/JonyBepary/ed7419fec1ed115fd9aed64be34afde5}
-  \item \url{https://blog.poly.nomial.co.uk/2025-08-10-creating-high-quality-electronics-schematics.html}
-  \item GreatScott na yt -> tłumaczy od podstaw w prosty sposób
-  \item https://www.youtube.com/@EEVblog -> też podstawy i tak żebyś zrozumiał
-  \item Sam Ben-yaakov na YT
-  \item Electrarc240 na YT
-  \item Biblia elektroniki - "The Art of Electronics" Paul Horowitz and Winfield Hill. Pewnie nie jej szukasz ale podobno jest mega dobra 
-  \item I pare playlist KiCad od zera
-  \item \url{https://www.youtube.com/playlist?list=PLEBQazB0HUyQ5YJSdCBb79orXaR3Uk5vm}
-  \item \url{https://www.youtube.com/watch?v=vaCVh2SAZY4&list=PLEBQazB0HUyR24ckSZ5u05TZHV9khgA1O}
-  \item A tu już troche bardziej zaawnsowanie, ale wciąż podstawy
-  \item https://www.youtube.com/watch?v=O-zNn5k5Bn4
-\end{itemize}
-
-\subsubsection{I już rzeczy bardziej tangential related, ogólnie do elektroniki a nie do projektowania hatów}
-\begin{itemize}
-  \item \url{https://learn.sparkfun.com/tutorials/where-do-i-start/all}
-  \item \url{https://dmytroengineering.com/content/write-ups/so-you-want-to-get-into-electronics}
-  \item \url{https://github.com/m3y54m/embedded-engineering-roadmap}
-  \item nie ściśle związene z elektroniką, ale spoko artykuł \url{https://www.catb.org/~esr/faqs/smart-questions.html}
-\end{itemize}
-
-\subsubsection{I jeszcze pare kanałów do oglądania dla zajawki}
-\begin{itemize}
-  \item \url{https://www.youtube.com/@bitluni}
-  \item \url{https://www.youtube.com/@CNLohr}
-  \item \url{https://www.youtube.com/@BenEater}
-  \item \url{https://www.youtube.com/@StuffMadeHere}
-  \item \url{https://www.youtube.com/@styropyro}
-  \item \url{https://www.youtube.com/@ExcessiveOverkill}
-  \item \url{https://www.youtube.com/@PlasmaChannel}
-  \item \url{https://www.youtube.com/@FeatureNAB}
-  \item \url{https://www.youtube.com/@FriendlyWire/videos}
-  \item \url{https://www.youtube.com/@igotdistracted/videos}
-  \item \url{https://www.youtube.com/@MichaelReeves/videos}
-  \item \url{https://www.youtube.com/@williamosman}
-  \item \url{https://www.youtube.com/@ElectromagneticVideos/videos}
-  \item \url{https://www.youtube.com/@Chris_doel}
-  \item \url{https://www.youtube.com/@dipdoting}
-  \item \url{https://www.youtube.com/@TimeSinkStudio}
-  \item \url{https://www.youtube.com/tomstantonengineering}
-  \item \url{https://www.youtube.com/@AlphaPhoenixChannel}
-  \item \url{https://www.youtube.com/@pcbcore}
-  \item \url{https://www.youtube.com/@Borgedesigns/videos}
-  \item \url{https://www.youtube.com/@DIYPerks}
-  \item \url{https://www.youtube.com/@soiboisoft}
-  \item \url{https://www.youtube.com/@EmGi_/videos}
-  \item \url{https://www.youtube.com/@ivanmirandawastaken}
-  \item \url{https://www.youtube.com/@JanTecEngineering}
-  \item \url{https://www.youtube.com/@LearnEmbeddedSystems/videos}
-  \item \url{https://www.youtube.com/@LeviJanssen/videos}
-  \item \url{https://www.youtube.com/@MakersMuse}
-\end{itemize}
-
-\subsubsection{Na zakończenie}
-To tyle z tłumaczenia. Jeśli jest coś, czego nie rozumiesz, myślisz, że można lepiej wytłumaczyć albo brakuje zdjęć, to proszę, \textbf{proszę} napisz mi co. Imo bardzo ważne jest, żeby ta część dokumentacji była zrozumiała, bo początkujący będą ją próbowali zrozumieć.
-
-\section{MiniModuCard - Pinout złączy}
-\subsection{ChainBus + AltMode}
-Jest na MMS3.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{photos/Footprint_Chainbus_altmode.png}
-  \caption{DIN 41612 pinout}
-  %\label{fig:NoLabel}
-\end{figure}
-
-\begin{table}[H]
-  \centering
-  \small
-  \begin{tabular}{@{}llll@{}}
-    \toprule
-    \textbf{Pin \#} & \textbf{Row A (AltMode)} & \textbf{Row B (Address/Bus)} & \textbf{Row C (Power)} \\ \midrule
-    1               & Altmode 1                & ADDR 1                       & GND                    \\
-    2               & Altmode 2                & ADDR 2                       & +5V                    \\
-    3               & Altmode 3                & ADDR 3                       & +5V                    \\
-    4               & Altmode 4                & ADDR 4                       & GND                    \\
-    5               & Altmode 5                & ADDR 5                       & BRD\_VIN               \\
-    6               & Altmode 6                & ADDR 6                       & BRD\_VIN               \\
-    7               & Altmode 7                & ADDR 7                       & BRD\_VIN               \\
-    8               & Altmode 8                & ADDR 8                       & BRD\_VIN               \\
-    9               & Altmode 9                & ChainBus SDA                 & GND                    \\
-    10              & Altmode 10               & ChainBus SCL                 & GND                    \\
-    11              & Altmode 11               & ChainBus CS                  & GND                    \\
-    12              & Altmode 12               & ChainBus SCK                 & GND                    \\
-    13              & Altmode 13               & ChainBus MOSI                & Reserved               \\
-    14              & Altmode 14               & ChainBus MISO                & Reserved               \\
-    15              & Altmode 15               & ChainBus RX                  & +12V stby              \\
-    16              & Altmode 16               & ChainBus TX                  & GND                    \\ \bottomrule
-  \end{tabular}
-\end{table}
-
-\subsection{ChainBus}
-Jest na każdym hacie.
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=0.5\textwidth]{photos/footprint_chainbus.png}
-  \caption{Złącza 2x16 SMD na górnej warstwie}
-  %\label{fig:NoLabel}
-\end{figure}
-
-Okay, wątek jest taki - ChainBus trzeba dać na górnej i dolnej warstwie. Wszystkie piny poza ADDR idą bezpośrednio z dolnej do górnej, a ADDR idą z przeplotem.
-
-\begin{table}[!ht]
-  \centering
-  \caption{ChainBus in, dolna warstwa, 2x16 smd male}
-  \small
-  \begin{tabular}{@{}cl|cl@{}}
-    \toprule
-    \textbf{Pin} & \textbf{Sygnał} & \textbf{Pin} & \textbf{Sygnał} \\ \midrule
-    1            & GND             & 2            & ADDR1           \\
-    3            & +5V             & 4            & ADDR2           \\
-    5            & +5V             & 6            & ADDR3           \\
-    7            & GND             & 8            & ADDR4           \\
-    9            & VIN\_ChainBus   & 10           & ADDR5           \\
-    11           & VIN\_ChainBus   & 12           & ADDR6           \\
-    13           & VIN\_ChainBus   & 14           & ADDR7           \\
-    15           & VIN\_ChainBus   & 16           & ADDR8           \\
-    17           & GND             & 18           & ChainBus SDA    \\
-    19           & GND             & 20           & ChainBus SCL    \\
-    21           & GND             & 22           & ChainBus CS     \\
-    23           & GND             & 24           & ChainBus SCK    \\
-    25           & Reserved         & 26           & ChainBus MOSI   \\
-    27           & Reserved         & 28           & ChainBus MISO   \\
-    29           & +12V stby       & 30           & ChainBus TX     \\
-    31           & GND             & 32           & ChainBus RX     \\ \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{ChainBus out, górna warstwa, 2x16 smd female}
-  \small
-  \begin{tabular}{@{}cl|cl@{}}
-    \toprule
-    \textbf{Pin} & \textbf{Sygnał} & \textbf{Pin} & \textbf{Sygnał} \\ \midrule
-    1            & GND             & 2            & ADDR2           \\
-    3            & +5V             & 4            & ADDR3           \\
-    5            & +5V             & 6            & ADDR4           \\
-    7            & GND             & 8            & ADDR5           \\
-    9            & VIN\_ChainBus   & 10           & ADDR6           \\
-    11           & VIN\_ChainBus   & 12           & ADDR7           \\
-    13           & VIN\_ChainBus   & 14           & ADDR8           \\
-    15           & VIN\_ChainBus   & 16           & NC              \\
-    17           & GND             & 18           & ChainBus SDA    \\
-    19           & GND             & 20           & ChainBus SCL    \\
-    21           & GND             & 22           & ChainBus CS     \\
-    23           & GND             & 24           & ChainBus SCK    \\
-    25           & Reserved         & 26           & ChainBus MOSI   \\
-    27           & Reserved        & 28           & ChainBus MISO   \\
-    29           & +12V stby       & 30           & ChainBus TX     \\
-    31           & GND             & 32           & ChainBus RX     \\ \bottomrule
-  \end{tabular}
-\end{table}
-
-No, ale z TX RX uważaj (;
-
-\subsection{ChainLink}
-2x są na każdym MMS3 i są na kartach adapter.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{photos/footprint_rj45.png}
-  \caption{Złącze RJ45}
-  %\label{fig:NoLabel}
-\end{figure}
-
-\begin{table}[H]
-  \centering
-  \begin{tabular}{@{}cll@{}}
-    \toprule
-    \textbf{Pin} & \textbf{Sygnał} \\ \midrule
-    1            & CAN1.-          \\
-    2            & CAN1.+          \\
-    3            & GND             \\
-    4            & CAN2.-          \\
-    5            & CAN2.+          \\
-    6            & +12V stby       \\
-    7            & USB\_MMS\_.D-   \\
-    8            & USB\_MMS\_.D+   \\ \bottomrule
-  \end{tabular}
-\end{table}
-
-\subsection{XT60}
-Zasilanie, pewnie wszędzie jest.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{photos/footprint_XT60.png}
-  \caption{XT60 męska i żeńska}
-  %\label{fig:NoLabel}
-\end{figure}
-
-\subsection{JST-XH}
-Wszystko idzie na JST-XH z rastrem 2.54 (same as goldpin), więc nie można dać uniwersalnego pinoutu.
-
-Jedynie powiem, że preferowany jest GND na pinie 1.
-
-\subsection{I2C}
-Jak masz I2C na hatach, to to jest preferowany pinout:
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{photos/footprint_I2C.png}
-  \caption{Złącze goldpin 1x4 z I2C na nim}
-  %\label{fig:NoLabel}
-\end{figure}
-
-\subsection{Programowanie MCU na hatach}
-Jeśli masz MCU na hacie, to to są preferowane pinouty złącz do flashowania:
-
-\subsubsection{CH32V003}
-Jest podobne do WCH Link-E.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.5\textwidth]{photos/footprint_jst_xh_3pin.png}
-  \caption{JST-XH 1x3}
-  %\label{fig:NoLabel}
-\end{figure}
-
-\begin{table}[H]
-  \centering
-  \begin{tabular}{@{}cll@{}}
-    \toprule
-    \textbf{Pin} & \textbf{Sygnał} \\ \midrule
-    1            & SWIO            \\
-    2            & GND             \\
-    3            & 3V3             \\
-  \end{tabular}
-\end{table}
+\uwaga[Informacja zwrotna]{Rozdział jest przeznaczony przede wszystkim dla
+osób rozpoczynających pracę z~systemem. Wszelkie niejasności, braki
+w~ilustracjach i~propozycje poprawek należy zgłaszać autorowi dokumentu.}
 
 
+% ============================================================
+\chapter{ModuCard} \label{ch:moducard}
+% ============================================================
 
-\section{Duży ModuCard - Zasada działania}
-\subsection{Overview}
-Bazą dużego ModuCard'a jest backplane - duża płytka pcb z ze złaczami na karty. Do niego wpina się karty ModuCard. System podobny do Eurocard'a albo PCI w komputerach.
+\section{Zasada działania}
+Podstawą systemu ModuCard jest backplane -- płyta drukowana ze złączami,
+do których wpina się karty ModuCard. Rozwiązanie jest analogiczne do
+standardu Eurocard lub magistrali PCI w~komputerach. Backplane doprowadza
+do kart dwie magistrale CAN, magistralę USB oraz sygnały pomocnicze.
 
-Do kart jest podłączone 2xCan, USB i pare innych rzeczy
+Karty zawierają właściwą elektronikę: mikroprocesory, czujniki, komputery,
+zasilacze. Każda karta stanowi kompletny system z~własnym mikrokontrolerem.
 
-Dalej, karty. Na nich jest cała faktyczna elektronika którą potrzebuesz - mikroprocesory, czujniki, komputery, zasilacze etc. Każda karta to kompletny system ze swoim MCU i wszystkim.
+Wyróżnia się trzy typy kart:
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{karta komputera pokładowego} -- zawiera minikomputer,
+        np.~Raspberry Pi~5 lub NVIDIA Jetson. Pozostałe karty przekazują
+        do niej dane, a~ona je przetwarza i~wydaje polecenia;
+  \item \textbf{karta zasilacza} -- przetwarza napięcie akumulatora lub
+        sieci \SI{230}{V} na napięcie zasilające system;
+  \item \textbf{karta użytkowa} -- realizuje określoną funkcję,
+        np.~nawigację lub sterowanie przekaźnikami.
+\end{enumerate}
 
-Są 3x typy kart
+Kompletny system wymaga jednej karty komputera pokładowego, co najmniej
+jednej karty zasilacza oraz dowolnej liczby kart użytkowych, ograniczonej
+liczbą gniazd backplane'u.
 
-1. Karta komputer pokładowy -> Np. Rasperry Pi 5 czy jakiś minikomputer Jetson. Do niego raportuje reszta kart, on przetważa te dane i zwraca kartą co mają robić
+Sposób połączenia ModuCarda z~MiniModuCardem opisano
+w~sekcji~\ref{sec:karta_adapter}, a~kryteria wyboru systemu --
+w~sekcji~\ref{sec:dobor_systemu}.
 
-2. Karta zasilacz -> przejściówka z baterii lub 230V na +48V które zasila cały system
-
-3. Karta użytkowa -> Normalna karta która coś robi, np. Karta Nawigacji, Karta przekaźników etc
-
-Dla kompletnego systemu potrzebujesz 1x Karte komputera pokładowego. 1 lub więcej Karte zasilacza i ile ci się zmieści kart użytkowych 
-
-\subsubsection{I ważne, Duży moducard można seamless podłączyć z MMS -> \ref{karta_adapter}}
-\subsubsection{Oh, i to może cie też interesować}
-Kiedy którego użyć -> \ref{Kiedy_ktorego_uzyc}
-
-\section{Duży ModuCard - Backplane} \label{Duży ModuCard - Backplane}
-Szkielet całego ModuCard'a -> do niego wpinasz karty
+\section{Backplane} \label{sec:backplane}
+Backplane stanowi szkielet systemu ModuCard, do którego wpinane są karty.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=1\textwidth]{photos/Backplane_MM3.png}
-  \caption{Backplane}
-  %\label{fig:NoLabel}
+  \caption{Backplane -- model 3D}
 \end{figure}
 
-
-Backplane przekazuje między kartami
-\begin{itemize}
-  \item 2x CAN
-  \item 1x USB na karte
-  \item 2x index 
-  \item 2x Strobe 
-  \item 16x GPIO 
-  \item Zasilanie 48V (ile mocy/karte masz w \ref{Duży ModuCard - Bilans Mocy})
+Backplane rozprowadza między kartami:
+\begin{itemize}[itemsep=1pt]
+  \item dwie magistrale CAN,
+  \item magistralę USB (osobny port dla każdej karty),
+  \item dwie linie Index,
+  \item dwie pary różnicowe Strobe,
+  \item 16 linii GPIO,
+  \item zasilanie \sig{Vbat} (do \SI{48}{V}).
 \end{itemize}
 
 \subsection{CAN}
-To nim idą wszystkie dane. Główny protokół komunikacyjny
+CAN jest głównym interfejsem komunikacyjnym systemu; przesyłane są nim
+wszystkie dane procesowe.
 
 \subsection{USB}
-Każda karta jest podłączona przez USB do komputera pokładowego przez hub'a USB zintegrowanego w backplane'ie. Głównie zaplanowany do debuggowania.
+Każda karta jest przyłączona przez USB do komputera pokładowego za
+pośrednictwem koncentratora USB zintegrowanego z~backplane'em. Interfejs
+USB jest przeznaczony przede wszystkim do debugowania.
 
 \subsection{Index}
-ModuCard dostarcza do każdej karty 2x piny index. Służą one do automatycznej konfiguracji kart i sekwencjonowania zasilania
+Backplane doprowadza do każdej karty dwie linie Index, służące do
+automatycznej konfiguracji kart oraz sekwencjonowania zasilania.
 
 \subsubsection{Index1}
-Wysterowywany przez backplane'a. Służy do poinformowania kart komputerów czy są komputerem pokładowym
-
-Każda karta ma Index1 jako floating lub pulldown za wyjątkiem karty pierwszej która ma go na 3V3. Na tej podstawie wie że jest komputerem pokładowym i musi sterować całym moducardem.
+Linia Index1 jest sterowana przez backplane i~informuje kartę komputera
+o~pełnieniu funkcji komputera pokładowego. W~pierwszym gnieździe linia
+Index1 jest połączona z~napięciem \SI{3,3}{V}; w~pozostałych gniazdach
+pozostaje niepodłączona lub ściągnięta do masy. Karta komputera wpięta
+w~pierwsze gniazdo rozpoznaje na tej podstawie, że nadzoruje cały system.
 
 \subsubsection{Index2}
-Wysterowywany przez komputer pokładowy. Służy do włączenia całego ModuCarda w trakcie sekwencjonowania zasilania.
+Linia Index2 jest sterowana przez komputer pokładowy i~służy do załączania
+kart w~ramach sekwencji zasilania. Przy napięciu \SI{0}{V} lub braku
+wysterowania karta pozostaje wyłączona; przy napięciu \SI{3,3}{V} karta
+może się uruchomić.
 
-Jak jest 0V lub floating to karta jest wyłączona, jak 3V3 to karta może się aktywować
-
-I to jest po to, że jak włączasz elektronike i masz zwarcie to masz problem do zdebugoowania. I weź teraz znajdź gdzie jest. Ale fajnie gdyby się samo się znalazło, i troche tak robi. Jak włączasz zasilanie to możesz zrobić to tak
-
-\begin{itemize}
-  \item Podłączasz swojego robota do baterii, 230V czy czegokolwiek
-  \item Zasilacz odpala tylko komputer pokładowy
-  \item Komputer pokładowy się bootuje
-  \item Komputer pozwala reszcie kart się odpalić
-  \item Komputery kart bootują
-  \item Komputer każe kartom odpalić peryferia
-  \item Peryferia bootują
-  \item Karty robią self test
-  \item Komputer pozwala karcie adapter zasilić MMS3
-  \item MMS3 bootuje
-  \item MMS3 robi self test
-\end{itemize}
-
-I jak tak po kolei zasilasz to wiesz w którym momencie coś się zepsuło, np. że któraś karta ma zwarcie jak odpalasz peryferia
+Uruchamianie systemu przebiega zgodnie z~sekwencją zasilania, w~której
+poszczególne karty i~podsystemy są załączane kolejno. Sekwencyjne
+załączanie zasilania ułatwia lokalizację usterek, np.~zwarć, ponieważ
+pozwala ustalić etap, na którym wystąpił błąd.
 
 \subsection{GPIO}
-Każda karta ma 16 GPIO wyprowadzonych do komunikowania się z kartami obok. Możesz ich używać do
-\begin{itemize}
-  \item Do niczego - Najlepsza opcja, każda karta jest niezależna i może ją wpiąć gdzie chcesz i się nie martwić o nic. Jeśli możesz to tak zrób
-  \item Jeśli jakoś absolutnie brakuje ci miejsca na PCB i nie możesz tego rozbić na niezależne karty, to możesz podzielić to co robisz na dwie karty które komunikują się czy to cyfrowo czy analogowo czy jakieś interrupty przez GPIO L/R. Jak możesz to zrób dwie niezależne karty, i dopiero jak się tak nie da to zrób z komunikacją przez GPIO.
-  \item Jest 16 GPIO, i wiesz co ma też 16 GPIO? Chainbus. Możesz zrobić system MMS na dużym ModuCard'ie. Ale no, lepiej robić niezależne karty
-  \item Tak na prawde miedź to miedź, więc możesz na nich cokolwiek puścić. Use your own judgment and creativity
+Każda karta ma 16 linii GPIO (\sig{GPIO\_L0}--\sig{GPIO\_L15}
+i~\sig{GPIO\_R0}--\sig{GPIO\_R15}) łączących ją z~sąsiednimi kartami.
+Dopuszcza się następujące sposoby ich wykorzystania:
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{brak wykorzystania} -- rozwiązanie zalecane; karta pozostaje
+        niezależna i~może być wpięta w~dowolne gniazdo;
+  \item \textbf{komunikacja między sąsiednimi kartami} -- dopuszczalna
+        wyłącznie wtedy, gdy funkcji nie da się zrealizować na
+        niezależnych kartach, np.~z~powodu braku miejsca na płytce.
+        Liniami można przesyłać sygnały cyfrowe, analogowe lub przerwania;
+  \item \textbf{system MiniModuCard na karcie} -- liczba linii odpowiada
+        liczbie linii ChainBus, co pozwala zrealizować wieżę hatów na
+        karcie ModuCard; rozwiązanie to jest jednak odradzane na rzecz
+        niezależnych kart.
 \end{itemize}
 
-Long story short, nie przejmuj się nimi i najlepiej zostaw w spokoju
 \subsection{Strobe}
-Strobe to para różnicowa do timingu. Gdybyś potrzebował dokładnie zsynchronizować jakieś wydarzenie na hat'ach to możesz wysłać na to trigger. Nigdzie tego jeszcze nie potrzebowaliśmy, jest jako futureproofing.
+Linie Strobe tworzą pary różnicowe przeznaczone do synchronizacji
+czasowej, np.~do wyzwalania zdarzeń jednocześnie na wielu kartach.
+Funkcja ta nie była dotychczas wykorzystywana i~stanowi rezerwę na
+przyszłe zastosowania. Linie Strobe są doprowadzone do wszystkich kart.
 
-(I to są tak na prawde GPIO które idą przez wszystkie karty. Miedź to miedź and Use your own judgment and creativity)
+\subsection{Zasady ogólne}
+\begin{itemize}[itemsep=1pt]
+  \item W~systemie może pracować tylko jedna karta komputera pokładowego
+        i~\MUSI{} być ona wpięta w~pierwsze gniazdo.
+  \item Backplane'y można łączyć w~celu zwiększenia liczby gniazd,
+        np.~dwa backplane'y 6-gniazdowe tworzą backplane 12-gniazdowy.
+        Karta komputera pokładowego \MUSI{} być wówczas wpięta w~pierwsze
+        gniazdo pierwszego backplane'u.
+\end{itemize}
 
-Long story short, nie przejmuj się nimi i najlepiej zostaw w spokoju
+\section{Typy kart} \label{sec:typy_kart}
 
-\subsection{I reszta}
+\subsection{Karta komputera pokładowego (Gateway)}
+Karta komputera pokładowego jest najważniejszą kartą systemu i~nadzoruje
+jego pracę. Zawiera minikomputer, np.~Raspberry Pi CM5, Raspberry Pi~5
+lub NVIDIA Jetson, który komunikuje się z~kartami przez USB i~CAN,
+przetwarza dane i~wydaje polecenia. Typowo pracuje pod kontrolą systemu
+ROS2.
 
-Na całego backplane'a możesz dać tylko jeden komputer pokładowy, musi być w slot'ie pierwszym.
+Karta może pracować w~jednej z~dwóch ról:
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{komputer pokładowy} -- autonomiczna jednostka sterująca
+        całym robotem;
+  \item \textbf{brama (gateway)} -- jeżeli wymagana moc obliczeniowa
+        przekracza możliwości komputera pokładowego, dane są przesyłane
+        (np.~przez Ethernet) do zewnętrznego komputera, a~wyniki
+        przetwarzania odsyłane do robota. Karta pośredniczy wówczas
+        w~wymianie danych, tłumacząc komunikaty CAN na tematy ROS
+        i~odwrotnie.
+\end{enumerate}
 
-Backplane'y można łączyć ze sobą żeby je przedłużyć. Np. dwa backplane'y 6x można połączyć w jednego 12x. Oh i pamiętaj że komputer pokładowy musi być w slot'ie pierwszym pierwszego backplane'a
+W~niniejszym dokumencie nazwy \emph{karta komputera pokładowego}
+i~\emph{karta Gateway} stosuje się zamiennie.
 
-\section{Duży ModuCard - Typy Kart} \label{Duży Moducard - Typy Kart}
-\subsection{Karta Gateway (Komputer pokładowy)}
-Pierwsza i najważniejsza karta w systemie. To ona steruje wszystkim.
+\subsection{Karta zasilacza (PSU)}
+Karta zasilacza przetwarza napięcie zewnętrzne na napięcie głównej szyny
+zasilającej systemu oraz pozostałe wymagane napięcia. Źródłem zasilania
+może być akumulator (jak w~robocie Nomad), zasilacz ATX (jak
+w~urządzeniu Hefajstos) lub sieć \SI{230}{V}.
 
-Jest na niej minikomputer, Np. raspberry Pi, Nvidia Jetson czy to tam potrzebujesz. On rozmawia z kartami po USB i CAN, przetważa te dane i wysyła kartą co mają robić. Pewnie jest na nim ROS (Robotic Operating System)
-
-Możesz go zaprogramować jako
-
-1. Komputer pokładowy - no, komputer pokładowy. Niezależna jednostka która steruje całym robotem.
-
-2. Gateway - Jeśli potrzebujesz mega dużo mocy obliczeniowej to zamiast robić jakiś porąbanie mocny komputer pokładowy i przetważać te dane w robocie, to wysyłasz dane po np. Ethernecie poza robota, tam to przetważasz i odsyłasz spowrotem do robota. Wtedy karta komputera pokładowego robi jako gateway do innego, większego komputera
-
-Wymiennie będę nazywał tą karte jako komputer pokładowy i gateway.
-
-\subsection{Karta Zasilacza}
-Dostaje zewnętrzne zasilanie i przetwarza je na zasilanie +48V na głównej szynie zasilania moducarda i co tam potrzeba. Możesz go zrobić żeby dostawał zasialnie z baterii jak nomad, z zasilacza ATX jak Hefajstos czy z 230V.
-
-Obsługuje (as in: powinna obsługiwać) sekwencjonowanie zasilania czyli odpalanie po kolei poszczegółnych szyn i raportowanie ich stanu do komputera pokładowego
-
-Jaką chcemy sekwencje mieć, to trzeba jeszcze wymyślić albo ukraść z MMS2
+Karta zasilacza \POWINNA{} realizować sekwencjonowanie zasilania, tj.~kolejne
+załączanie poszczególnych szyn, oraz raportować ich stan do komputera
+pokładowego.
 
 \subsection{Karta użytkowa}
-I karta najbliższa twojemu sercu (chyba że jesteś programistą ROS'a) czyli karta użytkowa.
+Karta użytkowa realizuje właściwą funkcję urządzenia, np.~obsługę odbiornika
+GPS, enkoderów lub przekaźników. Zawiera mikrokontroler przyłączony przez
+backplane do komputera pokładowego, któremu raportuje stan i~od którego
+przyjmuje polecenia, oraz przetwornicę napięcia zasilania (np.~z~\SI{48}{V}
+na \SI{5}{V}). Mikrokontroler i~przetwornica są zawarte w~szablonie karty.
+Każda karta, podobnie jak kontroler MMS3, jest wyposażona we własny
+programator (Black Magic Probe).
 
-Na karcie użytkowej implementujesz to co potrzebujesz - IC do GPS, enkodera, przekaźniki whatever. Do tego jakieś MCU i na piwo
+Karta użytkowa jest więc typowym systemem wbudowanym, wykonanym na
+ustandaryzowanej płytce i~wyposażonym w~interfejs CAN.
 
-MCU jest podłączone przez Backplane'a do Komputera pokładowego. Raportuje mu tam co i jak.
+\section{Rozkład wyprowadzeń złączy} \label{sec:pinout_moducard}
 
-No i tyle. cała sztuka. To jest basic bitch embedded system, tylko na standardowym PCB i ma CAN'a.
-
-No i ofc potrzebujesz przetworki 48V -> 5V or whatever floats your boat.
-
-Both MCU i przetworka są na templatce
-
-\section{Duży ModuCard - Przykładowe Karty}
-\section{Duży ModuCard - Bilans Mocy}\label{Duży ModuCard - Bilans Mocy}
-\section{Duży ModuCard - Wymagania dla Kart użytkowych}
-\section{Duży ModuCard - Wymagania dla Kart zasilacza}
-\section{Duży ModuCard - Wymagania dla Kart komputera pokładowego}
-\section{Duży ModuCard - Wymagania dla Backplane'a}
-\section{Duży ModuCard - Projektowanie kart} \label{Duży ModuCard - Projektowanie kart}
-Sorka, To be done
-\section{Duży ModuCard - Pinout złączy}
-\subsection{ModuCard - DIN41612 Na backplane'ie}
-Jest na backplane'ie. Harting 09031967921 Proste, footprint \texttt{DIN41612\_R\_3x32\_Male\_Vertical\_THT}),
+\subsection{Złącze DIN41612 backplane'u}
+Na backplanie stosowane jest złącze Harting 09031967921 (DIN41612,
+3$\times$32, męskie, proste, THT; obudowa
+\texttt{DIN41612\_R\_3x32\_Male\_Vertical\_THT}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=1\textwidth]{photos/Footrpint_DIN41612_R_3x32_Male_Vertical_THT.png}
-  \caption{DIN41612 R 3x32 męskie pionowe na backplane'ie}
-  %\label{fig:NoLabel}
+  \caption{Złącze DIN41612 R 3$\times$32 męskie, proste, na backplanie}
 \end{figure}
 
 \begin{table}[H]
   \centering
-  \caption{Złącze karty, DIN41612 R 3x32}
   \small
+  \caption{Rozkład wyprowadzeń złącza karty DIN41612 R 3$\times$32}
   \begin{tabular}{@{}cccc@{}}
     \toprule
-    \textbf{Pin \#} & \textbf{Row A} & \textbf{Row B} & \textbf{Row C} \\ \midrule
-    1  & GND        & Index1     & GND        \\
-    2  & USB D-     & Index2     & USB D+     \\
-    3  & CAN1+      & Strobe1+   & CAN1+      \\
-    4  & CAN1-      & Strobe1-   & CAN1-      \\
-    5  & CAN2+      & Strobe2+   & CAN2+      \\
-    6  & CAN2-      & Strobe2-   & CAN2-      \\
-    7  & GPIO L0    & GND        & GPIO R0    \\
-    8  & GPIO L1    & GND        & GPIO R1    \\
-    9  & GPIO L2    & GND        & GPIO R2    \\
-    10 & GPIO L3    & GND        & GPIO R3    \\
-    11 & GPIO L4    & GND        & GPIO R4    \\
-    12 & GPIO L5    & GND        & GPIO R5    \\
-    13 & GPIO L6    & GND        & GPIO R6    \\
-    14 & GPIO L7    & GND        & GPIO R7    \\
-    15 & GPIO L8    & GND        & GPIO R8    \\
-    16 & GPIO L9    & GND        & GPIO R9    \\
-    17 & GPIO L10   & GND        & GPIO R10   \\
-    18 & GPIO L11   & GND        & GPIO R11   \\
-    19 & GPIO L12   & GND        & GPIO R12   \\
-    20 & GPIO L13   & GND        & GPIO R13   \\
-    21 & GPIO L14   & GND        & GPIO R14   \\
-    22 & GPIO L15   & GND        & GPIO R15   \\
-    23 & GND        & GND        & GND        \\
-    24 & Vbat       & Vbat       & Vbat       \\
-    25 & Vbat       & Vbat       & Vbat       \\
-    26 & Vbat       & Vbat       & Vbat       \\
-    27 & Vbat       & Vbat       & Vbat       \\
-    28 & Vbat       & Vbat       & Vbat       \\
-    29 & Vbat       & Vbat       & Vbat       \\
-    30 & Vbat       & Vbat       & Vbat       \\
-    31 & Vbat       & Vbat       & Vbat       \\
-    32 & GND        & GND        & GND        \\ \bottomrule
+    \textbf{Pin} & \textbf{Rząd A} & \textbf{Rząd B} & \textbf{Rząd C} \\ \midrule
+    1  & \sig{GND}      & \sig{Index1}   & \sig{GND}      \\
+    2  & \sig{USB\_D-}  & \sig{Index2}   & \sig{USB\_D+}  \\
+    3  & \sig{CAN1+}    & \sig{Strobe1+} & \sig{CAN1+}    \\
+    4  & \sig{CAN1-}    & \sig{Strobe1-} & \sig{CAN1-}    \\
+    5  & \sig{CAN2+}    & \sig{Strobe2+} & \sig{CAN2+}    \\
+    6  & \sig{CAN2-}    & \sig{Strobe2-} & \sig{CAN2-}    \\
+    7  & \sig{GPIO\_L0}  & \sig{GND}     & \sig{GPIO\_R0}  \\
+    8  & \sig{GPIO\_L1}  & \sig{GND}     & \sig{GPIO\_R1}  \\
+    9  & \sig{GPIO\_L2}  & \sig{GND}     & \sig{GPIO\_R2}  \\
+    10 & \sig{GPIO\_L3}  & \sig{GND}     & \sig{GPIO\_R3}  \\
+    11 & \sig{GPIO\_L4}  & \sig{GND}     & \sig{GPIO\_R4}  \\
+    12 & \sig{GPIO\_L5}  & \sig{GND}     & \sig{GPIO\_R5}  \\
+    13 & \sig{GPIO\_L6}  & \sig{GND}     & \sig{GPIO\_R6}  \\
+    14 & \sig{GPIO\_L7}  & \sig{GND}     & \sig{GPIO\_R7}  \\
+    15 & \sig{GPIO\_L8}  & \sig{GND}     & \sig{GPIO\_R8}  \\
+    16 & \sig{GPIO\_L9}  & \sig{GND}     & \sig{GPIO\_R9}  \\
+    17 & \sig{GPIO\_L10} & \sig{GND}     & \sig{GPIO\_R10} \\
+    18 & \sig{GPIO\_L11} & \sig{GND}     & \sig{GPIO\_R11} \\
+    19 & \sig{GPIO\_L12} & \sig{GND}     & \sig{GPIO\_R12} \\
+    20 & \sig{GPIO\_L13} & \sig{GND}     & \sig{GPIO\_R13} \\
+    21 & \sig{GPIO\_L14} & \sig{GND}     & \sig{GPIO\_R14} \\
+    22 & \sig{GPIO\_L15} & \sig{GND}     & \sig{GPIO\_R15} \\
+    23 & \sig{GND}      & \sig{GND}      & \sig{GND}      \\
+    24--31 & \sig{Vbat} & \sig{Vbat}    & \sig{Vbat}     \\
+    32 & \sig{GND}      & \sig{GND}      & \sig{GND}      \\ \bottomrule
   \end{tabular}
 \end{table}
 
 
-\subsection{ModuCard - DIN41612 Na karcie}
-TBA
+% ============================================================
+\chapter{Integracja systemów} \label{ch:integracja_systemow}
+% ============================================================
 
-\section{Pomiędzy systemami - Karta adapter i ChainLink} \label{karta_adapter}
-\subsection{Karta Adapter}
-Przez Backplane ModuCard'a głównym protokołem komunikacji jest CAN. To na nim hat'y wysyłają informacje do Komputera pokładowego.
+\section{Karta adaptera i ChainLink} \label{sec:karta_adapter}
+Głównym interfejsem komunikacyjnym backplane'u ModuCarda jest magistrala
+CAN, za pomocą której moduły przesyłają dane do komputera pokładowego.
 
-Karta adapter bierze tego CAN'a oraz USB i wystawia je na złączke RJ45 (ta sama co ethernet jest). I teraz, do tego możesz podłączyć MMS3.
+Karta adaptera jest kartą użytkową, która wyprowadza magistrale CAN i~USB
+backplane'u na złącze RJ45.
+Do złącza tego przyłącza się kontroler MMS3, który uzyskuje dostęp do tych
+samych magistral co karty wpięte w~backplane. Zestaw sygnałów: CAN, USB
+oraz \sig{+12V\_stby}, wyprowadzony na złącze RJ45, nazywany jest
+ChainLinkiem. Karta adaptera nie przetwarza protokołów -- transmisja jest
+przezroczysta.
 
-I to jest tak, że MMS3 ma dostęp do całej komunikacji jakie mają karty na Backplane'ie.
+Karta adaptera \MOZE{} realizować sekwencjonowanie zasilania kontrolerów
+MMS3, tj.~kolejne załączanie zasilania poszczególnych gałęzi połączone
+z~kontrolą występowania zwarć.
 
-Tego Can'a, USB (i +12V) na RJ45 nazywamy ChainLink. Oh, i chyba pinoutowo to jest kompatybilne albo z VESC albo z BetaFlight
-
-I jeszcze karta adapter może sekwencjonować zasilanie MMS3. Czyli po kolei włączać kolejne wiązki i sprawdzać czy gdzieś jest zwaracie zasilania, ale to TBD jest.
-
-\subsection{Łączenie systemów}
-Okay, gadamy sobie o dwóch różnych systemach - MiniModuCard i ModuCard. Ale one podobno są "połączone" ze sobą. Trik jest taki
-
-Karta komputera pokładowego steruje całym systemem. Tak na prawde jeśli coś może do niej gadać, to jest kompatybilne z ModuCard'em.
-
-Karty, proste - gadają z nią po CAN'ie i USB przez Backplane'a
-
-Teraz MMS, on jest podłączony po CAN'ie, przez karte adapter do Komputera . Z punktu widzenia komputera nie ma różnicy czy coś jest mówi do niego MMS3 czy jakaś Karta, komunikacja jest taka sama
-
-I to tyle.
-
-Jeszcze inny trik jest taki staram się dawać takie same MCU (STM32F305) i na karty, i na MMS3 więc programować się je będzie tak samo. Łatwo będzie przeportować stack can'a z jednego na drugie oraz jak zaprogramujesz jedno to od razu potrafisz drugie.
-
-\section{Pomiędzy systemami - Duży moducard a mały, kiedy którego użyć} \label{Kiedy_ktorego_uzyc}
-Możesz mieć pytanie "Ej, te dwa systemy to praktycznie to samo" albo "Musze zrobić XXX, to potrzebuje dużego czy małego moducard". Ja o tym tak myśle
-
-% /#\#/\/#\ Tutaj coś dopisze jak zrobie pare kart i zobacze z czym to się je
-
-Mały task - mały moducard. Duży task - moducard nie musi być duży, ale tak się łatwiej projektuje
-% Mały rysunek, mała wiedza. Duży rysunek - więdza może i nie jest duża, ale przynajmniej jest czytelnie - Jacek Świniarski, mój ulubiony zawodowiec z technikum
-
-\chapter{Książka programisty}
-\section{Słowem wstępu}
-Okay, kinda nie moja działka ale i tak moge napisać. Jak nic nie ogarniasz lub tylko podstawy to polecam te poradniki do 
-
-Embedded, czyli programowanie procy i niski poziom:
-\begin{itemize}
-  \item HAL, punkt wyjścia 
-  \item \url{https://www.youtube.com/watch?v=hyZS2p1tW-g}
-  \item Już wyżej, RTOS czyli systemy czasu rzeczywistego i multitasking
-  \item \url{https://www.youtube.com/watch?v=F321087yYy4&list=PLEBQazB0HUyQ4hAPU1cJED6t3DU0h34bz}
+\section{Komunikacja w systemie zintegrowanym}
+Całym systemem zarządza karta komputera pokładowego. Każde urządzenie
+zdolne do komunikacji z~nią jest zgodne z~systemem ModuCard:
+\begin{itemize}[itemsep=1pt]
+  \item karty ModuCard komunikują się z~komputerem pokładowym przez CAN
+        i~USB, za pośrednictwem backplane'u;
+  \item kontrolery MMS3 komunikują się z~komputerem pokładowym przez CAN,
+        za pośrednictwem karty adaptera.
 \end{itemize}
 
-ROS, czyli High Level
-\begin{itemize}
-  \item \url{https://www.youtube.com/playlist?list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7&si=6DrZGLOW5invra53}
-  \item \url{https://www.youtube.com/@ArticulatedRobotics/videos}
+Z~punktu widzenia komputera pokładowego komunikacja z~kontrolerem MMS3
+nie różni się od komunikacji z~kartą ModuCard.
+
+Na kartach i~kontrolerach MMS3 stosuje się w~miarę możliwości ten sam
+mikrokontroler (STM32F405). Ułatwia to przenoszenie stosu
+programowego CAN między płytkami i~ujednolica sposób ich programowania.
+
+\section{Dobór systemu} \label{sec:dobor_systemu}
+Funkcjonalność obu systemów częściowo się pokrywa. Przy wyborze między
+kartą ModuCard a~hatem MiniModuCard należy kierować się następującymi
+zasadami:
+\begin{itemize}[itemsep=2pt]
+  \item Proste funkcje wykonawcze i~pomiarowe (czujniki, przyciski,
+        wyświetlacze, sterowniki napędów), w~szczególności umieszczone
+        w~pobliżu obsługiwanych urządzeń, realizuje się w~systemie
+        MiniModuCard.
+  \item Funkcje wymagające znacznej mocy obliczeniowej, interfejsów USB
+        lub Ethernet, przetwarzania obrazu albo zasilania dużej mocy
+        realizuje się na kartach ModuCard.
+  \item Złożone podsystemy można realizować w~obu systemach; realizacja
+        na karcie ModuCard jest zazwyczaj prostsza w~projektowaniu.
+\end{itemize}
+Zestawienie cech obu systemów zawiera tabela~\ref{tab:porownanie}.
+
+
+% ============================================================
+\chapter{Oprogramowanie} \label{ch:oprogramowanie}
+% ============================================================
+
+\section{Materiały wprowadzające}
+Osobom rozpoczynającym naukę programowania systemów wbudowanych zaleca się
+następujące materiały:
+
+\begin{description}[style=nextline, leftmargin=8mm, itemsep=3pt]
+  \item[Programowanie mikrokontrolerów (HAL)]
+        \url{https://www.youtube.com/watch?v=hyZS2p1tW-g}
+  \item[Systemy czasu rzeczywistego (RTOS)]
+        \url{https://www.youtube.com/watch?v=F321087yYy4&list=PLEBQazB0HUyQ4hAPU1cJED6t3DU0h34bz}
+  \item[ROS -- sterowanie wysokiego poziomu]
+        \url{https://www.youtube.com/playlist?list=PLEBQazB0HUySWueUF2zNyrA8LSX3rDvE7} \\
+        \url{https://www.youtube.com/@ArticulatedRobotics/videos}
+\end{description}
+
+\section{MiniModuCard -- Zephyr}
+Oprogramowanie kontrolerów MMS3 tworzy się w~systemie operacyjnym czasu
+rzeczywistego Zephyr (wprowadzenie:
+\url{https://www.youtube.com/watch?v=mTJ_vKlMS_4}).
+
+Zephyr oddziela kod aplikacji od warstwy sprzętowej, co ułatwia zmianę
+mikrokontrolera i~konfiguracji hatów oraz przenoszenie kodu między
+projektami. Sterowniki wielu układów scalonych są dostarczane przez ich
+producentów. Zephyr jest rozwijany pod auspicjami Linux Foundation
+i~szeroko stosowany w~przemyśle.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Repozytoria oprogramowania systemu MiniModuCard}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    \textbf{Zawartość} & \textbf{Repozytorium} \\ \midrule
+    Manifest Zephyr       & \url{https://github.com/maxksiazka/zephyr-manifest} \\
+    Zephyr                & \url{https://github.com/zephyrproject-rtos/zephyr} \\
+    Definicje płytek      & \url{https://github.com/KoNaR-Hefajstos/mms_board_definitions} \\
+    Sterownik hatów       & \url{https://github.com/KoNaR-Hefajstos/mms_hat_driver} \\
+    Sterownik ChainBus    & \url{https://github.com/KoNaR-Hefajstos/mms_chainbus_driver} \\
+    Przykład \emph{blink} & \url{https://github.com/maxksiazka/mms_blink} \\
+    Przykładowy projekt (panel kruszarki)
+                          & \url{https://github.com/KoNaR-Hefajstos/MMS3_panel_kruszarka} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Większość wymienionego oprogramowania opracował Max Książka, do którego
+należy kierować pytania i~prośby o~wdrożenie.
+
+\section{Pamięć identyfikacyjna EEPROM hata} \label{sec:eeprom}
+Każdy hat zawiera programowalną pamięć EEPROM. Pamięć ta może przechowywać:
+\begin{itemize}[itemsep=1pt]
+  \item dane identyfikacyjne -- umożliwiające ewidencję płytek (miejsce
+        zastosowania, osoba montująca) oraz dynamiczne rozpoznawanie hatów
+        niezależnie od kolejności ich przyłączenia;
+  \item dane konfiguracyjne -- np.~współczynniki kalibracyjne.
 \end{itemize}
 
-\section{MiniModuCard}
-\subsection{Wstęp i linki}
-Programujemy w Zephyr'e 
-\url{https://www.youtube.com/watch?v=mTJ_vKlMS_4}
+Aby wszystkie haty mogły być obsługiwane jednolicie, wymagane jest
+ustalenie wspólnej mapy pamięci. Proponowana mapa obejmuje następujące
+pola:
 
-Chodzi w nim o to że wasz hardware jest zabstracjonowany od was, i można łatwo zmieniać mikrokontrolery i hat'y. Dzięki temu można przenosić kod między projektami łatwiej + drivery do układów scalonych są pisane zwykle przez producentów więc też powinny być gotowe.
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Proponowana mapa pamięci EEPROM hata}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    \textbf{Pole} & \textbf{Opis} \\ \midrule
+    Rewizja mapy     & określa sposób interpretacji pozostałych danych
+                       w~przypadku zmian mapy pamięci \\
+    UUID hata        & 128-bitowy unikalny identyfikator danego egzemplarza
+                       płytki, zgodny z~generatorami UUID \\
+    Typ hata         & 128-bitowy identyfikator typu hata (np.~hat GPIO,
+                       hat protocol), generowany losowo i~rejestrowany
+                       w~bazie danych \\
+    Wersja oprogramowania & wersja oprogramowania koprocesora, jeżeli
+                       występuje \\
+    Rewizja sprzętu  & rewizja płytki; może zostać połączona z~typem hata \\
+    Wskaźnik obszaru wolnego & adres początku obszaru danych użytkownika \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
-O, i jak go ogarniacie to już faktycznie spoko prace możecie znaleźć bo to standard w przemyśle
+Obszar położony za wskaźnikiem obszaru wolnego może przechowywać dowolne
+dane. Mapa pamięci ma status propozycji. Obsługa pamięci EEPROM w~oprogramowaniu
+może być wdrażana etapami: od pominięcia odczytu, przez weryfikację typu
+hata i~rewizji mapy z~sygnalizacją błędu, do pełnej implementacji.
 
-Mamy już pare rzeczy zrobionych i linków do zobaczenia, w tym
-\begin{itemize}
-  \item manifest zephyr'a
-  \item \url{https://github.com/maxksiazka/zephyr-manifest}
-  \item repozytorium zephyr'A
-  \item \url{https://github.com/zephyrproject-rtos/zephyr}
-  \item  Definicje board'ów
-  \item \url{https://github.com/KoNaR-Hefajstos/mms_board_definitions}
-  \item Driver hat'ów
-  \item \url{https://github.com/KoNaR-Hefajstos/mms_hat_driver}
-  \item Driver ChainBus'a
-  \item \url{https://github.com/KoNaR-Hefajstos/mms_chainbus_driver}
-  \item Blink'a
-  \item \url{https://github.com/maxksiazka/mms_blink}
-  \item Cały przykładowy projekt, kruszarke
-  \item \url{https://github.com/KoNaR-Hefajstos/MMS3_panel_kruszarka}
-\end{itemize}
+\section{ModuCard -- STMEpic}
+Oprogramowanie kart ModuCard tworzy się z~wykorzystaniem STMEpic --
+autorskiego szkieletu programistycznego dla mikrokontrolerów STM32,
+opracowanego przez Patryka Dudzińskiego. STMEpic zapewnia abstrakcję
+warstwy sprzętowej oraz automatyczne generowanie ramek CAN na podstawie
+opisu w~plikach YAML, co gwarantuje zgodność struktur danych po stronie
+nadawcy i~odbiorcy.
 
+Dokumentacja: \url{https://stmepic.d3lab.dev/md_docs_pages_geting_started.html}
 
-Większość tego zrobił Max Książka, i do niego możecie pisać o pomoc/wdrożenie.
-
-\subsection{Hat ID EEPROM}
-Każdy hat ma na sobie programowalną pamięć EEPROM. Idea z nią jest taka, że można wgrać na nią dane identyfikacjyne (np. do trackowania która płytka gdzie jest, kto ją zlutował etc i do dynamicznego rozpoznawania hat'ów czyli nie zależne w jakiej kolejności je wepniesz to i tak wiadomo który jest gdzie) albo konfiguracyjne (np. współczynniki kalibracyjne)
-
-Teraz, trzeba zrobić standard do mapy pamięci EEPROM'a, żeby każdy hat miał taką samą. Moja propozycja to
-
-\begin{itemize}
-  \item Rewizja mapy - Żeby było wiedzieć jak odczytać dane jeśli byśmy zrobiili rewizje danych
-  \item UUID hat'a - 128 bitów żeby było zgodne z generatorami uuid
-  \item Nazwa hata - 128 bitów i też generujesz losowo tylko masz w bazie danych jaki hat ma jakie bity
-  \item wersja software'u - jeśli hat ma na sobie jakiegoś proca z wgrywalnym kodem to jaka to jest wersja kodu
-  \item rewizja hardwareu - to samo, albo można ją wbić połączyć z nazwą hat'a
-  \item pointer do początku wolnych danych w eepromie - żeby nie trzeba było liczyć
-\end{itemize}
-
-UUID - unikalny numer tej konkretnej plytki
-nazwa hat'a - np. hat GPIO, hat protocol
-
-Poza tymi danymi na EEPROM'ie można trzymać cokolwiek. Miejsce na to jest za pointerm do początku wolnych danych
-
-Żeby to się łatwo programowało, na start można
-\begin{enumerate}
-  \item Nie używać tego, lol
-  \item Sprawdzać, a jak zły hat jest wpięty albo ma starą rewizje mapy to wywalić errora "user attention needed"
-  \item ALbo to porządnie zaimplementować
-\end{enumerate}
-Na razie to nie jest wazne, tylko fajnie było by mape ustalić
+Pytania oraz prośby o~szkolenie należy kierować do Damiana Radosa.
 
 
-\section{Duży ModuCard}
-\subsection{Wstęp i linki}
+% ============================================================
+\chapter{Mechanika} \label{ch:mechanika}
+% ============================================================
 
-Programujemy w STMEpic, naszym customowym framework'u do STM32 zrobionym przez Patryka Dudzińskiego. Głównie to abstrakcja hardware'u od was i automatyczny generoator ramek CAN'a.
-
-
-\url{https://stmepic.d3lab.dev/md_docs_pages_geting_started.html}
-
-Jak macie pytania albo potrzebujecie pomocy/szkolenia to piszcie do Damiana Radosa
-
-\chapter{Książka mechaniczna}
-\section{Gotowe rozwiązania}
-Siemka, jak nie chce ci się projektować, to możesz zakosić jeden z tych sposobów na który już mocowaliśmy ModuCard'a
-\subsection{MMS -> Szyna DIN}
-To Do. Jak nie napisałem tu nic to mnie kopnij w tyłek żebym napisał 
-% /#\#/\/#\ To Do
-\subsection{ModuCard -> EuroCard}
-ModuCard jest natywnie kompatybilny z EuroCard'em. W Nomad'zie już to tak zrobili
+\section{Mocowanie}
+System ModuCard jest natywnie zgodny ze standardem Eurocard i~może być
+montowany w~typowych kasetach tego standardu. Rozwiązanie to zastosowano
+w~robocie Nomad.
 
 \section{Wymiary}
-Najlepszą metodą na złapanie wymiarów jest poproszenie elektronika, żeby wyeksportował ci PCB do .step razem z komponentami i wbicie tego do twojego CAD'a
+Zalecaną metodą uzyskania wymiarów płytki jest eksport projektu PCB
+wraz z~elementami do formatu STEP i~import do programu CAD. Wymiary podane
+w~niniejszej sekcji służą przede wszystkim utrzymaniu zgodności ze
+standardem.
 
-Ta sekcja jest bardziej pod kątem utrzymania standardu.
+Wymiary otworów montażowych i~stref zastrzeżonych są symetryczne;
+wymiary wynikające z~symetrii pominięto na rysunkach. Strefy zastrzeżone
+(\emph{keepout}) to obszary, w~których nie umieszcza się elementów
+elektronicznych i~które mogą zostać wykorzystane do mocowania płytki.
 
-Wymiary do śrub montażowych albo keepout zone'ów (to jest miejsce, gdzie elektronik nie może stawiać komponentów i ty możesz tam sobie coś zamodelować do zamocowania hata) - są symetryczne, więc paru wymiarów nie podałem.
+\subsection{Hat}
+Odstęp między kolejnymi płytkami wieży wyznacza para złączy goldpin SMD
+(męskie i~żeńskie). Dokładną wartość należy odczytać z~modelu STEP.
 
-
-\subsection{Duży ModuCard}
-To Do
-\subsection{MiniModuCard - MMS3 (Mikrokontroler)}
-To Do
-\subsection{MiniModuCard - Hat}
-Odległość między hatem a hatem albo MMS3 a hatem to 1 złącze goldpin SMD męskie + wpięte w nie SMD żeńskie. To chyba jakieś 25.4 mm czy tam 1 cal ale weź to jeszcze sprawdź bo z głowy to pisze.
-\begin{figure}[!h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{photos/MMS_Hat_Dimensions_1.png}
-  \caption{Wymiary płytki i otworów montażowych}
-  %\label{fig:NoLabel}
+  \caption{Wymiary płytki hata i~rozmieszczenie otworów montażowych}
 \end{figure}
 
-
-\begin{figure}[!h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{photos/MMS_Hat_Dimensions_2.png}
-  \caption{Rozstaw złącz}
-  %\label{fig:NoLabel}
+  \caption{Rozmieszczenie złączy hata}
 \end{figure}
 
-Te złącza w lewym dolnym to XT60 i tbh nie muszą być co do milimetra w tym miejscu. Ważne, żeby były jak najbardziej w lewym dolnym i pierwsze męskie, a potem żeńskie.
+Położenie złączy XT60 w~lewym dolnym narożniku płytki nie jest wymiarowane
+ściśle. Złącza \MUSZA{} być umieszczone możliwie blisko lewego dolnego
+narożnika, w~kolejności: złącze męskie, następnie żeńskie.
 
-
-\begin{figure}[!h]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{photos/MMS_Hat_Dimensions_3.png}
-  \caption{Miejsce zarezerwowane na montaż}
-  %\label{fig:NoLabel}
+  \caption{Strefy zastrzeżone do mocowania hata}
 \end{figure}
 
-\chapter{Książka system integrator}
 
-Twoim zadaniem jest spinać projekt w całość. Musiz mieć ogólny zarys systemu żeby móc efektywnie rozdzielać zadnia poszczególnym osobą.
+% ============================================================
+\chapter{Integracja projektu} \label{ch:integrator}
+% ============================================================
 
-Potrzebujesz przeczytać XXX i XXX i to chociaż rozumieć ogólnie. Opisze to jeszcze raz, ale inaczej
-% /#\#/\/#\ 
+\section{Rola integratora}
+Integrator systemu odpowiada za połączenie elementów projektu w~całość
+oraz za podział zadań między członków zespołu. Rola ta wymaga ogólnej
+znajomości systemu, obejmującej co najmniej treść
+rozdziału~\ref{ch:wprowadzenie} oraz sekcji \ref{sec:mms_zasada}
+i~\ref{sec:backplane}.
 
-\section{Co to ModuCard}
-\subsection{Moducard to lego do składania projektów}
+\section{Koncepcja systemu}
+Działanie systemu ModuCard można porównać do budowy miasta z~klocków.
+Jeżeli każdy budynek jest projektowany indywidualnie, musi on pasować
+wyłącznie do sąsiednich budynków, a~każdy kolejny trzeba projektować od
+nowa. Jeżeli natomiast wszystkie budynki stawia się na działkach
+o~ustandaryzowanych wymiarach, każdy z~nich pasuje w~dowolne miejsce.
 
-Wyobraź sobie że chcesz zrobić Lego City. Gdybyś robił je z luźnej garści klocków to muisz zaprojektować domek A żeby pasował z domkiem B, domek B z C, C z D itd. Każdy domek jest unikatowy i pasuje tylko w swoje miejsce. I problem: każdy domek trzeba projektować od nowa.
-
-ModuCard rozwiązuje ten problem - każdy domek ma taką samą, standardową działke, więc jak chcesz złożyć "blok mieszkalny" albo "domek jednorodzinny" to wiesz że będzie pasował do miejsca w którym ma być.
-
-Dodatkowo jak zbudujesz jeden blok, to możesz go dać w 10 innych dzielnicach. W końcu każdy pasuje do standardowej działki.
-
-Dalej, możesz łatwo kolaborować z innymi, mówisz im tylko "weź mi zrób restauracje do mojego miasta" i wiesz że będzie pasować.
-
-I jeszcze, często robisz jakiś standardowy budynek typu właśnie dom czy blok który ktoś już zrobił kiedyś. Możesz zobaczyć jak on go zrobił, zamówić jego zestaw klocków i go zbudować. On już włożył prace żeby zrobić zestaw, przetestować go i opisać, więc ty tylko zamawiasz, montujesz i masz gotowy domek.
-
-I tak działa ModuCard, wszystkie płytki mają standardowe wymiary, standardowe komponenty i standardowe protokoły komunikacyjne. Dzięki temu uzyskujemy te zalety klocków lego łatwość przenoszenia, powielania, szybkie wdrażanie do systemu.
-
-Dla elektronika masz gotowe template'y do zaczęcia projektowania płytek, pare ścian dokumentacji jak to działa które możesz mu dać do przeczytania (albo streszczenia przez AI) i liste kroków na githubie jak ładnie napisać dokumentacje.
-
-Programista ma gotowe zalążki kodu które musi tylko uzupełnić. I wszystko jest programowane w Zephyr'e który jest mega popularny i ma setki poradników na YT. Co 
-
-A mechanik, mechanik da sobie rade.
-% /#\#/\/#\ 
-
-
-\subsection{Jak podzielony jest moducard}
-ModuCard jest podzielony na mały i duży. Mały zajmuje się zbieraniem danych i sterowaniem efektorami (silnikami) a Duży przetwarza te dane i wydaje polecenia.
-
-W dużym ModuCardzie robisz Karty wpinane do backplane'A. Na kartach są faktyczne rzeczy a backplane je tylko łączy. 
-
-W małym Moducardzie masz płytke z procesorem i Hat'y. Płytka z procesorem (MMS3 CPU) komunikuje się z dużym ModuCard'em i steruje hat'ami. Na hat'ach są czujniki i sterowniki silników.
-
-\section{Jak składać projekt}
-
-Zanim zaczniesz skladać projekt, to wiedz że wszystkie trudne płytki już zrobiliśmy, bo:
-
-\subsection{Co już jest zrobione}
-\subsubsection{Duży ModuCard to}
-
-\begin{itemize}
-  \item Backplane'a
-  \item Karte zasilacz
-  \item Karte komputera pokładowego
-  \item Karty użytkowe
-  \item Karta adapter
+Moduły systemu ModuCard mają ustandaryzowane wymiary, elementy i~protokoły
+komunikacyjne. Wynikają z~tego następujące korzyści:
+\begin{itemize}[itemsep=1pt]
+  \item moduł zaprojektowany raz może być stosowany w~wielu projektach;
+  \item prace można rozdzielać między osoby bez ryzyka niezgodności
+        interfejsów;
+  \item moduły zaprojektowane, przetestowane i~udokumentowane przez inne
+        osoby można zamówić i~zastosować bez dodatkowych prac projektowych.
 \end{itemize}
 
-Backplane, zasilacz, komputer i adapter są już gotowe. Jedyne co musisz zrobić/znaleźć to karty użytkowe.
+Elektronik dysponuje szablonami płytek i~dokumentacją systemu, programista
+-- szkieletami oprogramowania opartymi na systemie Zephyr, a~konstruktor
+-- ustandaryzowanymi wymiarami i~sposobami mocowania.
 
-\subsubsection{Mały ModuCard to}
+\section{Podział systemu}
+MiniModuCard odpowiada za akwizycję danych i~sterowanie elementami
+wykonawczymi, ModuCard -- za przetwarzanie danych i~wydawanie poleceń.
 
-\begin{itemize}
-  \item MMS3 CPU
-  \item hat'y
+W~systemie ModuCard karty wpina się do backplane'u; karty realizują
+funkcje urządzenia, a~backplane jedynie je łączy. W~systemie MiniModuCard
+kontroler MMS3 komunikuje się z~ModuCardem i~steruje hatami, na których
+znajdują się czujniki i~sterowniki napędów.
+
+\section{Dostępne moduły}
+Większość modułów infrastrukturalnych systemu została już opracowana:
+\begin{itemize}[itemsep=1pt]
+  \item w~systemie ModuCard: backplane, karta zasilacza, karta komputera
+        pokładowego i~karta adaptera;
+  \item w~systemie MiniModuCard: kontroler MMS3.
+\end{itemize}
+W~nowym projekcie należy zatem pozyskać lub opracować jedynie karty
+użytkowe i~haty.
+
+\section{Procedura realizacji projektu}
+\begin{enumerate}[itemsep=2pt]
+  \item Sporządzić wykaz wymaganych funkcji, np.~2 silniki krokowe,
+        5 taśm LED, 20 przycisków, 1 kamera.
+  \item Podzielić elektronikę na podsystemy i~przyporządkować funkcje
+        poszczególnym hatom i~kartom.
+  \item Sprawdzić, czy wymagane haty i~karty zostały już opracowane
+        (z~wykorzystaniem tematów repozytoriów w~serwisie GitHub).
+  \item Przedstawić zestawienie do weryfikacji doświadczonemu elektronikowi.
+  \item Zlecić elektronikom zaprojektowanie brakujących hatów i~kart.
+  \item Przekazać gotowe haty i~karty programistom w~celu opracowania
+        bibliotek obsługi.
+  \item Zestawić haty w~wieże z~kontrolerami MMS3 i~oprogramować
+        kontrolery; analogicznie skompletować i~oprogramować karty
+        ModuCard.
+  \item Zintegrować całość z~komputerem pokładowym, który nadzoruje pracę
+        systemu.
+\end{enumerate}
+
+System pozwala dodawać nowe moduły na każdym etapie realizacji projektu.
+
+\appendix
+
+% ============================================================
+\chapter{Otwarte zagadnienia rozwojowe} \label{app:zagadnienia}
+% ============================================================
+Poniższe zagadnienia dotyczą dalszego rozwoju standardu i~nie zostały
+dotychczas rozstrzygnięte.
+
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Nazewnictwo.} Stosowanie oznaczenia MMS3 zarówno dla
+        systemu, jak i~dla kontrolera prowadzi do niejednoznaczności.
+        Wymagane jest również ustalenie nazwy dla hatów, które nie
+        zajmują linii \sig{ADDR} lub modyfikują je w~niestandardowy
+        sposób (np.~hat zasilacza, ekspander hatów).
+  \item \textbf{Numeracja hatów.} Należy ustalić, czy pozycje hatów
+        numeruje się od 0 do 7, czy od 1 do 8.
+  \item \textbf{Przerwania w~ChainBus.} Rozważana koncepcja zakłada
+        zastosowanie na hatach wyjść przerwań typu otwarty dren
+        dołączonych do linii \sig{ADDR} przez rezystor oraz pomiar prądu
+        linii \sig{ADDR} w~kontrolerze MMS3; przepływ prądu oznaczałby
+        zgłoszenie przerwania (koncepcja Artema Horiunova). Złącze ChainBus
+        ma dwa niewykorzystane (zarezerwowane) wyprowadzenia.
+  \item \textbf{Licencjonowanie.} Wymagane jest ustalenie licencji dla
+        projektów sprzętowych; obecne licencje hatów mają charakter
+        tymczasowy.
+  \item \textbf{Wyszukiwanie modułów.} Każde repozytorium modułu
+        \MUSI{} mieć przypisane tematy umożliwiające jego wyszukanie.
+        Planowane jest uruchomienie strony internetowej z~katalogiem
+        modułów.
+  \item \textbf{Prostota oprogramowania.} Interfejs programistyczny
+        systemu powinien pozostać możliwie prosty, aby nie stanowił
+        bariery dla nowych użytkowników.
 \end{itemize}
 
-MMS3 jest już zrobiony. Jedyne co musisz zrobić/znaleźć to hat'y
 
+% ============================================================
+\chapter{Materiały uzupełniające} \label{app:materialy}
+% ============================================================
 
-\subsection{Gdzie tego szukać}
-ToDo, napisz do mnie to wbije bo teraz nie mam internetu jak to pisze ):
-%  /#\#/\/#\  
-
-\subsection{Czyli w skrócie}
-ToDo
-%  /#\#/\/#\  
-\begin{itemize}
-  \item Na początku musisz wiedzieć co potrzebujesz. Wypisz sobie to gdzieś, np. 2x silnik krokowy, 5x taśmy led, 20x przycisków, 1x kamera itd.
-  \item Potem sprawdź czy ktoś już tego nie zrobił. Sprawdź na stronie i tagach na GitHub'ie. 
-  \item Jak nikt tego nie zrobił, to daj ogrniętemu elektronikowi sprawdzić to co teraz zrobiłeś, bo może coś przeoczyłeś
-  \item Jak nie ma, to daj task'a elektronikowi zróbić karte lub hat'a z tą funkcjonalnością
-\end{itemize}
- 
-\subsection{Minimalny pełny system}
-Tu masz przykladowe rzeczy które potrzebujesz do systemu jak nie chcesz szukać. Jak to weźmiesz to brakuje ci tylko kart użytkowych i hat'ów
-ToDo!
-%  /#\#/\/#\  
-\begin{itemize}
-  \item Backplane -
-  \item Karta komputer -
-  \item Karta zasilacz -
-  \item Karta adapter - 
-  \item MMS3 -
+\section{Projektowanie schematów i płytek drukowanych}
+\begin{itemize}[itemsep=1pt]
+  \item Phil's Lab: \url{https://www.youtube.com/@PhilsLab}; wykaz
+        materiałów: \url{https://gist.github.com/JonyBepary/ed7419fec1ed115fd9aed64be34afde5}
+  \item \url{https://blog.poly.nomial.co.uk/2025-08-10-creating-high-quality-electronics-schematics.html}
+  \item GreatScott! -- podstawy elektroniki (YouTube)
+  \item EEVblog: \url{https://www.youtube.com/@EEVblog}
+  \item Sam Ben-Yaakov (YouTube)
+  \item Electrarc240 (YouTube)
+  \item P.~Horowitz, W.~Hill, \emph{The Art of Electronics}
+  \item KiCad od podstaw:
+        \url{https://www.youtube.com/playlist?list=PLEBQazB0HUyQ5YJSdCBb79orXaR3Uk5vm},
+        \url{https://www.youtube.com/watch?v=vaCVh2SAZY4&list=PLEBQazB0HUyR24ckSZ5u05TZHV9khgA1O}
+  \item Materiał dla średniozaawansowanych:
+        \url{https://www.youtube.com/watch?v=O-zNn5k5Bn4}
 \end{itemize}
 
-\section{Jak planować projekt}
-Podziel dużą elektronike na podsystemy, daj pojednycze hat'y elektroniką. Możesz na bierząco dokładać nowe rzeczy
-ToDo
-
-\section{Jak składać projekt}
-Gotowe hat'y dajesz osobno programistą do zrobienia bibliotek. Potem składasz kilka hatów na MMS3 i go programujesz. On gada do komputera pokładowego, który nadzorue cały system. to samo dla Kart napisz
-ToDo
-
-\chapter{Książka ecosystem maintainer}
-
-Okay, jako że to jest mój fork to sobie zapisze notatki co do rozwoju systemu
-
-\begin{itemize}
-  \item Nazwa MMS3 both do systemu Kontroler + hat i też do samego controlera jest confusing
-  \item trzeba wymyślić nazwe na hat'y który 1. nie zabierają ADDR 2. Odwalaja coś z ADDR (hat PSU i hat hat expander)
-  \item Oh, i czy haty są 0-7 czy 1-8
-  \item każdy projekt na githubie musi mieć tag żeby dało rade go szukać sensownie
-  \item programowanie musi być proste, KISS it or nobody will use it
-  \item Trzeba porządnie usiąść do licencji prawnych. Hat'y mają jakieś, ale to temp solutions
-  \item Czy da rade zrobić interrupty na ChainBus? Pomysł jest taki: ADDRX pullup i hat może go sam pulnąć w dół jak coś się dzieje - zły pomysł
-  \item Dobry pomysł: Używasz open drain interruptów ale przez rezystor. Na MMS3 MCU jest układ który mierzy prąd ADDR. Jak płynie to znaczy że jest IT i daje go do MCU. Pomysł Artem'a
-  \item Są dwa wolne piny na chainbusie, taki fun fact
+\section{Elektronika i systemy wbudowane -- materiały ogólne}
+\begin{itemize}[itemsep=1pt]
+  \item \url{https://learn.sparkfun.com/tutorials/where-do-i-start/all}
+  \item \url{https://dmytroengineering.com/content/write-ups/so-you-want-to-get-into-electronics}
+  \item \url{https://github.com/m3y54m/embedded-engineering-roadmap}
+  \item E.~S.~Raymond, \emph{How To Ask Questions The Smart Way}:
+        \url{https://www.catb.org/~esr/faqs/smart-questions.html}
 \end{itemize}
 
-I notatki co trzeba dopisać
-\begin{itemize}
-  \item Dopisać sekcje o robieniu kart
-  \item Przenieść rzeczy ogólnie o robieniu PCB do swojej sekcji linkowanej z robienia kart i hatów
-  \item Linkować tą dokumentacje z templatki hat'ów
-  \item I przenieść checkliste hatów i kart do tej książki
-  \item Powiedz o tagach na git hub'ie
-  \item I stronie internetowej
-  \item Cała sekcja mechaniczna
-  \item Do system integrator, plug and play minimalny system z linkami
+\section{Kanały popularnonaukowe}
+\begin{multicols}{2}
+\begin{itemize}[itemsep=0pt, leftmargin=*]
+  \footnotesize
+  \item \href{https://www.youtube.com/@bitluni}{bitluni}
+  \item \href{https://www.youtube.com/@CNLohr}{CNLohr}
+  \item \href{https://www.youtube.com/@BenEater}{Ben Eater}
+  \item \href{https://www.youtube.com/@StuffMadeHere}{Stuff Made Here}
+  \item \href{https://www.youtube.com/@styropyro}{styropyro}
+  \item \href{https://www.youtube.com/@ExcessiveOverkill}{Excessive Overkill}
+  \item \href{https://www.youtube.com/@PlasmaChannel}{Plasma Channel}
+  \item \href{https://www.youtube.com/@FeatureNAB}{FeatureNAB}
+  \item \href{https://www.youtube.com/@FriendlyWire/videos}{FriendlyWire}
+  \item \href{https://www.youtube.com/@igotdistracted/videos}{igotdistracted}
+  \item \href{https://www.youtube.com/@MichaelReeves/videos}{Michael Reeves}
+  \item \href{https://www.youtube.com/@williamosman}{William Osman}
+  \item \href{https://www.youtube.com/@ElectromagneticVideos/videos}{Electromagnetic Videos}
+  \item \href{https://www.youtube.com/@Chris_doel}{Chris Doel}
+  \item \href{https://www.youtube.com/@dipdoting}{dipdoting}
+  \item \href{https://www.youtube.com/@TimeSinkStudio}{Time Sink Studio}
+  \item \href{https://www.youtube.com/tomstantonengineering}{Tom Stanton}
+  \item \href{https://www.youtube.com/@AlphaPhoenixChannel}{AlphaPhoenix}
+  \item \href{https://www.youtube.com/@pcbcore}{pcbcore}
+  \item \href{https://www.youtube.com/@Borgedesigns/videos}{Borge Designs}
+  \item \href{https://www.youtube.com/@DIYPerks}{DIY Perks}
+  \item \href{https://www.youtube.com/@soiboisoft}{soiboisoft}
+  \item \href{https://www.youtube.com/@EmGi_/videos}{EmGi}
+  \item \href{https://www.youtube.com/@ivanmirandawastaken}{Ivan Miranda}
+  \item \href{https://www.youtube.com/@JanTecEngineering}{JanTec Engineering}
+  \item \href{https://www.youtube.com/@LearnEmbeddedSystems/videos}{Learn Embedded Systems}
+  \item \href{https://www.youtube.com/@LeviJanssen/videos}{Levi Janssen}
+  \item \href{https://www.youtube.com/@MakersMuse}{Makers Muse}
 \end{itemize}
-
-Dopisz do elektronika
-
-Jedna płytka robi jedną czynność (np. steruje silnikami) więc jak masz silniki w projekcie to używasz ModuCard-płytka-silniki. Jak masz 4 silniki to dajesz 4 płytki ModuCard-płytka-silniki. 
-
+\end{multicols}
 
 \end{document}
-
-
-% Możesz szukać tego
-% /#\#/\/#\ 
